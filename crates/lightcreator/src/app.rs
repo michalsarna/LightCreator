@@ -1126,29 +1126,36 @@ impl App {
         }
     }
 
-    /// How many objects lie wholly beside the work area, on layers that are burned, and whether there is more than one work area:
-    /// they are left out of the preview, the G-code and the machine. `whole`: every side or face of the job (the preview and the
-    /// G-code), else the drawing that is shown (what the machine burns).
-    pub fn outside_objects(&self, whole: bool) -> (usize, bool) {
+    /// How many objects lie wholly beside the work area and how many reach beyond its edge, on layers that are burned, and whether
+    /// there is more than one work area. The first are left out of the preview, the G-code and the machine. `whole`: every side or
+    /// face of the job (the preview and the G-code), else the drawing that is shown (what the machine burns).
+    pub fn outside_objects(&self, whole: bool) -> (usize, usize, bool) {
         let made = |d: &lc_core::Document| {
             let (w, h) = d.device.work_size();
             let layers = &d.layers;
-            d.scene.off_area(w, h, |l| layers.get(l).is_some_and(|l| l.output))
+            d.scene.outside_area(w, h, |l| layers.get(l).is_some_and(|l| l.output))
         };
         if self.selection_only {
-            return (made(&self.doc.only_shapes(&self.ed.sel)), false);
+            let (off, partly) = made(&self.doc.only_shapes(&self.ed.sel));
+            return (off, partly, false);
         }
         match &self.doc.two {
-            Some(t) if whole => ((0..t.others.len()).map(|i| made(&self.doc.with_face(i))).sum(), true),
-            _ => (made(&self.doc), false),
+            Some(t) if whole => {
+                let (off, partly) = (0..t.others.len()).map(|i| made(&self.doc.with_face(i))).fold((0, 0), |a, b| (a.0 + b.0, a.1 + b.1));
+                (off, partly, true)
+            }
+            _ => {
+                let (off, partly) = made(&self.doc);
+                (off, partly, false)
+            }
         }
     }
 
     /// Tell the person what the job leaves out beside the work area (nothing when all of it is on it); `whole` as in
     /// [`App::outside_objects`].
     pub fn note_outside(&self, whole: bool) {
-        let (n, several) = self.outside_objects(whole);
-        base_ui::area_note::tell(n, several);
+        let (off, partly, several) = self.outside_objects(whole);
+        base_ui::area_note::tell(off, partly, several);
     }
 
     /// The preview window is opened (by the person): what the job leaves out is told when it was closed.

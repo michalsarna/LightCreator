@@ -515,18 +515,18 @@ mod tests {
         a.show_side(true);
         a.doc.add(0, lc_core::Kind::Rect { w: 5.0, h: 5.0 }, lc_core::Xf::translate(40.0, 30.0));
         a.doc.add(0, lc_core::Kind::Rect { w: 5.0, h: 5.0 }, lc_core::Xf::translate(40.0, -60.0));
-        tell(0, false);
+        tell(0, 0, false);
         a.preview_gcode();
-        assert_eq!(shown(), Some(Outside { count: 2, several: true }), "one beside each side");
-        tell(0, false);
+        assert_eq!(shown(), Some(Outside { count: 2, partly: 0, several: true }), "one beside each side");
+        tell(0, 0, false);
         a.show_preview = false;
         a.open_preview_window();
-        assert_eq!(shown(), Some(Outside { count: 2, several: true }), "the preview");
-        tell(0, false);
+        assert_eq!(shown(), Some(Outside { count: 2, partly: 0, several: true }), "the preview");
+        tell(0, 0, false);
         a.open_preview_window();
         assert_eq!(shown(), None, "not again while it is open");
         // The machine burns the side that is shown.
-        assert_eq!(a.outside_objects(false), (1, false));
+        assert_eq!(a.outside_objects(false), (1, 0, false));
     }
 
     #[test]
