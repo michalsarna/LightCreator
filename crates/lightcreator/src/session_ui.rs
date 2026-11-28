@@ -177,11 +177,11 @@ impl App {
     }
 
     fn options_window(&mut self, ctx: &egui::Context) {
-        if !self.show_options {
-            return;
-        }
-        let mut open = true;
-        crate::window_ui::popup(ctx, "w_session_ui_1", &tr("Program options"), [340.0, 360.0], &mut open, |ui| {
+        // Also while closed: the window forgets what it kept from when it opened.
+        let mut open = self.show_options;
+        // Cancel gives back the options as they were when the window opened.
+        let now = (self.check_updates, self.autosave_opts, self.ed.grid_prefs.units, self.ed.grid_prefs.render_quality);
+        let end = base_ui::options_ui::window(ctx, "w_session_ui_1", [460.0, 520.0], &mut open, now, |ui| {
             use base_ui::widgets::{options_grid, options_line};
             options_grid(ui, "program_options_updates", |ui| {
                 ui.label(tr("Updates"));
@@ -201,6 +201,12 @@ impl App {
             // The typeface and size of the G-code tab, the same in every program.
             base_ui::gcode_text_ui::options_section(ui);
         });
+        if let base_ui::options_ui::OptionsEnd::Cancelled((check_updates, autosave_opts, units, quality)) = end {
+            self.check_updates = check_updates;
+            self.autosave_opts = autosave_opts;
+            self.ed.grid_prefs.units = units;
+            self.ed.grid_prefs.render_quality = quality;
+        }
         self.show_options = open;
     }
 }
