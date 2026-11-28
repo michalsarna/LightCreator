@@ -847,6 +847,7 @@ impl App {
         if !self.frame_ok() {
             return;
         }
+        self.note_outside(true);
         if self.selection_only && self.ed.sel.is_empty() {
             self.status = tr("Nothing to burn: nothing is selected").into();
             return;
@@ -987,6 +988,7 @@ impl App {
     /// Send the job, starting at line `from` of the program (0-based; 0 is all of it).
     pub fn send_job_from(&mut self, from: usize) {
         let Some(all) = self.program_lines() else { return };
+        self.note_outside(false);
         // The real job waits for a clean check run, when the device asks for that.
         if from == 0 && self.doc.device.check_first && self.doc.device.controller == lc_core::Controller::Grbl {
             self.start_check(all.clone(), Some(all));
@@ -1122,6 +1124,39 @@ impl App {
             (lc_core::StartFrom::CurrentPosition, Some(head)) => (std::borrow::Cow::Owned(gcode::placed_at(&source, head)), Some(head)),
             _ => (source, None),
         }
+    }
+
+    /// How many objects lie wholly beside the work area, on layers that are burned, and whether there is more than one work area:
+    /// they are left out of the preview, the G-code and the machine. `whole`: every side or face of the job (the preview and the
+    /// G-code), else the drawing that is shown (what the machine burns).
+    pub fn outside_objects(&self, whole: bool) -> (usize, bool) {
+        let made = |d: &lc_core::Document| {
+            let (w, h) = d.device.work_size();
+            let layers = &d.layers;
+            d.scene.off_area(w, h, |l| layers.get(l).is_some_and(|l| l.output))
+        };
+        if self.selection_only {
+            return (made(&self.doc.only_shapes(&self.ed.sel)), false);
+        }
+        match &self.doc.two {
+            Some(t) if whole => ((0..t.others.len()).map(|i| made(&self.doc.with_face(i))).sum(), true),
+            _ => (made(&self.doc), false),
+        }
+    }
+
+    /// Tell the person what the job leaves out beside the work area (nothing when all of it is on it); `whole` as in
+    /// [`App::outside_objects`].
+    pub fn note_outside(&self, whole: bool) {
+        let (n, several) = self.outside_objects(whole);
+        base_ui::area_note::tell(n, several);
+    }
+
+    /// The preview window is opened (by the person): what the job leaves out is told when it was closed.
+    pub fn open_preview_window(&mut self) {
+        if !self.show_preview {
+            self.note_outside(true);
+        }
+        self.show_preview = true;
     }
 
     /// What the job is made of: the drawing, or with "Selection only" the shapes that are selected now; in both only what lies at least
@@ -1593,7 +1628,7 @@ impl App {
                 self.restore_backup_dialog(ctx, confirm);
             }
             Act::PreviewWindow => {
-                self.show_preview = true;
+                self.open_preview_window();
                 self.pv_tab_shown = true;
                 self.cam_tab_shown = false;
             }
@@ -1615,11 +1650,11 @@ impl App {
             Act::ToggleZones => self.zones_visible = !self.zones_visible,
             Act::ToggleCylinder => {
                 self.pv.cylinder = !self.pv.cylinder;
-                self.show_preview = true;
+                self.open_preview_window();
             }
             Act::TogglePreviewDims => {
                 self.pv.show_dims = !self.pv.show_dims;
-                self.show_preview = true;
+                self.open_preview_window();
             }
             Act::PreviewGcode => self.preview_gcode(),
             Act::LayerPresets => self.presets_ui.show(),
@@ -1634,7 +1669,7 @@ impl App {
                 if self.show_preview {
                     self.show_preview = false;
                 } else {
-                    self.show_preview = true;
+                    self.open_preview_window();
                     self.pv_tab_shown = true;
                     self.cam_tab_shown = false;
                 }
