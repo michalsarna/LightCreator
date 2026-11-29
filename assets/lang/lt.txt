@@ -1108,7 +1108,7 @@
 1107|Eina linija, apimančia visas figūras kaip guma.
 1108|Kontūro rėmelis
 1109|Po vieną elementą
-1110|Kiekvienas elementas (grupė arba forma be grupės) išdeginamas visas, su visais sluoksniais ir praėjimais, prieš kitą; artimiausias pirmas. Išjungta: sluoksnis po sluoksnio, praėjimas po praėjimo.
+1110|Sluoksniai išlaiko savo tvarką; kiekviename sluoksnyje jo elementai (grupė arba figūra be grupės) išdeginami po vieną, visi vieno perėjimai prieš kitą, artimiausias pirmas. Išjungta: sluoksnis po sluoksnio, perėjimas po perėjimo.
 1111|Tik pažymėta
 1112|Deginamos tik tos formos, kurios darbo srityje pažymėtos G kodo išsaugojimo ar užduoties pradžios metu.
 1113|Nėra ką deginti: nieko nepažymėta

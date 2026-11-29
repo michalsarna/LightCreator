@@ -1108,7 +1108,7 @@
 1107|Telusuri garis tepi yang membungkus semua bentuk, seperti karet gelang.
 1108|Bingkai garis tepi
 1109|Satu elemen setiap kali
-1110|Setiap elemen (grup, atau bentuk yang tidak masuk grup mana pun) dibakar lengkap, semua lapisan dan semua lintasannya, sebelum elemen berikutnya; elemen terdekat lebih dulu. Mati: lapisan demi lapisan, lintasan demi lintasan.
+1110|Lapisan tetap pada urutannya; pada setiap lapisan, elemennya (grup, atau bentuk tanpa grup) dibakar satu per satu, semua lintasan satu elemen sebelum berikutnya, yang terdekat lebih dulu. Mati: lapisan demi lapisan, lintasan demi lintasan.
 1111|Hanya pilihan
 1112|Hanya bentuk yang dipilih di area kerja saat G-code disimpan atau pekerjaan dimulai yang dibakar.
 1113|Tidak ada yang dibakar: tidak ada yang dipilih

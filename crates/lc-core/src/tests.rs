@@ -2489,7 +2489,7 @@ fn three_rects() -> (Document, [u64; 3]) {
 }
 
 #[test]
-fn one_by_one_burns_all_layers_and_passes_of_an_element_before_the_next_and_the_nearest_element_comes_first() {
+fn one_by_one_keeps_the_order_of_the_layers_and_burns_their_elements_one_at_a_time_the_nearest_first() {
     // Two groups, each a rectangle on layer 0 and a circle on layer 1: the pieces of a workpiece.
     let mut d = Document::default();
     d.layers[0].mode = LayerMode::Line;
@@ -2508,14 +2508,30 @@ fn one_by_one_burns_all_layers_and_passes_of_an_element_before_the_next_and_the_
     // As before: layer 0 with its two passes, then layer 1.
     let by_layer = gcode::generate(&d);
     assert_eq!(layers(&by_layer.gcode), vec![l0.clone(), "; pass 1/2".into(), "; pass 2/2".into(), l1.clone()]);
-    // One by one: the group at x = 0 is nearer to the head than the one at 200, and is done completely first.
+    // One by one: layer 0 first, its element at x = 0 (nearer to the head) with both its passes, then the one at 200 with both;
+    // then layer 1, from the element at 200 where the head is, back to the one at 0.
     let one = gcode::generate_with(&d, None, &gcode::JobOptions { one_by_one: true, ..Default::default() });
-    let want: Vec<String> = [l0.clone(), "; pass 1/2".into(), "; pass 2/2".into(), l1.clone(), l0, "; pass 1/2".into(), "; pass 2/2".into(), l1].to_vec();
+    let want: Vec<String> = [l0.clone(), "; pass 1/2".into(), "; pass 2/2".into(), l0, "; pass 1/2".into(), "; pass 2/2".into(), l1.clone(), l1].to_vec();
     assert_eq!(layers(&one.gcode), want);
-    assert_eq!(burnt_order(&one).first(), Some(&0), "the near group is first: {:?}", burnt_order(&one));
-    assert_eq!(burnt_order(&one).last(), Some(&2), "the far group is last");
+    assert_eq!(burnt_order(&one), vec![0, 2, 0], "layer 0 near then far, layer 1 from the far one back");
     // The same work, in another order.
     assert_eq!(one.moves.iter().filter(|m| m.laser).count(), by_layer.moves.iter().filter(|m| m.laser).count());
+}
+
+/// The case of the person: a fill on the first layer and a frame near the head on the second. The frame is not burned first.
+#[test]
+fn one_by_one_never_burns_a_later_layer_before_an_earlier_one() {
+    let mut d = Document::default();
+    d.layers[0].mode = LayerMode::Line;
+    d.layers[1].mode = LayerMode::Line;
+    d.add(1, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(0.0, 0.0));
+    d.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(200.0, 0.0));
+    d.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(100.0, 0.0));
+    let one = gcode::generate_with(&d, None, &gcode::JobOptions { one_by_one: true, ..Default::default() });
+    assert_eq!(burnt_order(&one), vec![1, 2, 0], "layer 0 (nearest first), then the frame of layer 1");
+    let g = &one.gcode;
+    assert!(g.contains("one element after the other (3)"), "{g}");
+    assert!(g.contains("; element 3 of 3 start"), "{g}");
 }
 
 #[test]

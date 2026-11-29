@@ -1108,7 +1108,7 @@
 1107|Chạy theo đường viền bao tất cả các hình, như dây thun.
 1108|Khung theo đường viền
 1109|Từng phần tử một
-1110|Mỗi phần tử (một nhóm, hoặc hình không thuộc nhóm nào) được đốt trọn vẹn, mọi lớp và mọi lượt, rồi mới sang cái tiếp; phần tử gần nhất đi trước. Tắt: từng lớp, từng lượt.
+1110|Các lớp giữ nguyên thứ tự; trên mỗi lớp, các phần tử của nó (một nhóm, hoặc một hình không thuộc nhóm nào) được khắc lần lượt từng cái, mọi lượt của một phần tử xong mới đến phần tử tiếp theo, gần nhất trước. Tắt: từng lớp, từng lượt.
 1111|Chỉ vùng chọn
 1112|Chỉ đốt các hình đang được chọn trên vùng làm việc khi lưu G-code hoặc bắt đầu công việc.
 1113|Không có gì để đốt: chưa chọn gì

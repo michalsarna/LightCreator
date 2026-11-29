@@ -1108,7 +1108,7 @@
 1107|Isegwi l-linja li tgħaqqad il-forom kollha, bħal elastiku.
 1108|Qafas tal-kontorn
 1109|Element wieħed kull darba
-1110|Kull element (grupp jew forma mingħajr grupp) jinħaraq kollu, bis-saffi u l-passi kollha tiegħu, qabel li jmiss; l-eqreb jmur l-ewwel. Mitfi: saff wara saff, pass wara pass.
+1110|Is-saffi jżommu l-ordni tagħhom; fuq kull saff, l-elementi tiegħu (grupp, jew forma li mhix fi grupp) jinħarqu wieħed wieħed, il-passaġġi kollha ta' wieħed qabel li jmiss, l-eqreb l-ewwel. Mitfi: saff wara saff, passaġġ wara passaġġ.
 1111|Is-għażla biss
 1112|Jinħarqu biss il-forom magħżula fl-erja tax-xogħol meta jinħażen il-G-code jew jibda x-xogħol.
 1113|Xejn x'taħraq: xejn mhu magħżul
