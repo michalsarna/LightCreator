@@ -181,6 +181,10 @@ impl App {
         // The whole tab has the colour under the work area (of the theme, or the one of the view options), not the black of the window.
         let fill = base_ui::editor::EditorHost::workspace_fill(self);
         ui.painter().rect_filled(ui.max_rect(), 0.0, fill);
+        // A click beside the preview (or in another window) stops the animation.
+        if self.pv.playing && base_ui::playback::clicked_away(ui, ui.max_rect()) {
+            self.pv.playing = false;
+        }
         let Some(job) = self.preview_prepare(ui.ctx()) else { return };
         // The fitting of the picture is on its zoom bar.
         ui.label(RichText::new(tr("Preview")).strong());
@@ -775,6 +779,40 @@ mod tests {
             }
         }
         assert_eq!(seen, (true, true), "the label in the bar and the work area in that colour");
+    }
+
+    /// A click on the drawing beside the preview (or in another window) stops the animation; a click on the preview does not.
+    #[test]
+    fn a_click_beside_the_preview_stops_its_animation() {
+        let (mut a, ctx) = editor();
+        a.doc.add(0, lc_core::Kind::Rect { w: 20.0, h: 10.0 }, lc_core::Xf::IDENTITY);
+        a.show_preview = true;
+        let mut t = 0.0;
+        let mut frame = |a: &mut App, events: Vec<egui::Event>| {
+            t += 0.05;
+            let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000.0, 700.0));
+            let mut out = ctx.run_ui(egui::RawInput { events, time: Some(t), screen_rect: Some(screen), ..Default::default() }, |ui| {
+                a.preview_window(ui.ctx());
+                egui::Panel::left("drawing").exact_size(400.0).resizable(false).show(ui, |ui| { ui.allocate_space(ui.available_size()); });
+                egui::CentralPanel::no_frame().show(ui, |ui| a.preview_work_panel(ui));
+            });
+            out.textures_delta.clear();
+        };
+        let click = |x: f32| {
+            let pos = egui::pos2(x, 690.0);
+            vec![egui::Event::PointerMoved(pos), egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed: true, modifiers: Default::default() }, egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed: false, modifiers: Default::default() }]
+        };
+        frame(&mut a, vec![]);
+        a.pv.playing = true;
+        a.pv.progress = 0.0;
+        frame(&mut a, click(900.0));
+        assert!(a.pv.playing, "a click on the preview leaves it playing");
+        frame(&mut a, click(100.0));
+        assert!(!a.pv.playing, "a click on the drawing stops it");
+        a.pv.playing = true;
+        a.pv.progress = 0.0;
+        frame(&mut a, vec![egui::Event::WindowFocused(false)]);
+        assert!(!a.pv.playing, "a click in another window stops it");
     }
 }
 
