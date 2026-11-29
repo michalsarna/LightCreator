@@ -1108,7 +1108,7 @@
 1107|Obiđi obris koji obuhvata sve oblike, kao gumica.
 1108|Okvir po obrisu
 1109|Jedan po jedan element
-1110|Svaki element (grupa ili oblik koji nije ni u jednoj) pali se u potpunosti, svi njegovi slojevi i svi prolazi, prije sljedećeg; najbliži element ide prvi. Isključeno: sloj po sloj, prolaz po prolaz.
+1110|Slojevi zadržavaju svoj redoslijed; na svakom sloju njegovi elementi (grupa ili oblik bez grupe) graviraju se jedan po jedan, svi prolazi jednog prije sljedećeg, najbliži prvi. Isključeno: sloj po sloj, prolaz po prolaz.
 1111|Samo odabir
 1112|Pale se samo oblici odabrani na radnom prostoru kada se G-code sačuva ili posao pokrene.
 1113|Nema šta da se pali: ništa nije odabrano

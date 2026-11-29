@@ -1108,7 +1108,7 @@
 1107|Prejde čiaru obopínajúcu všetky tvary ako gumička.
 1108|Obrysový rámik
 1109|Prvok po prvku
-1110|Každý prvok (skupina alebo tvar bez skupiny) sa vypáli celý, so všetkými vrstvami a prechodmi, než príde ďalší; najbližší ide prvý. Vypnuté: vrstva po vrstve, prechod po prechode.
+1110|Vrstvy si zachovávajú svoje poradie; na každej vrstve sa jej prvky (skupina alebo tvar bez skupiny) vypaľujú po jednom, všetky prechody jedného pred ďalším, najbližší prvý. Vypnuté: vrstva po vrstve, prechod po prechode.
 1111|Iba výber
 1112|Vypaľujú sa iba tvary vybrané na pracovnej ploche v okamihu uloženia G-kódu alebo spustenia úlohy.
 1113|Nie je čo vypáliť: nič nie je vybrané

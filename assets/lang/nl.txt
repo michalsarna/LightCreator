@@ -1108,7 +1108,7 @@
 1107|Volgt de lijn die alle vormen omsluit, als een elastiek.
 1108|Omtrekkader
 1109|Element voor element
-1110|Elk element (een groep of een vorm zonder groep) wordt helemaal gebrand, met al zijn lagen en doorgangen, vóór het volgende; het dichtstbijzijnde eerst. Uit: laag na laag, doorgang na doorgang.
+1110|De lagen houden hun volgorde; op elke laag worden de elementen (een groep, of een vorm zonder groep) één voor één gebrand, alle doorgangen van het ene vóór het volgende, het dichtstbijzijnde eerst. Uit: laag na laag, doorgang na doorgang.
 1111|Alleen selectie
 1112|Alleen de vormen die op het werkvlak zijn geselecteerd op het moment dat de G-code wordt opgeslagen of de taak start, worden gebrand.
 1113|Niets te branden: niets is geselecteerd

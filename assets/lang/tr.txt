@@ -1108,7 +1108,7 @@
 1107|Tüm şekilleri bir lastik bant gibi saran konturu izle.
 1108|Kontur çerçevesi
 1109|Her seferinde bir öğe
-1110|Her öğe (bir grup veya hiçbirinde olmayan bir şekil), tüm katmanları ve pasolarıyla tamamen yakılır, sonra bir sonrakine geçilir; en yakın öğe önce gelir. Kapalı: katman katman, paso paso.
+1110|Katmanlar sıralarını korur; her katmanda öğeleri (bir grup ya da gruba ait olmayan bir şekil) tek tek yakılır, birinin tüm geçişleri bir sonrakinden önce, en yakını önce. Kapalı: katman katman, geçiş geçiş.
 1111|Yalnızca seçim
 1112|Yalnızca G-code kaydedildiğinde veya iş başlatıldığında çalışma alanında seçili olan şekiller yakılır.
 1113|Yakılacak bir şey yok: hiçbir şey seçili değil

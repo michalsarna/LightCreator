@@ -609,8 +609,9 @@ pub fn generate(doc: &Document) -> Job {
 /// What the program asks of a job beyond the document and the device (an option of the Control tab, never saved).
 #[derive(Clone, Debug, Default)]
 pub struct JobOptions {
-    /// Burn the elements one after the other: all the layers and passes of an element (a group, or a single object that is in
-    /// none) before the next one, the elements in the order that keeps the head's travel short. Off: a layer after a layer.
+    /// Burn the elements one after the other: the layers keep their order, and on each layer its elements (a group, or a single
+    /// object that is in none) are burned one at a time, all the passes of one before the next, in the order that keeps the head's
+    /// travel short. Off: a layer after a layer, each pass over all of the layer.
     pub one_by_one: bool,
     /// A two-sided job: which side this is, written at the head of the G-code (ASCII).
     pub side_note: Option<String>,
@@ -652,7 +653,8 @@ pub fn generate_from(doc: &Document, back: Option<Pt>) -> Job {
 
 /// The elements of the job in the order they are burnt one by one: groups (even over several layers) and single shapes, each
 /// next one the nearest to where the head was left (it starts at `from`). Each element is its shapes in the order of the drawing.
-fn elements_by_distance<'a>(shapes: &[&'a Shape], tol: f64, from: Pt) -> Vec<Vec<&'a Shape>> {
+/// Also gives the middle of the last element, where the next layer starts looking for the nearest one.
+fn elements_by_distance<'a>(shapes: &[&'a Shape], tol: f64, from: Pt) -> (Vec<Vec<&'a Shape>>, Pt) {
     let mut elements: Vec<(Option<u64>, Vec<&Shape>)> = vec![];
     for &s in shapes {
         match s.group.and_then(|g| elements.iter().position(|(k, _)| *k == Some(g))) {
@@ -683,7 +685,7 @@ fn elements_by_distance<'a>(shapes: &[&'a Shape], tol: f64, from: Pt) -> Vec<Vec
         at = c;
         out.push(e);
     }
-    out
+    (out, at)
 }
 
 /// The job as `generate_from` makes it, with what the program asks of it (`JobOptions`).
@@ -796,15 +798,16 @@ pub fn generate_with(doc: &Document, back: Option<Pt>, opts: &JobOptions) -> Job
     let mut items: Vec<(usize, Vec<&Shape>, Option<usize>)> = vec![];
     let mut elements_total = 0;
     if opts.one_by_one {
-        let on_output: Vec<&Shape> = shapes.iter().copied().filter(|s| burning.contains(&s.layer)).collect();
-        let elements = elements_by_distance(&on_output, tol, dev.home_point());
-        elements_total = elements.len();
-        for (ei, element) in elements.into_iter().enumerate() {
-            for &li in &burning {
-                let on_layer: Vec<&Shape> = element.iter().copied().filter(|s| s.layer == li).collect();
-                if !on_layer.is_empty() {
-                    items.push((li, on_layer, Some(ei)));
-                }
+        // The layers in their order; on each, its elements one at a time, the nearest to where the head is first. A group with
+        // shapes on several layers is an element on each of them.
+        let mut at = dev.home_point();
+        for &li in &burning {
+            let on_layer: Vec<&Shape> = shapes.iter().copied().filter(|s| s.layer == li).collect();
+            let (elements, end) = elements_by_distance(&on_layer, tol, at);
+            at = end;
+            for element in elements {
+                items.push((li, element, Some(elements_total)));
+                elements_total += 1;
             }
         }
     } else {

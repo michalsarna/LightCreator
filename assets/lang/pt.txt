@@ -1108,7 +1108,7 @@
 1107|Percorre a linha que envolve todas as formas, como um elástico.
 1108|Moldura do contorno
 1109|Um elemento de cada vez
-1110|Cada elemento (um grupo ou uma forma sem grupo) é gravado por inteiro, com todas as camadas e passagens, antes do seguinte; o mais próximo vai primeiro. Desligado: camada após camada, passagem após passagem.
+1110|As camadas mantêm a sua ordem; em cada camada, os seus elementos (um grupo ou uma forma sem grupo) são gravados um de cada vez, todas as passagens de um antes do seguinte, o mais próximo primeiro. Desligado: camada após camada, passagem após passagem.
 1111|Apenas a seleção
 1112|Só são gravadas as formas selecionadas na área de trabalho no momento em que o G-code é guardado ou o trabalho é iniciado.
 1113|Nada para gravar: nada está selecionado

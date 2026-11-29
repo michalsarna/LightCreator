@@ -1108,7 +1108,7 @@
 1107|Recorre la línea que envuelve todas las formas, como una goma elástica.
 1108|Marco del contorno
 1109|Un elemento cada vez
-1110|Cada elemento (un grupo, o una forma sin grupo) se graba entero, con todas sus capas y pasadas, antes del siguiente; el más cercano va primero. Desactivado: capa tras capa, pasada tras pasada.
+1110|Las capas mantienen su orden; en cada capa, sus elementos (un grupo o una forma sin grupo) se graban de uno en uno, todas las pasadas de uno antes del siguiente, el más cercano primero. Desactivado: capa tras capa, pasada tras pasada.
 1111|Solo la selección
 1112|Solo se graban las formas seleccionadas en el área de trabajo en el momento de guardar el G-code o iniciar el trabajo.
 1113|Nada que grabar: no hay nada seleccionado
