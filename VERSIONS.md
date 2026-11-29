@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.1.2 (not released yet)
+## v1.1.2
 
 * **The G-code tab in the colours of the colour scheme**: its background is a shade of the scheme and the words of the G-code take the hue of its accent and hues spread from it, always easy to read.
 * **Settings → Program options → G-code editor**: the typeface (Noto Sans Mono, JetBrains Mono, IBM Plex Mono or Fira Mono) and the size of the text of the G-code tab, with a sample; the same in every program.
@@ -10,7 +10,7 @@ Each release gets the next version number and a branch with the same name. Newes
 * **The right button on a stage** of the list: **Fold** / **Unfold**, and **Preview**: a window with only that shape on the material of the whole job, as if nothing else were made, with its length of cut and time.
 * **Program options with Save and Cancel** at the bottom of the window; the options scroll above them. Cancel puts back what the options were when the window opened; the typeface and size of the G-code editor are taken only when the window is saved or closed.
 * **Objects beside the work area are told**: when the preview opens, the G-code is shown or the machine starts, a note at the bottom of the window says how many objects lie wholly beside the work area (or beside the work areas of the sides or faces) and are not in the job, and how many reach beyond its edge.
-* baseCreator v3.0.4 (v3.0.1: the window of the preview of one shape keeps its size; it grew up to the height of the screen).
+* baseCreator v3.0.5 (v3.0.1: the window of the preview of one shape keeps its size; it grew up to the height of the screen).
 
 ## v1.1.1
 
