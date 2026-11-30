@@ -283,6 +283,8 @@ pub struct App {
     pub diag: base_ui::tools_ui::DiagUi,
     /// A run through the check mode of GRBL is going on.
     pub check_run: Option<crate::diagnostics_ui::CheckRun>,
+    /// The lines of the last job (or check run) and the ones the laser answered with an error: the G-code tab marks them red.
+    pub job_errors: lc_core::job_errors::JobErrors,
     /// "Start from line…": the window, the program it works on, and the window of the calibration.
     pub start_from: base_ui::job_ui::StartFrom,
     pub start_lines: Vec<String>,
@@ -492,6 +494,7 @@ impl App {
             single_axis_homing: false,
             diag: Default::default(),
             check_run: None,
+            job_errors: Default::default(),
             fw: Default::default(),
             start_from: Default::default(),
             start_lines: vec![],
@@ -1018,6 +1021,7 @@ impl App {
         }
         let setup = self.trip_setup();
         let trip_lines = if setup.park.enabled { lines.clone() } else { vec![] };
+        self.job_errors.start(&lines, false);
         self.link.send(Cmd::Job(lines));
         let link = &self.link;
         self.trips.start(&trip_lines, Some(setup), &mut |c| link.send(c));

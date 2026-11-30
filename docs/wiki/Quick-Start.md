@@ -60,6 +60,7 @@ All the settings are on [Cuts and Layers](Cuts-and-Layers).
 ![Preview](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/12-preview.png)
 
 * **Preview G-code** (next to **Save G-code** on the bar) makes the program and shows it as text in a tab, **Preview G-code: name.gcode**, without saving anything. The words are coloured and the text can be edited. **Save G-code** in the tab writes it to a file, **Make again** makes it from the project again (with edits it asks first: **Lose the edits?**), **Analyse** shows its toolpaths. While you have not edited it, the text is made again by itself when you save the project, change its notes (the **Description** tab, which go into the file as `; Note:` comments), change the device or switch postprocessors.
+* **Errors of the laser:** in the G-code tab the lines the laser answered with an error, in a job or in a check run (`$C`), are **red**, with the code of the error and what it means beside them. A line over the text says how many there are and which is the first; **Next error** brings them into view one after the other and **Clear the marks** takes them away until the next job. The lines are found in the text also when long moves were split or the job was started in the middle.
 
 Tabs can be dragged into up to three panes (**View → Split view: side by side**) so that the drawing and the preview stand next to each other. See [Panes and Tabs](Panes-and-Tabs).
 

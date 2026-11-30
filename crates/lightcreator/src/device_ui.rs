@@ -1097,6 +1097,8 @@ impl App {
             Ok(lines) if lines.len() > 1 => {
                 self.focus_off();
                 self.push_console(crate::laser::ConsoleLine::info(trf("Dry run with the pointer: {} lines, laser off", &[&lines.len()])));
+                // Not the program of the G-code tab: the marks of the last job go away.
+                self.job_errors.start(&[], false);
                 self.link.send(Cmd::Job(lines));
             }
             Ok(_) => self.status = tr("Nothing to run: no shapes on output layers").to_string(),

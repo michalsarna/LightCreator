@@ -62,6 +62,7 @@
 ![预览](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/12-preview.png)
 
 * **预览 G-code**（**Preview G-code**）（在工具栏上 **保存 G-code**（**Save G-code**）旁边）生成程序并在标签页 **预览 G-code: name.gcode**（**Preview G-code: name.gcode**）中以文本形式显示，不保存任何内容。代码中的词会着色，文本可以编辑。标签页中的 **保存 G-code** 将其写入文件，**重新生成**（**Make again**）会根据项目重新生成（如有编辑会先询问：**放弃编辑？**（**Lose the edits?**）），**分析**（**Analyse**）显示其刀具路径。只要你没有编辑过它，在你保存项目、修改其备注（**描述**（**Description**）标签页，备注会以 `; Note:` 注释写入文件）、更换设备或切换后处理器时，文本都会自动重新生成。
+* **激光器错误：** 在 G-code 标签页中，任务或检查运行（`$C`）中激光器返回错误的行显示为 **红色**，旁边写有错误代码及其含义。文本上方的一行说明有多少行出错以及第一行是哪一行；**下一个错误**（**Next error**）依次显示这些行，**清除标记**（**Clear the marks**）在下一个任务之前去掉标记。即使长移动被拆分或任务从中间开始，也能在文本中找到这些行。
 
 标签页可以拖入最多三个窗格（**视图 → 拆分视图：并排**（**View → Split view: side by side**）），使绘图和预览并排显示。参见 [窗格与标签页](Panes-and-Tabs-ZH)。
 
