@@ -62,6 +62,7 @@ LightCreator를 설치하고 실행합니다([설치](Installation-KO)). **시�
 ![미리 보기](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/12-preview.png)
 
 * **G-code 미리 보기**(Preview G-code) (바에서 **G-code 저장**(Save G-code) 옆)는 프로그램을 만들어 아무것도 저장하지 않고 탭(**G-code 미리 보기: name.gcode**(Preview G-code: name.gcode))에 텍스트로 보여 줍니다. 단어에 색이 입혀지고 텍스트를 편집할 수 있습니다. 탭의 **G-code 저장**은 파일에 기록하고, **다시 만들기**(Make again)는 프로젝트에서 다시 만들며(편집한 내용이 있으면 먼저 **편집 내용을 버릴까요?**(Lose the edits?)라고 묻습니다), **분석**(Analyse)은 툴패스를 보여 줍니다. 편집하지 않은 동안에는 프로젝트를 저장하거나, 메모(**설명**(Description) 탭의 메모로, 파일에 `; Note:` 주석으로 들어갑니다)를 바꾸거나, 장치를 바꾸거나, 포스트프로세서를 전환하면 텍스트가 자동으로 다시 만들어집니다.
+* **레이저 오류:** G-code 탭에서 작업이나 검사 실행(`$C`) 중 레이저가 오류로 응답한 줄은 **빨간색**으로 표시되고, 옆에 오류 코드와 그 뜻이 적힙니다. 텍스트 위의 한 줄은 오류가 몇 개이고 첫 줄이 어디인지 알려 줍니다. **다음 오류**(Next error)는 오류 줄을 차례로 보여 주고, **표시 지우기**(Clear the marks)는 다음 작업까지 표시를 지웁니다. 긴 이동이 나뉘었거나 작업을 중간부터 시작한 경우에도 줄을 찾아냅니다.
 
 탭은 최대 세 개의 창 영역으로 끌어다 놓을 수 있어(**보기 → 분할 보기: 나란히**(View → Split view: side by side)) 도면과 미리 보기를 나란히 둘 수 있습니다. [창 영역과 탭](Panes-and-Tabs-KO)을 참고하십시오.
 

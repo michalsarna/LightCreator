@@ -70,6 +70,7 @@ impl App {
         self.trips.stop();
         self.check_run = Some(CheckRun { then, issues: 0, first: 0 });
         self.link.send(Cmd::Line("$C".into()));
+        self.job_errors.start(&lines, true);
         self.link.send(Cmd::Job(lines));
     }
 
@@ -94,6 +95,10 @@ impl App {
     /// The controller reported an alarm or an error: the statistics of the machine, or the result of a check run.
     pub fn count_problem(&mut self, alarm: bool, code: u32) {
         let line = self.progress.0 + 1;
+        // An error of a line of the job (not of a dry run or a line typed in the console): the G-code tab marks it.
+        if !alarm && self.job_running() && self.progress.1 == self.job_errors.lines.len() {
+            self.job_errors.error(self.progress.0, code);
+        }
         if let Some(run) = &mut self.check_run {
             if !alarm {
                 if run.issues == 0 {
@@ -241,6 +246,26 @@ impl App {
 mod tests {
     use super::*;
     use std::io::Read;
+
+    #[test]
+    fn the_errors_of_the_lines_of_a_job_are_kept_for_the_g_code_tab() {
+        let ctx = eframe::egui::Context::default();
+        let mut a = App::build(&ctx, None, false);
+        let lines: Vec<String> = ["G21", "G99", "G1 X5", "M5"].iter().map(|s| s.to_string()).collect();
+        a.start_check(lines.clone(), None);
+        assert!(a.job_errors.check && a.job_errors.lines == lines);
+        // The second line was answered with error:20 while the first was the last acknowledged.
+        a.progress = (1, 4);
+        a.count_problem(false, 20);
+        // An alarm is not a line of its own; a job of another length (a dry run) is not this one.
+        a.count_problem(true, 2);
+        a.progress = (2, 9);
+        a.count_problem(false, 33);
+        assert_eq!(a.job_errors.errors, vec![(1, 20)]);
+        let mut g = base_ui::gcode_text_ui::GcodeText::new(0, "a.gc", "; LightCreator\nG21\nG99\nG1 X5\nM5\n".into());
+        g.mark_errors(&a.job_errors);
+        assert_eq!(g.errors(), &[(2, 20)]);
+    }
 
     #[test]
     fn passwords_in_addresses_are_hidden() {

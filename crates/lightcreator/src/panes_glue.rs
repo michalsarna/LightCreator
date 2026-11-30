@@ -273,6 +273,8 @@ impl PaneHost for App {
             }
             Content::GcodeText(slot) => {
                 let Some(i) = self.gcode_texts.iter().position(|g| g.slot == slot) else { return PaneEvent::Nothing };
+                // The lines the laser answered with an error in the last job or check run are red.
+                self.gcode_texts[i].mark_errors(&self.job_errors);
                 match base_ui::gcode_text_ui::show(ui, &mut self.gcode_texts[i]) {
                     TextAction::MakeAgain => self.remake_gcode_text(slot),
                     // A two-sided job: asked how to save, as by the button of the program.

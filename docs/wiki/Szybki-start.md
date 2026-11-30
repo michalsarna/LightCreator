@@ -60,6 +60,7 @@ Wszystkie ustawienia są na stronie [Cięcia i warstwy](Ciecia-i-warstwy).
 ![Podgląd](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/12-preview.png)
 
 * **Podgląd G-code** (Preview G-code; obok **Zapisz G-code** na pasku) tworzy program i pokazuje go jako tekst w karcie **Podgląd G-code: nazwa.gcode**, niczego nie zapisując. Słowa są pokolorowane, a tekst można edytować. **Zapisz G-code** w karcie zapisuje go do pliku, **Wygeneruj ponownie** (Make again) tworzy go od nowa z projektu (gdy są zmiany, najpierw pyta: **Stracić zmiany?**), **Analizuj** (Analyse) pokazuje jego ścieżki. Dopóki go nie edytowałeś, tekst tworzy się od nowa sam, gdy zapiszesz projekt, zmienisz jego notatki (zakładka **Opis**, która trafia do pliku jako komentarze `; Note:`), zmienisz urządzenie albo przełączysz postprocesory.
+* **Błędy lasera:** w karcie G-code linie, na które laser odpowiedział błędem w zadaniu lub w sprawdzeniu (`$C`), są **czerwone**, a obok stoi kod błędu i jego znaczenie. Linia nad tekstem mówi, ile ich jest i która jest pierwsza; **Następny błąd** (Next error) pokazuje je po kolei, a **Usuń zaznaczenia** (Clear the marks) chowa je do następnego zadania. Linie są odnajdywane w tekście także wtedy, gdy długie ruchy zostały podzielone albo zadanie wznowione od środka.
 
 Karty można przeciągać do maksymalnie trzech paneli (**Widok → Podziel widok: obok siebie**), tak aby rysunek i podgląd stały obok siebie. Zobacz [Panele i karty](Panele-i-karty).
 
