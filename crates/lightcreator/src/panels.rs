@@ -1,3 +1,4 @@
+use base_ui::units_ui::UnitAfter;
 use base_ui::widgets::section_title;
 use base_ui::clipart_ui::ClipGallery;
 use crate::app::{App, SideTab};
@@ -238,7 +239,7 @@ impl App {
                 }
                 mode_button(ui, &mut l.mode, image_layer);
                 drag_speed(ui, units, su, false, &mut l.speed, 0.5, Some((0.5, 1000.0)));
-                ui.add(egui::DragValue::new(&mut l.power).range(0.0..=100.0).suffix(" %"));
+                ui.add(egui::DragValue::new(&mut l.power).range(0.0..=100.0).unit(" %"));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     // Right to left: air pump, visible, output.
                     for (flag, tip) in [(&mut l.air_assist, "Air assist"), (&mut l.visible, "Visible"), (&mut l.output, "Output (burn this layer)")] {
@@ -464,10 +465,10 @@ pub fn layer_settings_ui(ui: &mut egui::Ui, (units, su): (lc_core::Units, lc_cor
         }
         if dev.has_z {
             ui.label(tr("Z height"));
-            ui.add(egui::DragValue::new(&mut l.z_start).speed(0.1).suffix(" mm")).on_hover_text(tr("Machine Z the head goes to before the first pass. 0 together with 0 per pass = Z is not moved."));
+            ui.add(egui::DragValue::new(&mut l.z_start).speed(0.1).unit(" mm")).on_hover_text(tr("Machine Z the head goes to before the first pass. 0 together with 0 per pass = Z is not moved."));
             ui.end_row();
             ui.label(tr("Z per pass"));
-            ui.add(egui::DragValue::new(&mut l.z_step).speed(0.05).suffix(" mm")).on_hover_text(tr("How far Z moves with each further pass (negative goes down on a machine where up is +Z). 0 = Z stays."));
+            ui.add(egui::DragValue::new(&mut l.z_step).speed(0.05).unit(" mm")).on_hover_text(tr("How far Z moves with each further pass (negative goes down on a machine where up is +Z). 0 = Z stays."));
             ui.end_row();
         }
         if dev.heads.len() > 1 {
@@ -515,7 +516,7 @@ pub fn layer_settings_ui(ui: &mut egui::Ui, (units, su): (lc_core::Units, lc_cor
                 ui.end_row();
             }
             ui.label(tr("Scan angle"));
-            ui.add(egui::DragValue::new(&mut l.angle).range(-180.0..=180.0).suffix("°"));
+            ui.add(egui::DragValue::new(&mut l.angle).range(-180.0..=180.0).unit("°"));
             ui.end_row();
             ui.label(tr("Overscan"));
             let r = drag_len(ui, units, &mut l.overscan, 0.1, Some((0.0, 20.0)));
@@ -611,7 +612,7 @@ fn cut_options_ui(ui: &mut egui::Ui, units: lc_core::Units, l: &mut lc_core::Lay
                 });
                 ui.end_row();
                 ui.label(tr("Tab cut power"));
-                ui.add(egui::DragValue::new(&mut l.tabs.cut_power).range(0.0..=100.0).suffix(" %")).on_hover_text(tr("Percent of the layer's power over a tab; 0 = the laser is off."));
+                ui.add(egui::DragValue::new(&mut l.tabs.cut_power).range(0.0..=100.0).unit(" %")).on_hover_text(tr("Percent of the layer's power over a tab; 0 = the laser is off."));
                 ui.end_row();
                 ui.label(tr("Skip inner shapes"));
                 ui.checkbox(&mut l.tabs.skip_inner, "");

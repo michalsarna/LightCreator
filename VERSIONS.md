@@ -2,6 +2,11 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.1.5
+
+* **The units are after the fields, not inside them** (baseCreator v3.0.9): mm, mm/min, mm/s, %, ° and the others stand beside the number in the layers, the device settings and everywhere else.
+* In the device settings **Export…** is light blue and **Cancel** orange.
+
 ## v1.1.4
 
 * **The lines the laser answered with an error are red in the G-code tab** (baseCreator v3.0.8), after a job or a check run (`$C`): the code of the error and what it means beside the line, how many there are and the first one over the text, **Next error** brings them into view one after the other and **Clear the marks** takes them away until the next job.
