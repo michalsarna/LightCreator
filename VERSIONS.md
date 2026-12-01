@@ -6,6 +6,7 @@ Each release gets the next version number and a branch with the same name. Newes
 
 * **A text no longer vanishes when another font is chosen** (baseCreator v3.1.0): the letters a font does not have (fonts of one script without Latin letters) come from the fonts of the program, and a font of signs (Wingdings, Webdings, Symbol) gives its signs for the letters typed, as in other programs.
 * **The list of fonts shows each font**: beside its name, ABCabc written in that font.
+* **The question about saving before closing answers to the keyboard** (baseCreator v3.1.1): **Save** has the frame when it comes, so Enter saves; Tab and Shift+Tab (or the arrows) move the frame through Save, Discard and Cancel, and Escape cancels.
 
 ## v1.1.5
 
