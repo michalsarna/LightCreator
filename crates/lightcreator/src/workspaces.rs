@@ -144,18 +144,35 @@ impl App {
         self.path.is_none() && self.doc.scene.shapes.is_empty() && !self.is_dirty()
     }
 
+    /// A project chosen again that is open already (in the shown tab, or in the one just shown), also after another device was
+    /// chosen on the start screen: true when it is read again from its file into this tab, on the device chosen now; false when
+    /// it has unsaved changes, which stay: it is shown as it is, on the device chosen now.
+    /// `clean_before`: it had no unsaved changes before the device was put into it.
+    fn open_again(&mut self, clean_before: bool) -> bool {
+        if clean_before || !self.is_dirty() {
+            return true;
+        }
+        if let Some(dev) = self.profiles.get(self.active).cloned() {
+            self.doc.device = dev;
+        }
+        self.screen = crate::app::Screen::Editor;
+        self.touch();
+        self.ed.view.need_fit = true;
+        false
+    }
+
     /// Before a project file is put into the shown tab: a blank tab is used, otherwise a new one is made. False when the
     /// file is open in another tab already (that tab is shown) or there is no room.
     pub fn tab_for_file(&mut self, file: &std::path::Path) -> bool {
         self.ensure_tabs();
         let same = |p: &PathBuf| std::fs::canonicalize(p).ok() == std::fs::canonicalize(file).ok();
         if self.path.as_ref().is_some_and(same) {
-            return false;
+            return self.open_again(self.clean_at_start);
         }
         let other = self.tabs_state.parked.iter().position(|w| w.as_ref().is_some_and(|w| w.path.as_ref().is_some_and(same)));
         if let Some(i) = other {
             self.switch_to(i);
-            return false;
+            return self.open_again(false);
         }
         if self.shown_tab_is_blank() {
             return true;
@@ -517,6 +534,54 @@ mod tests {
         assert_eq!(quit_answer(&mut a, Answer::Cancel), Quit::Stopped);
         assert_eq!(a.tab_count(), 2);
         assert!(a.any_dirty());
+    }
+
+    #[test]
+    fn a_project_chosen_again_after_another_device_is_read_again_on_it_or_shown_with_its_changes() {
+        use crate::menu::Act;
+        let ctx = egui::Context::default();
+        let mut a = app();
+        let dir = std::env::temp_dir().join(format!("lc-open-again-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let f = dir.join("heart.cre");
+        let write = |shapes: usize| {
+            let mut d = Document::default();
+            for i in 0..shapes {
+                d.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(20.0 * i as f64, 0.0));
+            }
+            std::fs::write(&f, d.to_json()).unwrap();
+        };
+        write(1);
+        if a.profiles.is_empty() {
+            a.profiles.push(Default::default());
+        }
+        let mut other = a.profiles[0].clone();
+        other.name = "Other laser".into();
+        a.profiles.push(other);
+        a.start_sel = 0;
+        a.start_project(|app| app.open_path(f.clone()));
+        assert_eq!(a.screen, Screen::Editor);
+        a.mark_saved();
+        // Machine › Change device…, another device, the same project from the list: it is read again, on that device.
+        write(2);
+        a.do_act(&ctx, Act::SwitchDevice);
+        a.start_sel = a.profiles.len() - 1;
+        a.start_project(|app| app.open_path(f.clone()));
+        assert_eq!(a.screen, Screen::Editor, "the start screen does not stay");
+        assert_eq!(a.doc.device.name, "Other laser");
+        assert_eq!(a.doc.scene.shapes.len(), 2, "read again from its file");
+        assert_eq!(a.tab_count(), 1);
+        // With unsaved changes: they stay, and the project is shown on the device chosen now.
+        a.doc.add(0, Kind::Rect { w: 5.0, h: 5.0 }, Xf::IDENTITY);
+        a.touch();
+        write(4);
+        a.do_act(&ctx, Act::SwitchDevice);
+        a.start_sel = 0;
+        a.start_project(|app| app.open_path(f.clone()));
+        assert_eq!(a.screen, Screen::Editor);
+        assert_ne!(a.doc.device.name, "Other laser");
+        assert_eq!(a.doc.scene.shapes.len(), 3, "the changes stay");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

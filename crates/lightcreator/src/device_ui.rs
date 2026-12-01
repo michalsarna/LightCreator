@@ -153,7 +153,11 @@ impl App {
     pub fn start_project(&mut self, run: impl FnOnce(&mut App) -> bool) {
         let idx = if self.profiles.is_empty() { self.dummy_index() } else { self.start_sel.min(self.profiles.len() - 1) };
         self.start_sel = idx;
-        if self.enter_editor(idx) && !run(self) {
+        self.clean_at_start = !self.is_dirty();
+        let entered = self.enter_editor(idx);
+        let ran = entered && run(self);
+        self.clean_at_start = false;
+        if entered && !ran {
             self.screen = Screen::Start;
         }
     }

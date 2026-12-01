@@ -249,6 +249,9 @@ pub struct App {
     pub pv: crate::preview_ui::PreviewState,
     /// The project changed (a new one, an opened file, another tab): the overlay on the screen is the one of the project, to be put there.
     pub overlay_reload: bool,
+    /// The shown project had no unsaved changes before the editor was entered from the start screen (entering it puts the chosen
+    /// device into the project, which counts as a change): chosen again from the list there, it is read again from its file.
+    pub clean_at_start: bool,
     pub cam_list: Vec<String>,
     pub cam_index: u32,
     pub cam_error: String,
@@ -472,6 +475,7 @@ impl App {
             show_preview: false,
             pv: Default::default(),
             overlay_reload: false,
+            clean_at_start: false,
             cam_list: vec![],
             cam_index: 0,
             cam_error: String::new(),
