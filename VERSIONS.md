@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.1.6 (not released yet)
+## v1.1.6
 
 * **A text no longer vanishes when another font is chosen** (baseCreator v3.1.0): the letters a font does not have (fonts of one script without Latin letters) come from the fonts of the program, and a font of signs (Wingdings, Webdings, Symbol) gives its signs for the letters typed, as in other programs.
 * **The list of fonts shows each font**: beside its name, ABCabc written in that font.
