@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.1.5
+## v1.1.5 (not released yet)
 
 * **The units are after the fields, not inside them** (baseCreator v3.0.9): mm, mm/min, mm/s, %, ° and the others stand beside the number in the layers, the device settings and everywhere else.
 * In the device settings **Export…** is light blue and **Cancel** orange.
