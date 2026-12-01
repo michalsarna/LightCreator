@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.1.5 (not released yet)
+## v1.1.5
 
 * **A project chosen again after Machine › Change device… opens on the new device**: on the start screen, a click on the project that is open already (in the list of recent files or with Open…) did nothing; now it is read again from its file on the device chosen, or, when it has unsaved changes, shown with them on that device.
 * **The units are after the fields, not inside them** (baseCreator v3.0.9): mm, mm/min, mm/s, %, ° and the others stand beside the number in the layers, the device settings and everywhere else.
