@@ -1,5 +1,6 @@
 //! Start screen (device chooser) and the device configuration window.
 //! The editor can only be entered once at least one device profile exists and one is selected.
+use base_ui::units_ui::UnitAfter;
 use lc_core::ControllerSettings;
 use crate::app::{App, Screen, APP_VERSION};
 use crate::laser::{self, Cmd};
@@ -440,7 +441,7 @@ impl App {
                             drag_speed(ui, u, su, true, &mut d.speeds.max_cut_speed, 50.0, Some((0.0, 60000.0))).on_hover_text(tr("0 = no limit. Layers faster than this get a warning before the job; the time estimate uses at most this speed."));
                             ui.end_row();
                             ui.label(tr("Acceleration"));
-                            ui.add(egui::DragValue::new(&mut d.speeds.acceleration).range(0.0..=100000.0).suffix(" mm/s²")).on_hover_text(tr("0 = not known. With a value the time estimate includes the start and stop ramps and the layer panel suggests an overscan."));
+                            ui.add(egui::DragValue::new(&mut d.speeds.acceleration).range(0.0..=100000.0).unit(" mm/s²")).on_hover_text(tr("0 = not known. With a value the time estimate includes the start and stop ramps and the layer panel suggests an overscan."));
                             ui.end_row();
                             ui.label(tr("Jog step"));
                             drag_len(ui, u, &mut d.jog_step, 0.1, Some((0.1, 200.0)));
@@ -492,9 +493,9 @@ impl App {
                                 if d.axes.has_z {
                                     ui.horizontal(|ui| {
                                         ui.label(tr("Travel"));
-                                        ui.add(egui::DragValue::new(&mut d.axes.z_min).speed(0.5).suffix(" mm"));
+                                        ui.add(egui::DragValue::new(&mut d.axes.z_min).speed(0.5).unit(" mm"));
                                         ui.label("–");
-                                        ui.add(egui::DragValue::new(&mut d.axes.z_max).speed(0.5).suffix(" mm"));
+                                        ui.add(egui::DragValue::new(&mut d.axes.z_max).speed(0.5).unit(" mm"));
                                     });
                                     ui.checkbox(&mut d.axes.flip_z, tr("Up is the negative Z direction"));
                                 }
@@ -569,22 +570,22 @@ impl App {
                             });
                             ui.end_row();
                             base_ui::widgets::var_label(ui, tr("Wavelength"), "wavelength");
-                            ui.add(egui::DragValue::new(&mut h.wavelength_nm).range(0..=20000).suffix(" nm")).on_hover_text(trf("0 = the usual one ({} nm)", &[&h.laser.default_wavelength()]));
+                            ui.add(egui::DragValue::new(&mut h.wavelength_nm).range(0..=20000).unit(" nm")).on_hover_text(trf("0 = the usual one ({} nm)", &[&h.laser.default_wavelength()]));
                             ui.end_row();
                             ui.label(tr("Optical power"));
-                            ui.add(egui::DragValue::new(&mut h.optical_power_w).range(0.0..=1000.0).suffix(" W")).on_hover_text(trf("0 = a typical one ({} W)", &[&h.laser.default_power()]));
+                            ui.add(egui::DragValue::new(&mut h.optical_power_w).range(0.0..=1000.0).unit(" W")).on_hover_text(trf("0 = a typical one ({} W)", &[&h.laser.default_power()]));
                             ui.end_row();
                             ui.label(tr("S-value max ($30)"));
                             ui.add(egui::DragValue::new(&mut h.s_max).range(1.0..=100000.0));
                             ui.end_row();
                             ui.label(tr("Frame power"));
-                            ui.add(egui::DragValue::new(&mut h.frame_power).range(0.0..=10.0).suffix(" %")).on_hover_text(tr("0 % keeps the laser off while framing; 1–2 % shows a dim dot on diode lasers"));
+                            ui.add(egui::DragValue::new(&mut h.frame_power).range(0.0..=10.0).unit(" %")).on_hover_text(tr("0 % keeps the laser off while framing; 1–2 % shows a dim dot on diode lasers"));
                             ui.end_row();
                             ui.label(tr("Frame speed"));
                             drag_speed(ui, u, su, false, &mut h.frame_speed, 0.5, Some((1.0, 1000.0)));
                             ui.end_row();
                             ui.label(tr("Focus power"));
-                            ui.add(egui::DragValue::new(&mut h.focus_power).range(0.0..=10.0).suffix(" %")).on_hover_text(tr("A weak steady beam to set the height by (focus mode). 0 = no focus mode."));
+                            ui.add(egui::DragValue::new(&mut h.focus_power).range(0.0..=10.0).unit(" %")).on_hover_text(tr("A weak steady beam to set the height by (focus mode). 0 = no focus mode."));
                             ui.end_row();
                             ui.label(tr("Beam spot"));
                             ui.horizontal(|ui| {
@@ -606,19 +607,19 @@ impl App {
                             ui.end_row();
                             if h.laser.has_pwm() {
                                 base_ui::widgets::var_label(ui, tr("PWM frequency"), "pwm_freq");
-                                ui.add(egui::DragValue::new(&mut h.pwm_freq_hz).range(0.0..=1_000_000.0).suffix(" Hz"));
+                                ui.add(egui::DragValue::new(&mut h.pwm_freq_hz).range(0.0..=1_000_000.0).unit(" Hz"));
                                 ui.end_row();
                                 ui.label(tr("PWM maximum frequency"));
-                                ui.add(egui::DragValue::new(&mut h.pwm_max_freq_hz).range(0.0..=1_000_000.0).suffix(" Hz"));
+                                ui.add(egui::DragValue::new(&mut h.pwm_max_freq_hz).range(0.0..=1_000_000.0).unit(" Hz"));
                                 ui.end_row();
                                 ui.label(tr("Pulse width"));
-                                ui.add(egui::DragValue::new(&mut h.pulse_width_us).range(0.0..=100_000.0).suffix(" µs"));
+                                ui.add(egui::DragValue::new(&mut h.pulse_width_us).range(0.0..=100_000.0).unit(" µs"));
                                 ui.end_row();
                                 ui.label(tr("Pulse width range"));
                                 ui.horizontal(|ui| {
-                                    ui.add(egui::DragValue::new(&mut h.pulse_min_us).range(0.0..=100_000.0).suffix(" µs"));
+                                    ui.add(egui::DragValue::new(&mut h.pulse_min_us).range(0.0..=100_000.0).unit(" µs"));
                                     ui.label("–");
-                                    ui.add(egui::DragValue::new(&mut h.pulse_max_us).range(0.0..=100_000.0).suffix(" µs"));
+                                    ui.add(egui::DragValue::new(&mut h.pulse_max_us).range(0.0..=100_000.0).unit(" µs"));
                                 });
                                 ui.end_row();
                             }
@@ -839,7 +840,7 @@ impl App {
                                     c.threshold_hours = if limited { Some(100.0) } else { None };
                                 }
                                 if let Some(h) = &mut c.threshold_hours {
-                                    ui.add(egui::DragValue::new(h).range(0.1..=100_000.0).speed(1.0).suffix(" h"));
+                                    ui.add(egui::DragValue::new(h).range(0.1..=100_000.0).speed(1.0).unit(" h"));
                                 }
                                 let text = RichText::new(crate::app::fmt_time(c.secs));
                                 ui.label(if c.is_due() { text.color(Color32::from_rgb(0xe8, 0x8a, 0x1f)).strong() } else { text });
@@ -975,12 +976,12 @@ impl App {
                     if crate::window_ui::save_button_enabled(ui, valid, &tr("Save")).clicked() {
                         save = true;
                     }
-                    if !must_create && ui.button(tr("Cancel")).clicked() {
+                    if !must_create && base_ui::window::cancel_button(ui, &tr("Cancel")).clicked() {
                         cancel = true;
                     }
                     if cfg.idx.is_some() {
                         ui.separator();
-                        if crate::window_ui::save_button_enabled(ui, true, &tr("Export…")).on_hover_text(tr("Save this profile to a file")).clicked() {
+                        if base_ui::window::export_button(ui, &tr("Export…")).on_hover_text(tr("Save this profile to a file")).clicked() {
                             export = true;
                         }
                         if on_start {

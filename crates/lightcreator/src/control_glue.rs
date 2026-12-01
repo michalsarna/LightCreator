@@ -2,6 +2,7 @@
 //! `base_ui::control_ui`), driven through what is special to a laser: the controllers (GRBL, Marlin…), the margins and
 //! limits of a jog, and a job that counts from the machine's zero. So the positions are shown but the work zero is not moved
 //! from here, there is no spindle and no probe, and nothing is sent that the controller of the device does not understand.
+use base_ui::units_ui::UnitAfter;
 use crate::app::App;
 use crate::i18n::tr;
 use crate::laser::Cmd;
@@ -298,7 +299,7 @@ impl App {
                 .on_hover_text(tr("Home: the design is burned where it lies on the work area, counted from the machine's zero. Current position: the top-left corner of the design is put where the laser head stands now (jobs, frames and the dry run), and the job ends there. Exported files always count from the machine's zero."));
                 ui.end_row();
                 ui.label(tr("Frame power"));
-                ui.add(egui::DragValue::new(&mut self.doc.device.heads[0].frame_power).range(0.0..=10.0).suffix(" %")).on_hover_text(tr("0 % keeps the laser off while framing; 1–2 % shows a dim dot on diode lasers"));
+                ui.add(egui::DragValue::new(&mut self.doc.device.heads[0].frame_power).range(0.0..=10.0).unit(" %")).on_hover_text(tr("0 % keeps the laser off while framing; 1–2 % shows a dim dot on diode lasers"));
                 ui.end_row();
             });
         });
