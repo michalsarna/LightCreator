@@ -534,10 +534,13 @@ impl App {
         self.pv.orbit3.under = true;
         v3::handle_input(ui, resp, &mut self.pv.orbit3);
         // The jobs of the other faces, whole.
-        let stamp = self.job_stamp();
+        // They hang on the project, not on which face is shown: a switch of the face keeps them, a change makes them again (all
+        // the faces at once, on all the cores).
+        let stamp = (self.revision - self.switch_revisions) * 2 + u64::from(self.one_by_one);
         if self.doc.two.is_some() && self.pv.face_jobs.as_ref().is_none_or(|(k, _)| *k != stamp) {
             let opts = gcode::JobOptions { one_by_one: self.one_by_one, side_note: None, then: vec![] };
-            let jobs = (0..solid.count()).map(|i| gcode::generate_with(&self.doc.with_face(i).on_work_area(), None, &opts)).collect();
+            let faces: Vec<usize> = (0..solid.count()).collect();
+            let jobs = lc_core::ops::par_map(&faces, |&i| gcode::generate_with(&self.doc.with_face(i).on_work_area(), None, &opts));
             self.pv.face_jobs = Some((stamp, jobs));
         }
         // The object lies as the laser sees the shown face: that face up, so the switch of the faces turns it.
@@ -717,6 +720,37 @@ mod tests {
         let (c, d) = super::clip_to(p, q, bw, bh).unwrap();
         assert!((c.x - (bw - 10.0)).abs() < 1e-9 && (d.x - bw).abs() < 1e-9);
         assert!(super::clip_to(lc_core::Pt::new(bw + 1.0, 5.0), lc_core::Pt::new(bw + 9.0, 5.0), bw, bh).is_none());
+    }
+
+    /// The object of a block in 3D shows the jobs of all its faces: a switch of the face keeps them (they were made again at each
+    /// switch, which made the preview of a block slow), a change of the project makes them again.
+    #[test]
+    fn the_jobs_of_the_faces_stay_when_the_face_is_switched_and_follow_a_change() {
+        let (mut a, ctx) = editor();
+        assert!(a.make_faces(lc_core::faces::Solid::block(100.0, 80.0, 60.0)));
+        a.doc.add(0, lc_core::Kind::Rect { w: 20.0, h: 10.0 }, lc_core::Xf::translate(10.0, 10.0));
+        a.touch();
+        a.show_preview = true;
+        a.pv.box3d = Some(true);
+        let mut frame = |a: &mut App| {
+            let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+                a.preview_window(ui.ctx());
+                egui::CentralPanel::no_frame().show(ui, |ui| a.preview_work_panel(ui));
+            });
+            out.textures_delta.clear();
+            a.pv.face_jobs.as_ref().map(|(k, jobs)| (*k, jobs.iter().map(|j| j.moves.len()).collect::<Vec<_>>()))
+        };
+        let (k0, moves0) = frame(&mut a).expect("the jobs of the faces");
+        assert_eq!(moves0.len(), 6);
+        assert!(moves0[0] > 0 && moves0[1..].iter().all(|n| *n == 0), "the rectangle is on face A: {moves0:?}");
+        a.show_face(2);
+        let (k1, moves1) = frame(&mut a).unwrap();
+        assert_eq!((k1, &moves1), (k0, &moves0), "the same jobs after the switch");
+        a.doc.add(0, lc_core::Kind::Rect { w: 20.0, h: 10.0 }, lc_core::Xf::translate(40.0, 10.0));
+        a.touch();
+        let (k2, moves2) = frame(&mut a).unwrap();
+        assert_ne!(k2, k0, "made again after a change");
+        assert!(moves2[2] > 0, "the new rectangle is on face C, shown now: {moves2:?}");
     }
 
     #[test]

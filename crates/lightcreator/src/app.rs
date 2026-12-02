@@ -118,6 +118,9 @@ pub struct App {
     pub recent: Vec<PathBuf>,
     pub status: String,
     pub revision: u64,
+    /// How many of the steps of `revision` were switches of the shown face (or side): `revision` less these counts the changes of the
+    /// project itself, which the jobs of all the faces hang on.
+    pub switch_revisions: u64,
     /// Revision at the last save by hand (or open / new), and at the last auto-save.
     pub saved_revision: u64,
     /// What the Control tab remembers between frames, the arrow keys that jog, and where the last report said the head is.
@@ -383,6 +386,7 @@ impl App {
             recent: saved("recent_files").and_then(|j| serde_json::from_str::<Vec<PathBuf>>(&j).ok()).unwrap_or_default().into_iter().take(crate::menu::MAX_RECENT).collect(),
             status: tr("Ready").into(),
             revision: 0,
+            switch_revisions: 0,
             saved_revision: 0,
             ctl: Default::default(),
             keyboard_jog: false,
