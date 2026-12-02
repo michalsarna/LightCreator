@@ -92,6 +92,14 @@ pub fn data_paths() -> &'static lc_core::paths::DataPaths {
 }
 
 fn main() -> eframe::Result {
+    // `--thumbnail <project> <picture> [size]`: the thumbnailer of the file browsers of Linux, without opening a window.
+    if let Some(code) = lc_core::thumbnail::cli(&std::env::args().collect::<Vec<_>>()) {
+        std::process::exit(code);
+    }
+    // `--mcp`: the drawing tools for an AI assistant (Model Context Protocol on the standard input and output), no window and no machine.
+    if let Some(code) = lc_core::mcp::cli(&std::env::args().collect::<Vec<_>>(), "LightCreator", app::APP_VERSION) {
+        std::process::exit(code);
+    }
     let mut viewport = eframe::egui::ViewportBuilder::default()
         .with_title(format!("LightCreator {}", app::APP_VERSION))
         .with_app_id("lightcreator")

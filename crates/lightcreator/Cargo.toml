@@ -43,6 +43,8 @@ extended-description = "Design shapes, import SVG, configure cut layers and stre
 assets = [
   ["target/release/lightcreator", "usr/bin/", "755"],
   ["../../assets/lightcreator.desktop", "usr/share/applications/", "644"],
+  ["../../assets/lightcreator-mime.xml", "usr/share/mime/packages/lightcreator.xml", "644"],
+  ["../../assets/lightcreator.thumbnailer", "usr/share/thumbnailers/lightcreator.thumbnailer", "644"],
   ["../../assets/icons/icon-48.png", "usr/share/icons/hicolor/48x48/apps/lightcreator.png", "644"],
   ["../../assets/icons/icon-128.png", "usr/share/icons/hicolor/128x128/apps/lightcreator.png", "644"],
   ["../../assets/icons/icon-256.png", "usr/share/icons/hicolor/256x256/apps/lightcreator.png", "644"],
@@ -60,6 +62,8 @@ assets = [
 assets = [
   { source = "target/release/lightcreator", dest = "/usr/bin/lightcreator", mode = "755" },
   { source = "assets/lightcreator.desktop", dest = "/usr/share/applications/lightcreator.desktop", mode = "644" },
+  { source = "assets/lightcreator-mime.xml", dest = "/usr/share/mime/packages/lightcreator.xml", mode = "644" },
+  { source = "assets/lightcreator.thumbnailer", dest = "/usr/share/thumbnailers/lightcreator.thumbnailer", mode = "644" },
   { source = "assets/icons/icon-48.png", dest = "/usr/share/icons/hicolor/48x48/apps/lightcreator.png", mode = "644" },
   { source = "assets/icons/icon-128.png", dest = "/usr/share/icons/hicolor/128x128/apps/lightcreator.png", mode = "644" },
   { source = "assets/icons/icon-256.png", dest = "/usr/share/icons/hicolor/256x256/apps/lightcreator.png", mode = "644" },
