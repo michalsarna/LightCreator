@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.2.1
+
+* **A project file shows the icon of the program that created it** (baseCreator v3.5.3): the Finder of a Mac and the file browsers of Linux (the thumbnailer, `lightcreator --thumbnail`) show a `.cre` with the icon of LightCreator, MillCreator, PenCreator or BaseCreator, the creator of the project, in place of the picture of its drawing. The picture stays in the file for the start screen. A protected project keeps the icon of the kind of file.
+
 ## v1.2.0
 
 * **The preview of a block or a post in 3D is much quicker**: the jobs of all its faces are kept when another face is shown (they were made again at every switch of the face) and made again only when the project changes. On the test project of six faces the preview of all of them went from 3.4 s to 0.67 s.
