@@ -2,12 +2,13 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.1.7 (not released yet)
+## v1.2.0 (not released yet)
 
 * **The preview of a block or a post in 3D is much quicker**: the jobs of all its faces are kept when another face is shown (they were made again at every switch of the face) and made again only when the project changes. On the test project of six faces the preview of all of them went from 3.4 s to 0.67 s.
 * **The project files keep a small picture of their drawing** (baseCreator v3.3.0): the start screen shows it beside the recent projects (and a bigger one over them), the Finder of a Mac shows it as the icon of a saved project, and on Linux the file browsers show it (the packages bring the type of the `.cre` files and a thumbnailer). A protected project keeps its picture inside the encryption.
 * **Drawing tools for an AI assistant** (baseCreator v3.3.0): `lightcreator --mcp` is a server of the Model Context Protocol that Claude Desktop, Claude Code and other MCP clients start, to make and change drawings and save them as projects. Only the drawing: no tool reaches the machine, no window opens, protected projects are not opened.
 * **A 3D mouse (SpaceMouse) turns, moves and zooms the 3D view** (baseCreator v3.4.0), read without the driver of the maker; nothing happens without one. Not on FreeBSD.
+* **The MCP server can be switched off** (baseCreator v3.5.0): *Program options*, *MCP server*, under the web server. Off, `lightcreator --mcp` does not start, and a server that already runs refuses every tool.
 
 ## v1.1.6
 

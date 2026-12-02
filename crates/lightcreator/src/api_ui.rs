@@ -86,6 +86,8 @@ impl App {
     /// The part of "Program options" about the web server and API.
     pub fn api_options_ui(&mut self, ui: &mut egui::Ui) {
         self.web.options_ui(ui, true);
+        ui.end_row();
+        self.web.mcp_options_ui(ui);
     }
 }
 
