@@ -40,6 +40,10 @@
   pressed again. The Overlay button follows Camera view and is always visible; it is greyed out until there is a
   picture to show (a saved photo, or the live camera while its window is open) and then switches it on the work area.
   Start / STOP are written in capitals.
+* **Quick 3D preview of a block:** the jobs of all faces are kept across face switches and made again only when the project changes (six faces: about 0.6 s instead of 3.4 s).
+* **Pictures of projects:** a `.cre` keeps a small picture of its drawing (inside the encryption when protected): on the start screen, as the Finder icon on macOS, and in the Linux file browsers (thumbnailer, `lightcreator --thumbnail`).
+* **Drawing tools for AI assistants (MCP):** `lightcreator --mcp` lets Claude and other MCP clients make, change and save drawings; no tool reaches the machine; can be switched off in Program options.
+* **3D mouse:** a 3Dconnexion SpaceMouse turns, moves and zooms the 3D view, read without the maker's driver (not on FreeBSD).
 * **Web server and API** (Program options, off by default, protected by an access phrase): a web page (two columns on a computer, one on a phone; the camera, the control panel, the project that opens full screen with zoom, move and reset; the colour schemes of the program) with the state of the machine, the project and a camera, and an API for the status, the project as SVG, the cameras and the commands stop, home, cancel jog, jog and camera choice. Listens only on this computer unless you allow the network. See the wiki page Web Server and API.
 * **Delete buttons:** everything that deletes (devices, cameras, zones, macros, counters, clipart, nodes, the overlay...) has a bin icon and is red.
 * **Description tab:** a plain multi-line text about the project in the side panel (it can be moved like the other tabs), saved in the project file.

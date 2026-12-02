@@ -37,3 +37,17 @@
 | `POST /api/camera/select?index=N` | 카메라 N을 활성 카메라로 설정 |
 
 명령은 해당 버튼의 규칙을 따릅니다. 여기에 있는 기능은 아직 실제 하드웨어에서 시험하지 않았으며, 서버 자체는 테스트로 검증됩니다.
+
+## AI 어시스턴트를 위한 그리기 도구 (MCP)
+
+`lightcreator --mcp`는 표준 입력과 출력으로 [Model Context Protocol](https://modelcontextprotocol.io) 서버를 실행합니다. MCP를 지원하는 AI 어시스턴트(Claude Desktop, Claude Code 등)가 이를 통해 도면을 만들고 바꾸며 LightCreator이(가) 여는 프로젝트로 저장할 수 있습니다. **도면만 다룹니다**: 기계용 도구는 없고(연결, 조그, 작업, 콘솔 없음), 창이 열리지 않으며, 보호된 프로젝트는 열지도 덮어쓰지도 않습니다. 위의 웹 서버는 켜져 있지 않아도 됩니다.
+
+도구: `new_drawing`, `open_project`, `save_project`, `describe`, `picture`(윤곽의 PNG), `add_rectangle`, `add_ellipse`, `add_polyline`, `add_text`, `add_svg`, `move_shapes`, `rotate_shapes`, `scale_shapes`, `set_layer`, `delete_shapes`, `list_fonts`. 길이는 밀리미터이고, x는 오른쪽, y는 작업 영역 왼쪽 위에서 아래쪽입니다. 레이어는 0~63입니다.
+
+Claude Code: `claude mcp add lightcreator -- lightcreator --mcp`(프로그램이 `PATH`에 없으면 전체 경로 사용). Claude Desktop의 `claude_desktop_config.json`:
+
+```json
+{ "mcpServers": { "lightcreator": { "command": "/path/to/lightcreator", "args": ["--mcp"] } } }
+```
+
+**끄기**: **프로그램 옵션**, 웹 서버 아래의 **MCP 서버**(처음에는 켜짐). 끄면 `lightcreator --mcp`가 시작되지 않고(이유를 알려 줌), 이미 실행 중인 서버는 모든 도구를 거부합니다.
