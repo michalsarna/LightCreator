@@ -53,3 +53,5 @@ Claude Code: `claude mcp add lightcreator -- lightcreator --mcp` (with the full 
 ```json
 { "mcpServers": { "lightcreator": { "command": "/path/to/lightcreator", "args": ["--mcp"] } } }
 ```
+
+**Switching it off**: *Program options*, *MCP server*, under the web server (on at first). Off, `lightcreator --mcp` does not start (it says why), and a server that already runs refuses every tool.
