@@ -266,6 +266,7 @@ impl App {
     /// Show face `i` (side B of a sheet is 1); undo can take it back.
     pub fn show_face(&mut self, i: usize) {
         if self.doc.two.as_ref().is_some_and(|t| t.shown != i && i < t.others.len()) {
+            let before = self.revision;
             self.checkpoint();
             let solid = self.doc.two.as_ref().is_some_and(|t| t.is_solid());
             self.doc.show_face(i);
@@ -277,6 +278,7 @@ impl App {
                 self.ed.view.need_fit = true;
             }
             self.touch();
+            self.switch_revisions += self.revision - before;
         }
     }
 

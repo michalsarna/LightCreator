@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+
+## v1.1.7 (not released yet)
+
+* **The preview of a block or a post in 3D is much quicker**: the jobs of all its faces are kept when another face is shown (they were made again at every switch of the face) and made again only when the project changes. On the test project of six faces the preview of all of them went from 3.4 s to 0.67 s.
 ## v1.1.6
 
 * **A text no longer vanishes when another font is chosen** (baseCreator v3.1.0): the letters a font does not have (fonts of one script without Latin letters) come from the fonts of the program, and a font of signs (Wingdings, Webdings, Symbol) gives its signs for the letters typed, as in other programs.
