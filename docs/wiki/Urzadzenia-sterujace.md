@@ -37,6 +37,15 @@ Ruch w X i Y (i w Z, gdy urządzenie je ma), Stop, Pauza, Wznów, Bazuj, Odbloku
 * Klawiatura nic nie robi podczas pisania w polu ani z wciśniętym Ctrl, Cmd lub Alt. Przy podłączonej maszynie jej klawisze idą do maszyny, nie do edytora: przy pierwotnych klawiszach strzałki nie przesuwają zaznaczonego kształtu aż do rozłączenia.
 * Urządzenie nie zastępuje wyłącznika awaryjnego. Trzymaj rękę blisko prawdziwego.
 
+## Mysz 3D
+
+**Mysz 3D** (3Dconnexion SpaceMouse, SpaceNavigator, SpaceExplorer i podobne) porusza widok 3D bloku w podglądzie. Nie trzeba jej ustawiać i nie ma klawiszy do przypisania:
+
+* obrót nakładki: obraca bryłę wokół; przechylenie w przód lub w tył: pochyla ją;
+* pchnięcie w bok albo uniesienie i wciśnięcie: przesuwa widok; pociągnięcie lub pchnięcie: przybliża.
+
+Program czyta ją bezpośrednio jako urządzenie USB (HID), bez sterownika producenta. Szuka jej, gdy widok 3D pokazuje się pierwszy raz, a potem co kilka sekund, więc można ją podłączyć w dowolnej chwili; bez niej nic się nie dzieje. Gdy urządzenie trzyma sterownik producenta (3DxWare), program może go nie widzieć: wtedy zamknij sterownik. Na Linuksie użytkownik musi mieć dostęp do urządzenia (`/dev/hidraw…`, reguła udev). Nie działa na FreeBSD.
+
 ## Kopia zapasowa
 
 Urządzenia, ich klawisze i wybór domyślnego są w kopii zapasowej każdego z trzech programów (`control_devices` w `app.ron`), a wybór dla maszyny zapisuje się z maszyną. Przywracanie zastępuje definicje we wszystkich trzech programach, bo są wspólne; starsza kopia bez nich ich nie rusza. Na dysku są w `control_devices.json` we wspólnym folderze danych.

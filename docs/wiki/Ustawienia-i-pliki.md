@@ -30,6 +30,15 @@ Pasek statusu na dole pokazuje stan urządzenia (z kropką: zielona po połącze
 
 **Drukuj** wysyła stronę do drukarki systemowej: `lp` w macOS i Linuksie (z wyborem drukarek wylistowanych przez system) oraz czasownik **Drukuj** (Print) domyślnej przeglądarki PDF w Windows (drukarka domyślna). Alternatywą są **Zapisz jako PDF…** i **Otwórz PDF** (drukowanie z przeglądarki z większą liczbą opcji). Podglądem wydruku jest sam PDF. Nic z tego nie było jeszcze próbowane na prawdziwych drukarkach.
 
+## Obrazek projektu
+
+Każdy zapis umieszcza w pliku mały obrazek rysunku (PNG, na początku pliku, robiony od nowa przy każdym zapisie). W projekcie chronionym hasłem jest wewnątrz szyfrowania, więc bez hasła nic z rysunku nie widać.
+
+* **Ekran startowy** pokazuje go przy każdym ostatnim projekcie; wskazanie projektu pokazuje większy, z miejscem pliku.
+* **macOS**: Finder pokazuje obrazek jako ikonę projektu zapisanego przez program.
+* **Linux**: pakiety (.deb, .rpm) przynoszą typ pliku `application/x-creator-project` i program miniatur, więc menedżery plików (Pliki, Dolphin, Thunar…) pokazują rysunek pliku `.cre`. Ręcznie: `lightcreator --thumbnail projekt.cre obrazek.png [rozmiar]`.
+* **Windows**: Eksplorator pokazuje ikonę rodzaju pliku.
+
 ## Ochrona hasłem
 
 Projekt można chronić hasłami: w **Ustawieniach projektu…** LightCreatora, MillCreatora i PenCreatora oraz w **Plik → Ustawienia strony…** BaseCreatora, w części **Ochrona**.

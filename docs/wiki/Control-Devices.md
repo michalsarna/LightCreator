@@ -37,6 +37,15 @@ Move X and Y (and Z when the device has it), Stop, Pause, Resume, Home, Unlock, 
 * The keyboard does nothing while you type in a field or hold Ctrl, Cmd or Alt. With a machine connected its keys go to the machine, not to the editor: with the first keys the arrows stop moving the selected shape until you disconnect.
 * A device does not replace an emergency stop. Keep your hand near the real one.
 
+## 3D mouse
+
+A **3D mouse** (3Dconnexion SpaceMouse, SpaceNavigator, SpaceExplorer and the like) moves the 3D view of a block in the preview. It needs no setting up and has no keys to set:
+
+* twist the cap: turn the object round; tilt it forward or back: tip it;
+* push it sideways, or lift and press it: move the view; pull or push it: zoom.
+
+It is read directly as a USB device (HID), without the driver of the maker. It is looked for when a 3D view is first shown and every few seconds after, so it can be plugged in at any time; without one nothing happens. When the driver of the maker (3DxWare) holds the device, the program may not see it: quit the driver then. On Linux the user needs access to the device (`/dev/hidraw…`, a udev rule). Not on FreeBSD.
+
 ## Backup
 
 The devices, their keys and the default one are in the backup of each of the three programs (`control_devices` in `app.ron`), and the choice of a machine is kept with the machine. Restoring replaces the definitions in all three programs, because they are common; an older backup without them leaves them alone. On disk they are in `control_devices.json` in the shared data folder.

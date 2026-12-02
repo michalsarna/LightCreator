@@ -30,6 +30,15 @@ The status bar at the bottom shows the state of the device (with a dot: green wh
 
 **Print** sends the page to the system printer: `lp` on macOS and Linux (with a choice of the printers the system lists) and the *Print* verb of the default PDF viewer on Windows (the default printer). **Save as PDF…** and **Open the PDF** (print from the viewer with more options) are the alternatives. Print preview is the PDF itself. Nothing here has been tried on real printers yet.
 
+## The picture of the project
+
+Every save puts a small picture of the drawing into the file (a PNG, first in the file, made again at each save). In a protected project it is inside the encryption, so nothing of the drawing is seen without a password.
+
+* **The start screen** shows it beside every recent project; pointing at a project shows a bigger one, with the place of the file.
+* **macOS**: the Finder shows the picture as the icon of a project the program saved.
+* **Linux**: the packages (.deb, .rpm) bring the type of file `application/x-creator-project` and a thumbnailer, so the file browsers (Files, Dolphin, Thunar…) show the drawing of a `.cre`. By hand: `lightcreator --thumbnail project.cre picture.png [size]`.
+* **Windows**: the Explorer shows the icon of the kind of file.
+
 ## Password protection
 
 A project can be protected with passwords: in **Project setup…** of LightCreator, MillCreator and PenCreator, and in **File → Page setup…** of BaseCreator, part **Protection**.
