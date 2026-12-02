@@ -289,8 +289,7 @@ impl App {
                         ui.label(RichText::new(tr("Open recent")).color(theme::text_dim()));
                         let mut chosen = None;
                         for (i, p) in self.recent.iter().enumerate().take(5) {
-                            let name = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-                            if ui.add_sized([ui.available_width(), 24.0], egui::Button::new(name)).on_hover_text(p.display().to_string()).clicked() {
+                            if base_ui::start::recent_button(ui, p).clicked() {
                                 chosen = Some(i as u8);
                             }
                         }

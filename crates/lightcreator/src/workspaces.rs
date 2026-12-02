@@ -266,7 +266,10 @@ impl App {
                 base_ui::authorship_ui::stamp(&mut w.doc.others.authorship, "LightCreator", crate::app::APP_VERSION, true);
             }
             let ok = match &w.path {
-                Some(p) => lc_core::autosave::write_atomic(p, &w.lock.seal(w.doc.to_json())).is_ok(),
+                Some(p) => lc_core::autosave::write_atomic(p, &w.lock.seal(w.doc.to_json())).is_ok_and(|_| {
+                    base_ui::start::set_file_icon(p);
+                    true
+                }),
                 None => lc_core::autosave::save_slot(&base, "lightcreator", w.slot, &w.lock.seal(w.doc.to_json())).is_ok(),
             };
             if ok {

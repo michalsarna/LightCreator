@@ -35,3 +35,21 @@ Wszystkie odpowiedzi to JSON, o ile nie napisano inaczej. Polecenia wymagają `P
 | `POST /api/camera/select?index=N` | ustawia kamerę N jako aktywną |
 
 Polecenia podlegają regułom przycisków, które zastępują. Nic z tego nie było jeszcze próbowane na prawdziwym sprzęcie; sam serwer jest pokryty testami.
+
+## Narzędzia rysunku dla asystentów AI (MCP)
+
+`lightcreator --mcp` uruchamia serwer [Model Context Protocol](https://modelcontextprotocol.io) na standardowym wejściu i wyjściu: asystent AI,
+który mówi MCP (Claude Desktop, Claude Code i inne), może nim tworzyć i zmieniać rysunki i zapisywać je jako projekty, które LightCreator
+otwiera. **Tylko rysunek**: nie ma żadnego narzędzia do maszyny (połączenia, przesuwu, zadania ani konsoli), nie otwiera się żadne
+okno, a projekty chronione hasłem nie są ani otwierane, ani nadpisywane. Serwer WWW opisany wyżej nie musi być włączony.
+
+Narzędzia: `new_drawing`, `open_project`, `save_project`, `describe`, `picture` (PNG obrysów), `add_rectangle`, `add_ellipse`,
+`add_polyline`, `add_text`, `add_svg`, `move_shapes`, `rotate_shapes`, `scale_shapes`, `set_layer`, `delete_shapes`, `list_fonts`.
+Długości w milimetrach, x w prawo, y w dół od lewego górnego rogu obszaru roboczego; warstwy od 0 do 63.
+
+Claude Code: `claude mcp add lightcreator -- lightcreator --mcp` (z pełną ścieżką programu, gdy nie ma go w `PATH`, np.
+`/Applications/LightCreator.app/Contents/MacOS/lightcreator` na Macu). Claude Desktop, w `claude_desktop_config.json`:
+
+```json
+{ "mcpServers": { "lightcreator": { "command": "/ścieżka/do/lightcreator", "args": ["--mcp"] } } }
+```

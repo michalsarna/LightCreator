@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=lightcreator
+Exec=lightcreator --thumbnail %i %o %s
+MimeType=application/x-creator-project;

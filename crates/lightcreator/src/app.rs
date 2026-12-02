@@ -782,6 +782,7 @@ impl App {
                     let name = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                     self.toast(trf("File saved: {}", &[&name]));
                     self.add_recent(&p);
+                    base_ui::start::set_file_icon(&p);
                     self.path = Some(p);
                     self.mark_saved();
                 }

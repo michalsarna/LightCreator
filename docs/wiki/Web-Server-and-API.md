@@ -35,3 +35,21 @@ All answers are JSON unless said otherwise. Commands need `POST`.
 | `POST /api/camera/select?index=N` | makes camera N the active one |
 
 The commands follow the rules of the buttons they stand for. Nothing here has been tried against real hardware yet; the server itself is covered by tests.
+
+## Drawing tools for AI assistants (MCP)
+
+`lightcreator --mcp` runs a server of the [Model Context Protocol](https://modelcontextprotocol.io) on the standard input and output: an AI
+assistant that speaks MCP (Claude Desktop, Claude Code and others) can make and change drawings with it and save them as projects
+that LightCreator opens. **Only the drawing**: there is no tool for the machine (no connection, jog, job or console), no window opens,
+and protected projects are neither opened nor overwritten. The web server above does not need to be on.
+
+The tools: `new_drawing`, `open_project`, `save_project`, `describe`, `picture` (a PNG of the outlines), `add_rectangle`,
+`add_ellipse`, `add_polyline`, `add_text`, `add_svg`, `move_shapes`, `rotate_shapes`, `scale_shapes`, `set_layer`, `delete_shapes`,
+`list_fonts`. Lengths are millimetres, x to the right and y down from the top left of the work area; layers are 0 to 63.
+
+Claude Code: `claude mcp add lightcreator -- lightcreator --mcp` (with the full path of the program when it is not on the `PATH`, e.g.
+`/Applications/LightCreator.app/Contents/MacOS/lightcreator` on a Mac). Claude Desktop, in `claude_desktop_config.json`:
+
+```json
+{ "mcpServers": { "lightcreator": { "command": "/path/to/lightcreator", "args": ["--mcp"] } } }
+```

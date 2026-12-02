@@ -51,6 +51,7 @@ impl App {
         if self.path.is_some() {
             // The real file is up to date, so there is nothing left to ask about when closing.
             self.saved_revision = self.revision;
+            base_ui::start::set_file_icon(&target);
         }
         self.last_autosave = Instant::now();
         Some(target)
