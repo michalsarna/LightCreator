@@ -1171,6 +1171,18 @@ impl App {
         base_ui::area_note::tell(off, partly, several);
     }
 
+    /// The preview is opened or closed (by the person: the menu or the button *Preview…* of the toolbar); opened, it tells what the
+    /// job leaves out beside the work area.
+    pub fn toggle_preview_window(&mut self) {
+        if self.show_preview {
+            self.show_preview = false;
+        } else {
+            self.open_preview_window();
+            self.pv_tab_shown = true;
+            self.cam_tab_shown = false;
+        }
+    }
+
     /// The preview window is opened (by the person): what the job leaves out is told when it was closed.
     pub fn open_preview_window(&mut self) {
         if !self.show_preview {
@@ -1685,15 +1697,7 @@ impl App {
                 }
             }
             Act::TogglePreview => self.preview_on = !self.preview_on,
-            Act::TogglePreviewWindow => {
-                if self.show_preview {
-                    self.show_preview = false;
-                } else {
-                    self.open_preview_window();
-                    self.pv_tab_shown = true;
-                    self.cam_tab_shown = false;
-                }
-            }
+            Act::TogglePreviewWindow => self.toggle_preview_window(),
             Act::DeviceSettings => self.show_device = true,
             Act::SwitchDevice => {
                 self.start_sel = self.active;

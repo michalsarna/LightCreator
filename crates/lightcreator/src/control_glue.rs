@@ -268,7 +268,7 @@ impl App {
         }
         base_ui::editor::dims_button(ui, &mut self.ed);
         if window_toggle(ui, &tr("Preview…"), &tr("Open the preview window"), self.show_preview, true) {
-            self.show_preview = !self.show_preview;
+            self.toggle_preview_window();
         }
         if self.doc.device.stream_url().is_some() && window_toggle(ui, &tr("Camera view"), &tr("Show the live camera picture of this machine"), self.show_stream, true) {
             self.show_stream = !self.show_stream;
