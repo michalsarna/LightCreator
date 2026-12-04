@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.2.2 (not released yet)
+## v1.2.2
 
 * **The button *Preview…* of the toolbar tells about the objects beside the work area** too, as the menu *View → Preview* does (and as MillCreator and PenCreator do): how many are left out of the job and how many reach beyond its edge.
 * **Newer libraries** (baseCreator v3.5.4): i_overlay 9.2.1 (a fix for holes when shapes are joined) and zip 9.9.0.
