@@ -527,6 +527,12 @@ mod tests {
         tell(0, 0, false);
         a.open_preview_window();
         assert_eq!(shown(), None, "not again while it is open");
+        // The button Preview… of the toolbar (and the menu) closes it and tells again when it opens it.
+        a.toggle_preview_window();
+        assert!(!a.show_preview);
+        a.toggle_preview_window();
+        assert!(a.show_preview);
+        assert_eq!(shown(), Some(Outside { count: 2, partly: 0, several: true }), "the button of the toolbar");
         // The machine burns the side that is shown.
         assert_eq!(a.outside_objects(false), (1, 0, false));
     }
