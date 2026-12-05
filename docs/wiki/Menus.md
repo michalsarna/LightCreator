@@ -180,7 +180,7 @@ The commands work on the selection. Most of them are also in the right-click men
 | Entry | Key | What it does |
 |---|---|---|
 | **View options…** | | Grids, colours of the work area and around it, line thickness, layer names, variable names, preview of the G-code after saving. See [Design Tools](Design-Tools#view-and-navigation). The font size and colours of the **G-code console**. |
-| **Program options…** | | Auto-save, the update check at start, the units, the **Rendering quality** of the previews (1 quick … 5 sharp), the web server and API. See [Settings and Files](Settings-and-Files) and [Web Server and API](Web-Server-and-API). **MCP server**: let AI assistants draw with the program (see [Web Server and API](Web-Server-and-API)). |
+| **Program options…** | | Auto-save, the update check at start, the units, the **Rendering quality** of the previews (1 quick … 5 sharp), the web server and API. See [Settings and Files](Settings-and-Files) and [Web Server and API](Web-Server-and-API). **MCP server**: let AI assistants draw with the program (see [Web Server and API](Web-Server-and-API)). **Project setup**: show the project setup window for a new project (on by default; off, a new project starts on the work area of the machine, as **Skip** leaves it). |
 | **Plugins…** | | Installs, switches and removes plugins; the official list. See [Plugins](Plugins). |
 | **Language** ▸ | | One of the 38 languages of the interface. |
 | **Colour scheme** ▸ | | One of the colour schemes. |
