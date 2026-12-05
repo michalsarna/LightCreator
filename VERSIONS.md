@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.2.5 (not released yet)
+## v1.2.5
 
 * **Program options open at the size that shows all their content** (baseCreator v3.5.7), within the screen, and no longer grow after they opened; a line now stands between the options of projects and the web server.
 * **A project of another program says so before it opens** (baseCreator v3.5.6): a `.cre` created in another of the programs (LightCreator, MillCreator, PenCreator, BaseCreator) opens after a window with **Open in …** when that program is installed on the computer, **Download …** (its part of the page of the programs) when it is not, **Open here** and **Cancel**. **Don't show again** switches the window off; **Settings → Program options → Projects of other programs** switches it on again. Recovered unsaved work opens without it.
