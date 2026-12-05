@@ -60,6 +60,8 @@ impl App {
     /// Open the recovery file of `slot` (unlocked already when it is protected) as unsaved work in a tab.
     pub(crate) fn recover_one(&mut self, path: std::path::PathBuf, slot: usize) {
         let recent = self.recent.clone();
+        // The own unsaved work: no question about the program that created the project.
+        self.other_program.pass(&path);
         if self.screen == crate::app::Screen::Start {
             self.start_project(|app| app.open_path(path));
         } else {
@@ -183,7 +185,7 @@ impl App {
         // Also while closed: the window forgets what it kept from when it opened.
         let mut open = self.show_options;
         // Cancel gives back the options as they were when the window opened.
-        let now = (self.check_updates, self.autosave_opts, self.ed.grid_prefs.units, self.ed.grid_prefs.render_quality, self.ed.grid_prefs.setup_on_new);
+        let now = (self.check_updates, self.autosave_opts, self.ed.grid_prefs.units, self.ed.grid_prefs.render_quality, self.ed.grid_prefs.setup_on_new, self.ed.grid_prefs.other_program_note);
         let end = base_ui::options_ui::window(ctx, "w_session_ui_1", [460.0, 520.0], &mut open, now, |ui| {
             use base_ui::widgets::{options_grid, options_line};
             options_grid(ui, "program_options_updates", |ui| {
@@ -198,6 +200,7 @@ impl App {
                 base_ui::units_ui::display_units_row(ui, &mut self.ed.grid_prefs.units);
                 base_ui::view3d::quality_row(ui, &mut self.ed.grid_prefs.render_quality);
                 base_ui::project_setup::options_row(ui, &mut self.ed.grid_prefs.setup_on_new);
+                base_ui::other_program::options_row(ui, &mut self.ed.grid_prefs.other_program_note);
                 self.api_options_ui(ui);
                 ui.end_row();
             });
@@ -205,12 +208,13 @@ impl App {
             // The typeface and size of the G-code tab, the same in every program.
             base_ui::gcode_text_ui::options_section(ui);
         });
-        if let base_ui::options_ui::OptionsEnd::Cancelled((check_updates, autosave_opts, units, quality, setup_on_new)) = end {
+        if let base_ui::options_ui::OptionsEnd::Cancelled((check_updates, autosave_opts, units, quality, setup_on_new, other_program_note)) = end {
             self.check_updates = check_updates;
             self.autosave_opts = autosave_opts;
             self.ed.grid_prefs.units = units;
             self.ed.grid_prefs.render_quality = quality;
             self.ed.grid_prefs.setup_on_new = setup_on_new;
+            self.ed.grid_prefs.other_program_note = other_program_note;
         }
         self.show_options = open;
     }
@@ -433,6 +437,7 @@ impl App {
                         self.unlock.push(base_ui::protect_ui::Prompt::new(path, text, crate::app::RECOVER + f.slot as u32));
                         continue;
                     }
+                    self.other_program.pass(&path);
                     if first {
                         self.start_project(|app| app.open_path(path));
                     } else {

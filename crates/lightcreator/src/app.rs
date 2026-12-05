@@ -108,6 +108,8 @@ pub struct App {
     /// Protected files waiting for their password, and the one just unlocked (its path, JSON and protection) for `open_path`.
     pub unlock: Vec<base_ui::protect_ui::Prompt>,
     pub unlocked: Option<(PathBuf, String, lc_core::protect::Protection)>,
+    /// A project created in another of the programs, before it opens (see `base_ui::other_program`).
+    pub other_program: base_ui::other_program::OtherProgram,
     pub doc: Document,
     /// The state of the editor itself (selection, tool, view, grid, snapping), shared with other applications.
     pub ed: base_ui::editor::EditorState,
@@ -407,6 +409,7 @@ impl App {
             lock: Default::default(),
             unlock: vec![],
             unlocked: None,
+            other_program: Default::default(),
             data_base: crate::data_paths().base.clone(),
             recovery: lc_core::autosave::find_all(&crate::data_paths().base, "lightcreator"),
             autosave_opts: lc_core::autosave::Options::from_settings(|k| saved(k)),
@@ -637,8 +640,8 @@ impl App {
         // A protected project: its password first (`dialogs` comes back here with what it unlocked).
         let unlocked = self.unlocked.take().filter(|(q, ..)| *q == p);
         let protection = unlocked.as_ref().map(|(_, _, pr)| pr.clone());
-        let read = match unlocked {
-            Some((_, json, _)) => Document::from_json(&json),
+        let read = match &unlocked {
+            Some((_, json, _)) => Document::from_json(json),
             None => match std::fs::read_to_string(&p) {
                 Ok(text) if lc_core::protect::is_sealed(&text) => {
                     self.unlock.push(base_ui::protect_ui::Prompt::new(p, text, 0));
@@ -650,6 +653,12 @@ impl App {
         };
         match read {
             Ok(d) => {
+                // A project created in another of the programs: the window says so first (and offers that program).
+                let creator = d.others.authorship.creator.as_ref().map(|c| c.program.as_str());
+                if self.other_program.hold(&p, creator, "LightCreator", self.ed.grid_prefs.other_program_note) {
+                    self.unlocked = unlocked;
+                    return false;
+                }
                 // A project goes into a tab of its own (a blank tab is used as it is); one that is open is shown.
                 if !self.tab_for_file(&p) {
                     return self.path.as_ref().is_some_and(|q| q == &p || std::fs::canonicalize(q).ok() == std::fs::canonicalize(&p).ok());
@@ -1815,7 +1824,24 @@ impl App {
         });
     }
 
+    /// Open a file from outside the program (the system, the window of a project of another program): from the start screen it
+    /// becomes the first tab.
+    pub fn open_from_outside(&mut self, path: PathBuf) {
+        if self.screen == Screen::Start {
+            self.start_project(|app| app.open_path(path));
+        } else {
+            self.open_path(path);
+        }
+    }
+
     fn dialogs(&mut self, ctx: &egui::Context) {
+        // Files the system handed over while the program runs (macOS).
+        for p in base_ui::open_files::take() {
+            self.open_from_outside(p);
+        }
+        if let Some(p) = base_ui::other_program::window(ctx, &mut self.other_program, &mut self.ed.grid_prefs.other_program_note) {
+            self.open_from_outside(p);
+        }
         // A protected file waiting for its password.
         if let Some(base_ui::protect_ui::Unlocked::Opened { path, json, protection, purpose }) = base_ui::protect_ui::prompt_window(ctx, &mut self.unlock) {
             self.unlocked = Some((path.clone(), json, protection));
@@ -3102,6 +3128,44 @@ mod lightburn_open_tests {
         let on = |l: usize| a.doc.scene.shapes.iter().filter(|s| s.layer == l).count();
         assert_eq!((on(0), on(1)), (1, 1), "the four lines are one path on layer 1, the circle is on layer 2: {}", a.status);
         assert!(a.status.contains("Imported 2 paths"), "{}", a.status);
+        std::fs::remove_dir_all(dir).ok();
+    }
+
+    /// A project of MillCreator waits for the window about the other program; Open here opens it (and it is not asked about
+    /// again), the option off opens it at once, and the own projects never ask.
+    #[test]
+    fn a_project_of_another_program_asks_first_and_opens_here_when_chosen() {
+        use lc_core::authorship::Signer;
+        let dir = std::env::temp_dir().join(format!("lc-other-program-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let stamped = |name: &str, program: &str| {
+            let file = dir.join(name);
+            let mut p = lc_core::project::Project::new(Default::default());
+            p.authorship.stamp(Signer { name: "Anna", email: "", other: "", program, version: "v1.2.3" }, 1_795_000_000, false);
+            std::fs::write(&file, p.to_json()).unwrap();
+            file
+        };
+        let mill = stamped("mill.cre", "MillCreator");
+        let own = stamped("own.cre", "LightCreator");
+
+        let mut a = App::build(&egui::Context::default(), None, false);
+        assert!(!a.open_path(mill.clone()));
+        assert!(a.other_program.is_open());
+        assert_eq!(a.path, None);
+        // Open here (the window gives the path back): the project opens and is not asked about again.
+        a.other_program = Default::default();
+        a.other_program.pass(&mill);
+        assert!(a.open_path(mill.clone()), "{}", a.status);
+        assert_eq!(a.path.as_deref(), Some(mill.as_path()));
+
+        let mut b = App::build(&egui::Context::default(), None, false);
+        assert!(b.open_path(own.clone()), "{}", b.status);
+        assert!(!b.other_program.is_open());
+
+        let mut c = App::build(&egui::Context::default(), None, false);
+        c.ed.grid_prefs.other_program_note = false;
+        assert!(c.open_path(mill));
+        assert!(!c.other_program.is_open());
         std::fs::remove_dir_all(dir).ok();
     }
 
