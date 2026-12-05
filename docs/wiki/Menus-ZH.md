@@ -182,7 +182,7 @@
 | 菜单项 | 快捷键 | 作用 |
 |---|---|---|
 | **视图选项…**（**View options…**） | | 网格、工作区及其周围的颜色、线条粗细、图层名称、变量名称、保存后预览 G-code。参见 [设计工具](Design-Tools-ZH)。还有 **G-code 控制台**（**G-code console**）的字号和颜色。 |
-| **程序选项…**（**Program options…**） | | 自动保存、启动时检查更新、单位、预览的 **渲染质量**（**Rendering quality**）（1 快速 … 5 清晰）、Web 服务器和 API。参见 [设置与文件](Settings-and-Files-ZH) 和 [Web 服务器与 API](Web-Server-and-API-ZH)。 **项目设置**（Project setup）：新建项目时显示项目设置窗口（默认开启；关闭时新项目从机器的工作区域开始，与 **跳过** 相同）。 |
+| **程序选项…**（**Program options…**） | | 自动保存、启动时检查更新、单位、预览的 **渲染质量**（**Rendering quality**）（1 快速 … 5 清晰）、Web 服务器和 API。参见 [设置与文件](Settings-and-Files-ZH) 和 [Web 服务器与 API](Web-Server-and-API-ZH)。 **项目设置**（Project setup）：新建项目时显示项目设置窗口（默认开启；关闭时新项目从机器的工作区域开始，与 **跳过** 相同）。 **其他程序的项目**（**Projects of other programs**）：项目在其他程序中创建时，在打开前提示（见 [安装](Installation-ZH)）。 |
 | **插件…**（**Plugins…**） | | 安装、开关和删除插件；官方插件列表。参见 [插件](Plugins-ZH)。 |
 | **语言**（**Language**）▸ | | 界面的 38 种语言之一。 |
 | **配色方案**（**Colour scheme**）▸ | | 配色方案之一。 |

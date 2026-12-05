@@ -111,19 +111,32 @@ fn main() -> eframe::Result {
         viewport = viewport.with_icon(icon);
     }
     let opts = eframe::NativeOptions { viewport, persistence_path: Some(data_paths().settings.clone()), ..Default::default() };
-    eframe::run_native(
-        "LightCreator",
-        opts,
-        Box::new(|cc| {
-            #[cfg(target_os = "macos")]
-            native_menu::set_dock_icon(app_icon().1);
-            let mut app = app::App::new(cc);
-            if let Some(p) = std::env::args().nth(1) {
-                app.open_path(p.into());
-            }
-            Ok(Box::new(app))
-        }),
-    )
+    let creator: eframe::AppCreator = Box::new(|cc| {
+        #[cfg(target_os = "macos")]
+        native_menu::set_dock_icon(app_icon().1);
+        let mut app = app::App::new(cc);
+        // The project files: the files the system hands over, and this program as theirs the first time a version runs.
+        base_ui::open_files::set_context(&cc.egui_ctx);
+        if let Some(me) = lc_core::programs::find("LightCreator") {
+            base_ui::open_files::claim_once(&mut app.ed.grid_prefs.files_claimed, me, app::APP_VERSION);
+        }
+        if let Some(p) = std::env::args().nth(1) {
+            app.open_path(p.into());
+        }
+        Ok(Box::new(app))
+    });
+    // macOS hands a project to open to the running program, not as an argument: the event loop is built here (as eframe builds
+    // it), so that its delegate gets the method of the files before it runs (see `base_ui::open_files`).
+    #[cfg(target_os = "macos")]
+    {
+        use winit::platform::run_on_demand::EventLoopExtRunOnDemand as _;
+        let mut event_loop = winit::event_loop::EventLoop::<eframe::UserEvent>::with_user_event().build()?;
+        base_ui::open_files::listen();
+        let mut app = eframe::create_native("LightCreator", opts, creator, &event_loop);
+        Ok(event_loop.run_app_on_demand(&mut app)?)
+    }
+    #[cfg(not(target_os = "macos"))]
+    eframe::run_native("LightCreator", opts, creator)
 }
 
 #[cfg(test)]

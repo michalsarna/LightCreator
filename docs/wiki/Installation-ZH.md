@@ -84,6 +84,12 @@ lightcreator
 
 **字体。**在 Linux 上，中文和印地语需要 Noto 字体（Debian / Ubuntu 上为 `fonts-noto-cjk fonts-noto-core`）；其他语言不受影响。
 
+## 项目文件（.cre）
+
+安装后的程序可通过双击打开项目文件（`.cre`）。所有程序（LightCreator、MillCreator、PenCreator、BaseCreator）共用这种文件类型，由最后安装或更新的程序打开：在 Windows 上由安装程序将其关联到自己的程序（卸载时若另一个程序已关联则保留）；在 macOS 和 Linux 上，程序在新版本首次启动时接管它。在系统中做出的选择（*打开方式 → 始终*）优先。
+
+在其他程序中创建的项目会先显示一个窗口：若该程序已安装则为 **在 … 中打开**（**Open in …**），未安装则为 **下载 …**（**Download …**，程序页面中它的部分），以及 **在此打开**（**Open here**）或 **取消**（**Cancel**）。**不再显示**（**Don't show again**）会关闭此窗口；**设置 → 程序选项 → 其他程序的项目**（**Settings → Program options → Projects of other programs**）可重新开启。
+
 ## FreeBSD
 解压 `lightcreator-vX.Y.Z-freebsd-x86_64.tar.gz` 并运行 `lightcreator`。它需要几个软件包以及 X11 或 Wayland 桌面（以 root 身份安装）：
 

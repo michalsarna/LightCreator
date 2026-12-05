@@ -2,6 +2,12 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.2.5
+
+* **Program options open at the size that shows all their content** (baseCreator v3.5.7), within the screen, and no longer grow after they opened; a line now stands between the options of projects and the web server.
+* **A project of another program says so before it opens** (baseCreator v3.5.6): a `.cre` created in another of the programs (LightCreator, MillCreator, PenCreator, BaseCreator) opens after a window with **Open in …** when that program is installed on the computer, **Download …** (its part of the page of the programs) when it is not, **Open here** and **Cancel**. **Don't show again** switches the window off; **Settings → Program options → Projects of other programs** switches it on again. Recovered unsaved work opens without it.
+* **LightCreator is a program of `.cre` files**: the Windows installer registers the project files (the program installed last has them; uninstalling leaves them with another program that has them). On a Mac LightCreator declares the project files and opens a project double-clicked in the Finder, also when it is already running; on macOS and Linux the program takes the files the first time a new version starts.
+
 ## v1.2.4
 
 * **The project setup of a new project can be switched off** (baseCreator v3.5.5): **Don't show again** at the bottom of the window, or **Settings → Program options → Project setup**. Off, a new project starts on the work area of the selected machine, as **Skip** leaves it; **File → Project setup…** still opens the window.
