@@ -183,7 +183,7 @@ impl App {
         // Also while closed: the window forgets what it kept from when it opened.
         let mut open = self.show_options;
         // Cancel gives back the options as they were when the window opened.
-        let now = (self.check_updates, self.autosave_opts, self.ed.grid_prefs.units, self.ed.grid_prefs.render_quality);
+        let now = (self.check_updates, self.autosave_opts, self.ed.grid_prefs.units, self.ed.grid_prefs.render_quality, self.ed.grid_prefs.setup_on_new);
         let end = base_ui::options_ui::window(ctx, "w_session_ui_1", [460.0, 520.0], &mut open, now, |ui| {
             use base_ui::widgets::{options_grid, options_line};
             options_grid(ui, "program_options_updates", |ui| {
@@ -197,6 +197,7 @@ impl App {
             options_grid(ui, "program_options", |ui| {
                 base_ui::units_ui::display_units_row(ui, &mut self.ed.grid_prefs.units);
                 base_ui::view3d::quality_row(ui, &mut self.ed.grid_prefs.render_quality);
+                base_ui::project_setup::options_row(ui, &mut self.ed.grid_prefs.setup_on_new);
                 self.api_options_ui(ui);
                 ui.end_row();
             });
@@ -204,11 +205,12 @@ impl App {
             // The typeface and size of the G-code tab, the same in every program.
             base_ui::gcode_text_ui::options_section(ui);
         });
-        if let base_ui::options_ui::OptionsEnd::Cancelled((check_updates, autosave_opts, units, quality)) = end {
+        if let base_ui::options_ui::OptionsEnd::Cancelled((check_updates, autosave_opts, units, quality, setup_on_new)) = end {
             self.check_updates = check_updates;
             self.autosave_opts = autosave_opts;
             self.ed.grid_prefs.units = units;
             self.ed.grid_prefs.render_quality = quality;
+            self.ed.grid_prefs.setup_on_new = setup_on_new;
         }
         self.show_options = open;
     }
