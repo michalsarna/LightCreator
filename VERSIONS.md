@@ -2,6 +2,12 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.2.6
+
+* **The work area counts from the zero of the machine** (baseCreator v3.5.8, v3.5.9): the rulers, the grid (and snapping to it), the pointer position in the status bar and X and Y in Properties count as the G-code does. With the zero at the front left (the GRBL default), 0 is at the bottom left of the work area and Y grows up; with the zero at another corner the numbers count from there, as the device's *Origin* and axis settings say. X and Y in Properties are the corner of the selection nearest to the zero.
+* **START is greyed out while a job runs** (its tip says a job is running), as in MillCreator and PenCreator; a second job could not be started on top of the first one.
+* **Outline and Outline frame are yellow** in the Control tab: they move the head round the work.
+
 ## v1.2.5
 
 * **Program options open at the size that shows all their content** (baseCreator v3.5.7), within the screen, and no longer grow after they opened; a line now stands between the options of projects and the web server.

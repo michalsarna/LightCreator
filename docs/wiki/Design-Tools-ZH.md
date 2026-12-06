@@ -53,6 +53,8 @@
 * **G-code 中的备注：**项目的备注（**描述** 标签页，保存在项目文件中）会以注释形式写在每个 G-code 文件的开头，位于 `; LightCreator job — <device>` 这一行之后：备注的每一行对应一行 `; Note: …`。括号会变为 `<` `>`，`;` 和 `%` 会变为逗号，以免注释提前结束；空行会被省略，长行会被切分为每段 100 个字符，最多写入 60 行。
 * **保存后预览 G-code：****设置 → 视图选项… → 保存后预览 G-code**（**Settings → View options… → Preview G-code after saving**）（默认关闭）会在每次 **保存 G-code** 后在 G-code 分析中打开保存的文件。
 
+**工作区的数字：** 标尺、网格（以及吸附到网格）、状态栏中的指针位置，以及属性中的 **X** 和 **Y**，都像 G 代码一样从机器的零点开始计数。零点在左前方时，0 位于工作区的左下角，Y 向上增大；零点在其他角时，数字像机器一样从那个角开始计数。所选内容的 **X** 和 **Y** 是其最靠近零点的角（Y 向上增大时为左下角）。
+
 平移（H）、放大（Z）、缩小（X）、**适应工作区**（**Fit work area**）（Ctrl+Shift+0）、**显示全部对象**（**Fit all objects**）（Ctrl+Shift+9）。按住 **Space** 可以在使用任何工具时平移。在你手动缩放之前，工作区会自动适应窗口。**设置 → 视图选项…**（**Settings → View options…**）：主网格和次网格（显示、线间距、颜色）、工作区的背景色及其周围空间的颜色、线条粗细，以及上述开关；**重置网格**（**Reset grid**）恢复默认值。
 ![网格](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/15-grid-layers.png)
 
