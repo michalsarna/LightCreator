@@ -51,6 +51,8 @@ Drag left → right: only objects wholly inside. Right → left: everything touc
 * **Notes in the G-code:** the notes of the project (the **Description** tab, saved in the project file) are written at the top of every G-code file as comments, after the line `; LightCreator job — <device>`: one `; Note: …` line for each line of the notes. Brackets become `<` `>` and `;` `%` become commas so that the comment cannot end early; empty lines are left out, long lines are cut into pieces of 100 characters, and at most 60 lines are written.
 * **Preview G-code after saving:** **Settings → View options… → Preview G-code after saving** (off by default) opens the saved file in the analysis of G-code after every **Save G-code**.
 
+**Numbers of the work area:** the rulers, the grid (and snapping to it), the pointer position in the status bar and **X** and **Y** in Properties count from the zero of the machine, as the G-code does. With the zero at the front left, 0 is at the bottom left of the work area and Y grows up; with the zero at another corner the numbers count from that corner, as the machine does. **X** and **Y** of a selection are its corner nearest to the zero (the bottom left when Y grows up).
+
 Pan (H), zoom in (Z), zoom out (X), **Fit work area** (Ctrl+Shift+0), **Fit all objects** (Ctrl+Shift+9). Hold **Space** to pan with any tool. The work area auto-fits the window until you zoom by hand. **Settings → View options…**: main and secondary grid (show, distance between lines, colour), the background colour of the work area and the colour of the space around it, line thickness, and the switches above; **Reset grid** goes back to the defaults.
 ![Grid](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/15-grid-layers.png)
 

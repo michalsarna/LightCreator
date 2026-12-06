@@ -17,7 +17,7 @@ pub use base_ui::editor::View;
 pub use base_ui::editor::Tool;
 
 /// Human-facing release label (branch name matches it).
-pub const APP_VERSION: &str = "v1.2.5";
+pub const APP_VERSION: &str = "v1.2.6";
 
 /// Tabs of the right-hand panel.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
@@ -1054,8 +1054,9 @@ impl App {
     }
     /// Start can be pressed: a streaming controller needs a connected laser, the file-based ones (Ruida, Trocen)
     /// just export the job.
+    /// START can be pressed: the machine is connected (or the device only saves a file) and no job is running.
     pub fn can_start(&self) -> bool {
-        self.doc.device.file_only() || self.connected
+        (self.doc.device.file_only() || self.connected) && !self.job_running()
     }
     /// Is there a picture under the drawing, and is it shown?
     pub fn overlay_shown(&self) -> bool {
@@ -2000,6 +2001,10 @@ impl base_ui::editor::EditorHost for App {
     fn work_size(&self) -> (f64, f64) {
         self.doc.device.work_size()
     }
+    /// The rulers, the grid and X and Y count as the machine does: from its zero, in its directions.
+    fn work_axes(&self) -> base_ui::editor::WorkAxes {
+        base_ui::editor::WorkAxes::from_machine(|p| self.doc.device.to_machine(p))
+    }
     /// The units of the program (Settings → Program options), or those of the device.
     fn units(&self) -> lc_core::Units {
         self.ed.grid_prefs.display_units(self.doc.device.units)
@@ -2434,6 +2439,17 @@ mod tests {
         let nav: Vec<Tool> = Tool::ALL.iter().map(|t| t.0).filter(|t| t.is_nav()).collect();
         assert_eq!(nav, vec![Tool::Pan, Tool::Zoom, Tool::ZoomOut, Tool::Measure]);
         assert!(Tool::ALL.iter().filter(|t| !t.0.is_nav()).all(|t| !matches!(t.0, Tool::Pan | Tool::Zoom | Tool::ZoomOut | Tool::Measure)));
+    }
+
+    #[test]
+    fn start_cannot_be_pressed_while_a_job_runs() {
+        let mut a = App::build(&egui::Context::default(), None, false);
+        a.connected = true;
+        assert!(a.can_start());
+        a.progress = (3, 10);
+        assert!(!a.can_start(), "a running job");
+        a.progress = (10, 10);
+        assert!(a.can_start(), "the job is done");
     }
 
     #[test]
