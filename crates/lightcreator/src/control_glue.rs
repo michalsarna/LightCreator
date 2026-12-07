@@ -218,10 +218,9 @@ impl App {
         });
     }
 
-    /// START, wide: streams the job to the laser (it was in the bar over the work area).
+    /// START, wide, and TEST beside it (blue): streams the job to the laser, or sends it in the check mode of GRBL.
     fn start_button(&mut self, ui: &mut egui::Ui) {
         let can = self.can_start();
-        let go = egui::Button::new(RichText::new(tr("Start").to_uppercase()).color(egui::Color32::WHITE).strong()).fill(theme::accent());
         let tip = if can {
             tr("Stream the job to the connected laser")
         } else if self.job_running() {
@@ -229,8 +228,13 @@ impl App {
         } else {
             tr("Connect to the machine first (Device tab)")
         };
-        if ui.add_enabled_ui(can, |ui| ui.add_sized([ui.available_width(), 40.0], go)).inner.on_hover_text(tip).on_disabled_hover_text(tip).clicked() {
+        let test_tip = base_ui::test_run::test_tip(self.connected, self.job_running(), self.has_check_mode());
+        let (start, test) = base_ui::test_run::start_and_test(ui, (can, tip), (self.can_test(), test_tip));
+        if start {
             self.send_job();
+        }
+        if test {
+            self.test_job();
         }
     }
 
@@ -510,7 +514,7 @@ mod tests {
         for view in ["Toolpaths", "Preview…", "Overlay"] {
             assert!(h.query_by_label(view).is_some(), "{view} stays in the bar");
         }
-        for gone in ["Outline", "Outline frame", "Frame", "START", "Start"] {
+        for gone in ["Outline", "Outline frame", "Frame", "START", "Start", "TEST RUN"] {
             assert!(h.query_by_label(gone).is_none(), "{gone} is only in the Control tab");
         }
         h.state_mut().as_mut().unwrap().side_tab = SideTab::Control;
@@ -519,6 +523,9 @@ mod tests {
             assert_eq!(h.query_all_by_label(view).count(), 1, "{view} is in the bar only");
         }
         let y = |h: &Harness<'static, Option<App>>, l: &str| h.get_by_label(l).rect().top();
+        // TEST (blue) beside START, on its right.
+        assert_eq!(y(&h, "START"), y(&h, "TEST RUN"));
+        assert!(h.get_by_label("START").rect().right() < h.get_by_label("TEST RUN").rect().left());
         assert_eq!(y(&h, "Outline"), y(&h, "Outline frame"), "a row of two");
         assert!(h.get_by_label("Outline").rect().left() < h.get_by_label("Outline frame").rect().left(), "Outline is on the left");
         assert!(y(&h, "STOP") < y(&h, "Outline") && y(&h, "Outline frame") < y(&h, "Position"), "under START and STOP, like in the other programs");

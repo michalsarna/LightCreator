@@ -291,6 +291,8 @@ pub struct App {
     pub diag: base_ui::tools_ui::DiagUi,
     /// A run through the check mode of GRBL is going on.
     pub check_run: Option<crate::diagnostics_ui::CheckRun>,
+    /// Test: the preview follows the check run.
+    pub test_follow: Option<base_ui::test_run::TestFollow>,
     /// The lines of the last job (or check run) and the ones the laser answered with an error: the G-code tab marks them red.
     pub job_errors: lc_core::job_errors::JobErrors,
     /// "Start from line…": the window, the program it works on, and the window of the calibration.
@@ -505,6 +507,7 @@ impl App {
             single_axis_homing: false,
             diag: Default::default(),
             check_run: None,
+            test_follow: None,
             job_errors: Default::default(),
             fw: Default::default(),
             start_from: Default::default(),
@@ -1403,6 +1406,9 @@ impl App {
                     if done >= total {
                         self.trips.stop();
                         self.stall = None;
+                        if let Some(mut f) = self.test_follow.take() {
+                            f.finish(done, &mut self.pv.progress);
+                        }
                         if self.check_run.is_some() {
                             self.finish_check();
                         }
@@ -1422,6 +1428,12 @@ impl App {
         // The photos aside: a picture that is due stops the job at its next line.
         let link = &self.link;
         self.trips.frame_all(self.rigs.recorders(), std::time::Instant::now(), &mut |c| link.send(c));
+        // Test: the preview goes on as the laser answers the lines of the check run.
+        if let Some(f) = &mut self.test_follow {
+            if self.check_run.is_none() || !f.follow(self.progress.0, &mut self.pv.progress, self.pv.playing) {
+                self.test_follow = None;
+            }
+        }
     }
 
     #[cfg(test)]
@@ -2450,6 +2462,35 @@ mod tests {
         assert!(!a.can_start(), "a running job");
         a.progress = (10, 10);
         assert!(a.can_start(), "the job is done");
+    }
+
+    #[test]
+    fn test_checks_the_job_and_the_preview_follows_the_answered_lines() {
+        let mut a = App::build(&egui::Context::default(), None, false);
+        a.doc.add(0, lc_core::Kind::Rect { w: 20.0, h: 10.0 }, lc_core::Xf::translate(10.0, 10.0));
+        assert!(!a.can_test(), "not before the laser is connected");
+        a.connected = true;
+        assert!(a.can_test());
+        a.test_job();
+        assert!(a.show_preview, "the preview opens");
+        assert!(a.check_run.as_ref().is_some_and(|r| r.then.is_none()), "only a check: no job follows it");
+        assert!(a.test_follow.is_some() && a.pv.progress == 0.0 && !a.pv.playing);
+        assert!(!a.can_test(), "not twice at once");
+        // Half of the lines answered: the preview is somewhere inside the job, and only goes on.
+        let n = a.job_errors.lines.len();
+        a.progress = (n / 2, n);
+        a.poll_laser();
+        let half = a.pv.progress;
+        assert!(half > 0.0 && half < 1.0, "{half}");
+        // The person moves the slider: the preview is theirs again.
+        a.pv.progress = 0.9;
+        a.poll_laser();
+        assert!(a.test_follow.is_none() && a.pv.progress == 0.9);
+        // Marlin and a Ruida (a file) have no check mode.
+        for c in [lc_core::Controller::Marlin, lc_core::Controller::Ruida] {
+            a.doc.device.controller = c;
+            assert!(!a.has_check_mode(), "{c:?}");
+        }
     }
 
     #[test]

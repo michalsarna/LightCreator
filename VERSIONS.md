@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.2.8 (not released yet)
+
+* **TEST beside START** (blue, baseCreator v3.6.1): the job goes to the laser in the check mode of the controller (`$C` of GRBL): nothing moves, the lines it does not take are reported, and the preview opens and goes on as the controller answers the lines. Moving the slider or pressing Play leaves the preview to you; no job follows the test.
+
 ## v1.2.7
 
 * The release uses `softprops/action-gh-release` v3.0.5 (was v3.0.4): a rerun of a release replaces its generated notes instead of adding them twice, and files matched by two patterns are uploaded once. Built with baseCreator v3.6.0.
