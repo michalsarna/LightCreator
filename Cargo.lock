@@ -204,8 +204,8 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "base-core"
-version = "3.6.0"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v3.6.0#c9b4304ce9327dc2deffbaaaa8f764343c942db6"
+version = "3.6.1"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v3.6.1#f8604bf02d5f2847ff6625fc02a40b24a49cbe7f"
 dependencies = [
  "argon2",
  "base64 0.23.1",
@@ -231,8 +231,8 @@ dependencies = [
 
 [[package]]
 name = "base-ui"
-version = "3.6.0"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v3.6.0#c9b4304ce9327dc2deffbaaaa8f764343c942db6"
+version = "3.6.1"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v3.6.1#f8604bf02d5f2847ff6625fc02a40b24a49cbe7f"
 dependencies = [
  "arboard",
  "base-core",
@@ -2240,7 +2240,7 @@ checksum = "830d08ce1d1d941e6b30645f1a0eb5643013d835ce3779a5fc208261dbe10f55"
 
 [[package]]
 name = "lc-core"
-version = "1.2.7"
+version = "1.2.8"
 dependencies = [
  "base-core",
  "base64 0.23.1",
@@ -2297,7 +2297,7 @@ dependencies = [
 
 [[package]]
 name = "lightcreator"
-version = "1.2.7"
+version = "1.2.8"
 dependencies = [
  "base-ui",
  "eframe",

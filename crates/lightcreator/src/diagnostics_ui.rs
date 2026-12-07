@@ -65,6 +65,31 @@ impl App {
         self.status = tr("Checking the program…").to_string();
     }
 
+    /// Does the controller have a check mode? GRBL, over a link (not a file that is only saved).
+    pub fn has_check_mode(&self) -> bool {
+        self.doc.device.controller == Controller::Grbl && !self.doc.device.file_only()
+    }
+
+    pub fn can_test(&self) -> bool {
+        self.has_check_mode() && self.connected && !self.job_running() && self.check_run.is_none()
+    }
+
+    /// Test (beside START): the job in the check mode of GRBL (nothing moves, no job follows it, even when every run is checked
+    /// first) and the preview going on as the laser answers the lines.
+    pub fn test_job(&mut self) {
+        if !self.can_test() {
+            return;
+        }
+        let Some(lines) = self.program_lines() else { return };
+        // The preview of the laser goes by the time of the moves.
+        self.test_follow = Some(base_ui::test_run::TestFollow::new(&lines, true, self.doc.device.speeds.travel_speed));
+        self.start_check(lines, None);
+        self.open_preview_window();
+        self.pv.playing = false;
+        self.pv.progress = 0.0;
+        self.status = tr("Checking the program…").to_string();
+    }
+
     pub fn start_check(&mut self, lines: Vec<String>, then: Option<Vec<String>>) {
         self.layer_watch.stop();
         self.trips.stop();
