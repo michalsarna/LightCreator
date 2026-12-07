@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.2.7
+
+* The release uses `softprops/action-gh-release` v3.0.5 (was v3.0.4): a rerun of a release replaces its generated notes instead of adding them twice, and files matched by two patterns are uploaded once. Built with baseCreator v3.6.0.
+
 ## v1.2.6
 
 * **The work area counts from the zero of the machine** (baseCreator v3.5.8, v3.5.9): the rulers, the grid (and snapping to it), the pointer position in the status bar and X and Y in Properties count as the G-code does. With the zero at the front left (the GRBL default), 0 is at the bottom left of the work area and Y grows up; with the zero at another corner the numbers count from there, as the device's *Origin* and axis settings say. X and Y in Properties are the corner of the selection nearest to the zero.
