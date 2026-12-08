@@ -2,6 +2,11 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.3.0
+
+* **The window of a project of another program** (baseCreator v3.6.3) has a yellow title bar and three big buttons side by side: **Open here** (green), **Open in …** or **Download …** (blue) and **Cancel** (orange). A project created in BaseCreator opens without the window.
+* **A click on the line of the selected object swaps its handles** between resizing and turning / slanting, as a click on a handle does.
+
 ## v1.2.9
 
 * **egui 0.38** (was 0.37; baseCreator v3.6.2): the newest version of the library that draws the windows, with eframe and egui_extras. The rows of lists and menus are one point further apart.

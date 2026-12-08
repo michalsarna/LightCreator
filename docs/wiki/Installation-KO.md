@@ -88,7 +88,7 @@ lightcreator
 
 설치된 프로그램은 프로젝트 파일(`.cre`)을 더블 클릭으로 엽니다. 모든 프로그램(LightCreator, MillCreator, PenCreator, BaseCreator)이 이 파일 형식을 함께 쓰며, 마지막으로 설치하거나 업데이트한 프로그램이 이를 가집니다. Windows에서는 설치 프로그램이 자기 프로그램에 연결하고(제거할 때 다른 프로그램이 가지고 있으면 그대로 둡니다), macOS와 Linux에서는 새 버전이 처음 시작될 때 프로그램이 가져갑니다. 시스템에서 직접 고른 선택(*다음으로 열기 → 항상*)이 우선합니다.
 
-다른 프로그램에서 만든 프로젝트는 창을 먼저 보여 줍니다. 그 프로그램이 설치되어 있으면 **…에서 열기**(Open in …), 없으면 **… 다운로드**(Download …, 프로그램 페이지의 해당 부분), 그리고 **여기서 열기**(Open here) 또는 **취소**(Cancel). **다시 표시하지 않음**(Don't show again)은 창을 끄고, **설정 → 프로그램 옵션 → 다른 프로그램의 프로젝트**(Settings → Program options → Projects of other programs)에서 다시 켭니다.
+다른 프로그램에서 만든 프로젝트는 창을 먼저 보여 줍니다. 그 프로그램이 설치되어 있으면 **…에서 열기**(Open in …), 없으면 **… 다운로드**(Download …, 프로그램 페이지의 해당 부분), 그리고 **여기서 열기**(Open here) 또는 **취소**(Cancel). **다시 표시하지 않음**(Don't show again)은 창을 끄고, **설정 → 프로그램 옵션 → 다른 프로그램의 프로젝트**(Settings → Program options → Projects of other programs)에서 다시 켭니다. 버튼은 나란히 놓입니다: **여기서 열기**(초록), **…에서 열기** 또는 **… 다운로드**(파랑), **취소**(주황). BaseCreator에서 만든 프로젝트는 창 없이 열립니다.
 
 ## FreeBSD
 `lightcreator-vX.Y.Z-freebsd-x86_64.tar.gz`를 풀고 `lightcreator`를 실행합니다. 몇 가지 패키지와 X11 또는 Wayland 데스크톱이 필요합니다(root로 실행).
