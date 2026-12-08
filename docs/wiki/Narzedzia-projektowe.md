@@ -27,7 +27,7 @@ Tekst na żywo z czcionek systemowych (wyszukiwanie rodziny, pogrubienie, kursyw
 * **Grupowanie** (Ctrl+G) i **blokowanie** (Ctrl+L). Zablokowanych obiektów nie da się przesunąć, edytować ani usunąć, ale można je zaznaczyć i skopiować (kopia jest odblokowana).
 
 ## Zaznaczanie
-Kwadratowe uchwyty wokół zaznaczenia zmieniają rozmiar. **Kliknij uchwyt** (bez przeciągania), a zamienią się w okrągłe uchwyty narożne, które obracają zaznaczenie wokół jego środka (Shift: co 15°), i rombowe uchwyty krawędzi, które pochylają je wzdłuż tej krawędzi; ponowne kliknięcie uchwytu wraca do zmiany rozmiaru.
+Kwadratowe uchwyty wokół zaznaczenia zmieniają rozmiar. **Kliknij uchwyt** (bez przeciągania), a zamienią się w okrągłe uchwyty narożne, które obracają zaznaczenie wokół jego środka (Shift: co 15°), i rombowe uchwyty krawędzi, które pochylają je wzdłuż tej krawędzi; ponowne kliknięcie uchwytu wraca do zmiany rozmiaru. Kliknięcie w linię zaznaczonego obiektu działa tak samo jak kliknięcie uchwytu.
 
 **Przyciąganie do obiektów** (ikona celu obok magnesu na pasku nad obszarem roboczym oraz **Widok → Przyciągaj do obiektów**; zapisywane w ustawieniach): podczas przesuwania zaznaczenia jego lewa, środkowa i prawa linia (górna, środkowa, dolna) przeskakują na tę samą linię pobliskiego widocznego obiektu, gdy znajdą się w odległości około 8 pikseli ekranu, a magentowa linia pomocnicza pokazuje, gdzie się złączyły. Działa niezależnie od **Przyciągaj do siatki**; obiekty na ukrytych warstwach nie są celami przyciągania.
 

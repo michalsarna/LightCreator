@@ -86,7 +86,7 @@ The program needs the X11 keyboard and OpenGL libraries: `libxkbcommon-x11` and 
 
 The installed program opens project files (`.cre`) with a double click. All the programs (LightCreator, MillCreator, PenCreator, BaseCreator) share the type of file, and the one installed or updated last has it: on Windows the installer gives it to its program (uninstalling leaves the files with another program that has them); on macOS and Linux the program takes them the first time a new version starts. A choice made in the system (*Open with → Always*) stays first.
 
-A project created in another of the programs opens after a window: **Open in …** when that program is installed, **Download …** (its part of the page of the programs) when it is not, **Open here** or **Cancel**. **Don't show again** switches the window off; **Settings → Program options → Projects of other programs** switches it on again.
+A project created in another of the programs opens after a window: **Open in …** when that program is installed, **Download …** (its part of the page of the programs) when it is not, **Open here** or **Cancel**. **Don't show again** switches the window off; **Settings → Program options → Projects of other programs** switches it on again. The buttons stand side by side: **Open here** (green), **Open in …** or **Download …** (blue) and **Cancel** (orange). A project created in BaseCreator opens without the window.
 
 ## FreeBSD
 Unpack `lightcreator-vX.Y.Z-freebsd-x86_64.tar.gz` and run `lightcreator`. It needs a few packages and an X11 or Wayland desktop (as root):
