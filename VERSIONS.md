@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.2.9 (not released yet)
+
+* **egui 0.38** (was 0.37; baseCreator v3.6.2): the newest version of the library that draws the windows, with eframe and egui_extras. The rows of lists and menus are one point further apart.
+
 ## v1.2.8
 
 * **TEST beside START** (blue, baseCreator v3.6.1): the job goes to the laser in the check mode of the controller (`$C` of GRBL): nothing moves, the lines it does not take are reported, and the preview opens and goes on as the controller answers the lines. Moving the slider or pressing Play leaves the preview to you; no job follows the test.
