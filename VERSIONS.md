@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.2.10 (not released yet)
+## v1.3.0 (not released yet)
 
 * **The window of a project of another program** (baseCreator v3.6.3) has a yellow title bar and three big buttons side by side: **Open here** (green), **Open in …** or **Download …** (blue) and **Cancel** (orange). A project created in BaseCreator opens without the window.
 * **A click on the line of the selected object swaps its handles** between resizing and turning / slanting, as a click on a handle does.
