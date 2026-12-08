@@ -732,7 +732,7 @@ mod tests {
         a.touch();
         a.show_preview = true;
         a.pv.box3d = Some(true);
-        let mut frame = |a: &mut App| {
+        let frame = |a: &mut App| {
             let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
                 a.preview_window(ui.ctx());
                 egui::CentralPanel::no_frame().show(ui, |ui| a.preview_work_panel(ui));

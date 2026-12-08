@@ -140,7 +140,7 @@ impl App {
             self.rigs.feed(self.doc.device.active_camera, std::time::Instant::now(), w, h, rgb.clone());
             let img = egui::ColorImage::from_rgb([w as usize, h as usize], &rgb);
             match &mut self.stream_tex {
-                Some(t) if t.size() == [w as usize, h as usize] => t.set(img.clone(), egui::TextureOptions::LINEAR),
+                Some(t) if t.resolution() == [w as usize, h as usize] => t.set(img.clone(), egui::TextureOptions::LINEAR),
                 _ => self.stream_tex = Some(ctx.load_texture("camera-stream", img.clone(), egui::TextureOptions::LINEAR)),
             }
             if self.stream_overlay {
