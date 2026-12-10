@@ -818,6 +818,18 @@ mod start_screen_tests {
         let back = lc_core::Document::from_json(&a.doc.to_json()).unwrap();
         let read: lc_core::mockup::MockupState = serde_json::from_value(back.others.sections[MOCKUP_SECTION].clone()).unwrap();
         assert_eq!(read, st);
+        // Moving an object is one step of Undo (as the tab does it: a checkpoint, then the new section), and Redo puts it back.
+        let mut moved = st.clone();
+        moved.objects.get_mut(&format!("s{id}")).unwrap().dx = 40.0;
+        a.checkpoint();
+        a.doc.others.sections.insert(MOCKUP_SECTION.into(), serde_json::to_value(&moved).unwrap());
+        let placed = |a: &App| a.doc.others.sections.get(MOCKUP_SECTION).map(|v| serde_json::from_value::<lc_core::mockup::MockupState>(v.clone()).unwrap());
+        a.do_undo();
+        assert_eq!(placed(&a), Some(st.clone()), "undo takes the object back");
+        frame(&mut a);
+        assert_eq!(placed(&a), Some(st.clone()), "showing the tab again does not write it back");
+        a.do_redo();
+        assert_eq!(placed(&a), Some(moved));
         frame(&mut a);
         a.pane_event(PaneEvent::Close(TAB));
         frame(&mut a);
