@@ -30,6 +30,9 @@ impl App {
         if self.camera_work_tab() {
             v.push(Content::Camera);
         }
+        if self.mockup.is_some() {
+            v.push(base_ui::mockup_ui::TAB);
+        }
         v
     }
 
@@ -37,6 +40,11 @@ impl App {
     pub fn central_panes(&mut self, ui: &mut egui::Ui) {
         let mut panes = std::mem::take(&mut self.panes);
         panes.normalize(&self.pane_tabs(), self.slot);
+        // The product preview just opened from the menu comes to the front.
+        if let Some((_, new)) = self.mockup.as_mut().filter(|(_, new)| *new) {
+            *new = false;
+            panes.select(base_ui::mockup_ui::TAB);
+        }
         let event = panes.show(self, ui);
         self.panes = panes;
         self.pane_event(event);
@@ -98,7 +106,7 @@ impl App {
             }
             Content::Preview => self.preview_close(),
             Content::Camera => self.stream_closed(),
-            Content::Extra(_) => {}
+            Content::Extra(_) => self.mockup = None,
             Content::Gcode => self.gcode_view = None,
             Content::GcodeText(slot) => {
                 if self.gcode_texts.iter().any(|g| g.slot == slot && g.dirty()) {
@@ -201,6 +209,25 @@ impl App {
     }
 }
 
+impl App {
+    /// The product preview of the active drawing; where the person puts the objects is the `mockup` section of the project.
+    fn mockup_pane(&mut self, ui: &mut egui::Ui) {
+        use base_ui::mockup_ui::MOCKUP_SECTION;
+        let Some((tab, _)) = self.mockup.as_mut() else { return };
+        let layers = &self.doc.layers;
+        let shown = |l: usize| layers.get(l).is_some_and(|l| l.visible);
+        let units = self.ed.grid_prefs.display_units(self.doc.device.units);
+        let area = self.doc.device.work_size();
+        let host = base_ui::mockup_ui::MockupHost { app: "lightcreator", slot: self.slot, registry: &self.plugins.registry, scene: &self.doc.scene, revision: self.revision, layer_shown: &shown, units, area };
+        if let Some(v) = base_ui::mockup_ui::show(ui, tab, &host, self.doc.others.sections.get(MOCKUP_SECTION)) {
+            // A step of its own for Undo (the whole document is kept, the placing with it).
+            self.checkpoint();
+            self.doc.others.sections.insert(MOCKUP_SECTION.to_string(), v);
+            self.revision += 1;
+        }
+    }
+}
+
 impl PaneHost for App {
     fn tab_protected(&self, c: Content) -> bool {
         match c {
@@ -233,7 +260,7 @@ impl PaneHost for App {
             Content::GcodeText(slot) => format!("{}: {}", tr("Preview G-code"), self.gcode_texts.iter().find(|g| g.slot == slot).map(|g| g.name.clone()).unwrap_or_default()),
             Content::Gcode => self.gcode_view.as_ref().and_then(|v| v.path.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| tr("G-code analysis").to_string()),
             Content::Camera => tr("Camera view").to_string(),
-            Content::Extra(_) => String::new(),
+            Content::Extra(_) => base_ui::mockup_ui::title(&base_ui::doc_tabs::title_of(self.path.as_deref())),
         }
     }
 
@@ -297,13 +324,13 @@ impl PaneHost for App {
                     self.camera_work_panel(ui);
                 }
             }
-            Content::Extra(_) => {}
+            Content::Extra(_) => self.mockup_pane(ui),
         }
         PaneEvent::Nothing
     }
 
     fn can_pop_out(&self, content: Content) -> bool {
-        matches!(content, Content::Preview | Content::GcodeText(_) | Content::Camera)
+        matches!(content, Content::Preview | Content::GcodeText(_) | Content::Camera) || content == base_ui::mockup_ui::TAB
     }
 }
 

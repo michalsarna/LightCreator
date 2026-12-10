@@ -147,6 +147,7 @@ The commands work on the selection. Most of them are also in the right-click men
 | **Cylinder in the preview (rotary)** | | With a rotary attachment: the preview shows the job on the workpiece in 3D, or (off) flat. The same as **Cylinder (3D)** / **Flat** in the preview. |
 | **Preview** | | Shows or hides the preview, as the **Preview…** button. |
 | **Preview G-code** | | The G-code of the job in a tab, as the **Preview G-code** button. |
+| **Product preview…** | | The drawing on a T-shirt, a sweatshirt or a hoodie, in a tab of its own (with a plugin of product previews, e.g. **T-shirts and hoodies** from **Settings → Plugins… → Official plugins**): colour of the product and of the objects, size XXS–XXXL, front and back, sleeves and hood, the sizes; drag the objects onto the pieces. Where they are is saved with the project. See [Panes and Tabs](Panes-and-Tabs#product-preview). |
 
 ## Machine
 

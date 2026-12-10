@@ -17,7 +17,7 @@ pub use base_ui::editor::View;
 pub use base_ui::editor::Tool;
 
 /// Human-facing release label (branch name matches it).
-pub const APP_VERSION: &str = "v1.3.0";
+pub const APP_VERSION: &str = "v1.4.0";
 
 /// Tabs of the right-hand panel.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
@@ -184,6 +184,8 @@ pub struct App {
     /// A PDF / Illustrator file with layers waits for the choice of how to put them on the layers of the program: the path and the outlines.
     /// A G-code file shown over the work area.
     pub gcode_view: Option<base_ui::gcode_view_ui::GcodeViewer>,
+    /// The tab of the product preview (a plugin's T-shirt, hoodie…), when it is open; `true` until it was shown the first time.
+    pub mockup: Option<(base_ui::mockup_ui::MockupTab, bool)>,
     /// The box the frame command traces.
     pub frame_bounds: Option<lc_core::Rect>,
     /// The corners of the outline the frame follows, when the device frames along the outline of the shapes.
@@ -431,6 +433,7 @@ impl App {
             fw_warn: None,
             stall: None,
             gcode_view: None,
+            mockup: None,
             frame_bounds: None,
             frame_path: None,
             allow_close: false,
@@ -1711,6 +1714,7 @@ impl App {
                 self.open_preview_window();
             }
             Act::PreviewGcode => self.preview_gcode(),
+            Act::ProductPreview => self.mockup = Some(self.mockup.take().map_or((Default::default(), true), |(t, _)| (t, true))),
             Act::LayerPresets => self.presets_ui.show(),
             Act::ZoneSettings => {
                 self.open_cfg_edit(self.active);
