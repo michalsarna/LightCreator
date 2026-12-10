@@ -129,6 +129,8 @@ pub enum Act {
     PreviewWindow,
     /// The preview window shown or hidden, as the Preview… button does (View menu).
     TogglePreviewWindow,
+    /// The tab with the drawing on a product of a plugin (View menu).
+    ProductPreview,
     CameraView,
     ShareSer2net,
     ToggleOverlay,
@@ -320,7 +322,7 @@ pub fn menus() -> base_ui::menu::Menus<Act> {
     view.push(Item(Act::TogglePreviewDims, "Dimensions in the preview", None));
     view.push(Item(Act::ToggleCylinder, "Cylinder in the preview (rotary)", None));
     // What the buttons of the main window show: the preview and the G-code.
-    view.extend([Sep, Item(Act::TogglePreviewWindow, "Preview", None), Item(Act::PreviewGcode, "Preview G-code", None)]);
+    view.extend([Sep, Item(Act::TogglePreviewWindow, "Preview", None), Item(Act::PreviewGcode, "Preview G-code", None), Item(Act::ProductPreview, base_ui::mockup_ui::MENU, None)]);
     standard_menus(MenuParts {
         new: Act::New,
         open: Act::Open,

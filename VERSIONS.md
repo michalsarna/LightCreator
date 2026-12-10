@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.4.0 (not released yet)
+
+* **Product preview** (**View → Product preview…**, baseCreator v3.7.0): a tab that shows the drawing on a product from a plugin of a new kind, **product previews**. The official plugin **T-shirts and hoodies** draws a T-shirt, a sweatshirt or a hoodie (with or without a front pocket, or with a zip) in true size from XXS to XXXL, the front and the back side by side, and on request the sleeves, the hood and the sizes. Choose the colour of the garment and of the objects (black on a light garment, white on a dark one, or a colour for each object), drag the objects of the drawing onto the pieces and resize or turn them; the print areas can be shown and an object that sticks out is marked. Where the objects are is saved with the project (one undo step for each move).
+
 ## v1.3.0
 
 * **The window of a project of another program** (baseCreator v3.6.3) has a yellow title bar and three big buttons side by side: **Open here** (green), **Open in …** or **Download …** (blue) and **Cancel** (orange). A project created in BaseCreator opens without the window.

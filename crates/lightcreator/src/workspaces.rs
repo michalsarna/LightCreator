@@ -779,4 +779,49 @@ mod start_screen_tests {
         assert_eq!(a.tab_count(), before + 1, "Open adds a tab too");
         let _ = std::fs::remove_dir_all(&dir);
     }
+
+    #[test]
+    fn the_product_preview_is_a_tab_of_the_active_drawing_and_where_the_objects_go_is_saved_with_it() {
+        use base_ui::mockup_ui::{MOCKUP_SECTION, TAB};
+        use base_ui::work_panes::PaneEvent;
+        let ctx = egui::Context::default();
+        let mut a = App::build(&ctx, None, false);
+        a.data_base = std::env::temp_dir().join(format!("lc-mockup-{}", std::process::id()));
+        a.screen = Screen::Editor;
+        let id = a.doc.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::IDENTITY);
+        a.touch();
+        // A plugin with one square piece.
+        let dir = a.data_base.join("plugins");
+        std::fs::create_dir_all(dir.join("sq")).unwrap();
+        std::fs::write(dir.join("sq/plugin.json"), r#"{"id":"sq","name":"Square","mockups":[{"id":"m","name":"Square","script":"m.rhai"}]}"#).unwrap();
+        std::fs::write(dir.join("sq/m.rhai"), "fn mockup(p, ctx) { let a = polygon([[0, 0], [300, 0], [300, 300], [0, 300]]); a.fill = ctx.colour; #{ panels: [#{ id: \"front\", name: \"Front\", under: a, area: [[0, 0], [300, 0], [300, 300], [0, 300]] }] } }").unwrap();
+        a.plugins.registry = lc_core::plugins::Registry::load(&dir);
+        let frame = |a: &mut App| {
+            let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+                egui::CentralPanel::no_frame().show(ui, |ui| a.central_panes(ui));
+            });
+            out.textures_delta.clear();
+        };
+        a.do_act(&ctx, Act::ProductPreview);
+        let rev = a.revision;
+        frame(&mut a);
+        frame(&mut a);
+        assert!(a.panes.has(TAB));
+        assert_eq!(a.panes.panes[0].shown(), Some(TAB), "the tab comes to the front");
+        assert!(a.tab_title_of(TAB).contains(": "), "{}", a.tab_title_of(TAB));
+        assert_eq!(a.revision, rev, "looking at the preview changes nothing in the drawing");
+        assert!(!a.doc.others.sections.contains_key(MOCKUP_SECTION));
+        // Where the object is (as the tab writes it) goes into the project file and comes back.
+        let mut st = lc_core::mockup::MockupState::new("sq/m");
+        st.objects.insert(format!("s{id}"), lc_core::mockup::Placed { panel: "front".into(), dx: 12.0, dy: -3.0, scale: 2.0, angle: 15.0, colour: Some("#ff0000".into()) });
+        a.doc.others.sections.insert(MOCKUP_SECTION.into(), serde_json::to_value(&st).unwrap());
+        let back = lc_core::Document::from_json(&a.doc.to_json()).unwrap();
+        let read: lc_core::mockup::MockupState = serde_json::from_value(back.others.sections[MOCKUP_SECTION].clone()).unwrap();
+        assert_eq!(read, st);
+        frame(&mut a);
+        a.pane_event(PaneEvent::Close(TAB));
+        frame(&mut a);
+        assert!(!a.panes.has(TAB) && a.mockup.is_none());
+        std::fs::remove_dir_all(&a.data_base).ok();
+    }
 }

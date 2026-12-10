@@ -63,6 +63,7 @@ pub fn act_icon(a: Act) -> Option<&'static str> {
         Act::ProjectSetup => "sliders-horizontal",
         Act::ZoneSettings | Act::AddAsZones => "ban",
         Act::PreviewGcode => "file-code",
+        Act::ProductPreview => "shirt",
         Act::LayerPresets => "layers",
         Act::ToggleCylinder => "eye",
         Act::TogglePreviewDims => "ruler",
