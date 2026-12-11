@@ -66,14 +66,14 @@ Kliknij jej krzyżyk, kliknij ją **środkowym przyciskiem** albo wybierz **Zamk
 
 ## Na którym rysunku działają narzędzia
 
-Jeden rysunek jest **aktywny**: na nim działają narzędzia, menu i klawisze. Rysunek w innym panelu jest pokazany tylko do oglądania, z własnym przybliżeniem. **Kliknij go albo jego kartę, a stanie się aktywny.**
+Jeden rysunek jest **aktywny**: na nim działają narzędzia, menu i klawisze. Rysunek w innym panelu jest pokazany tylko do oglądania, z własnym przybliżeniem. **Kliknij go albo jego kartę, a stanie się aktywny.** Gdy na wierzchu panelu używanego ostatnio jest podgląd, G-code, kamera albo inna karta tylko do oglądania, narzędzia z lewej, pasek układania z prawej i kolory warstw są wyszarzone; kliknięcie w rysunek przywraca je.
 
 ## Podgląd na produkcie
 
 **Widok → Podgląd na produkcie…** otwiera kartę, która pokazuje aktywny rysunek na produkcie, np. na koszulce, bluzie lub bluzie z kapturem. Potrzebna jest wtyczka podglądu na produkcie: **Ustawienia → Wtyczki… → Oficjalne wtyczki** → **Koszulki i bluzy**.
 
 * Lewa kolumna ma ustawienia wtyczki (ubranie, rozmiar XXS–XXXL, kieszeń z przodu, zamek, przód i tył albo jedna strona, rękawy, kaptur, wymiary), **Kolor produktu** i **Kolor obiektów** (domyślnie czarny na jasnym produkcie, biały na ciemnym).
-* **Przeciągnij** obiekt rysunku tam, gdzie ma być, także na inną część (przód, tył, rękaw, kaptur); róg zmienia jego rozmiar. Kliknięcie obiektu pokazuje w lewej kolumnie jego część, położenie, skalę, rozmiar, obrót i kolor: **Prawdziwy rozmiar** daje mu rozmiar z rysunku, **Środek** stawia go na środku części, może też mieć własny kolor. Kółko myszy przybliża, przeciągnięcie tła przesuwa obraz, dwuklik dopasowuje go.
+* **Przeciągnij** obiekt rysunku tam, gdzie ma być, także na inną część (przód, tył, rękaw, kaptur); róg zmienia jego rozmiar. Kliknięcie obiektu pokazuje w lewej kolumnie jego część, położenie, skalę, rozmiar, obrót i kolor: **Prawdziwy rozmiar** daje mu rozmiar z rysunku, **Środek** stawia go na środku części, może też mieć własny kolor. Kółko myszy przybliża, przeciągnięcie tła przesuwa obraz, dwuklik dopasowuje go. Przyciski w lewym dolnym rogu obrazu przybliżają, oddalają i pokazują cały produkt.
 * **Pokaż pola nadruku** rysuje typowe pola nadruku; obiekt, który wystaje poza swoją część, jest oznaczony.
 * Położenie obiektów zapisuje się z projektem (każde przesunięcie to jeden krok cofania). Karta należy do rysunku, dla którego ją otwarto.
 
