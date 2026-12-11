@@ -2,6 +2,11 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.4.1
+
+* **Tools greyed out when no drawing is in front** (baseCreator v3.7.1): while the preview, the G-code, the camera, the product preview or another tab that is only looked at is in front of the pane used last, the tools on the left, the arrange bar on the right and the colours of the layers are greyed out and do nothing. A click anywhere in a pane (not only on its tab) makes it the pane used last, so a click in a drawing brings the tools back.
+* **Zoom buttons in the product preview**: the usual bar in the lower left corner of the picture (zoom in, zoom out, the whole product, with the scale).
+
 ## v1.4.0
 
 * **Product preview** (**View → Product preview…**, baseCreator v3.7.0): a tab that shows the drawing on a product from a plugin of a new kind, **product previews**. The official plugin **T-shirts and hoodies** draws a T-shirt, a sweatshirt or a hoodie (with or without a front pocket, or with a zip) in true size from XXS to XXXL, the front and the back side by side, and on request the sleeves, the hood and the sizes. Choose the colour of the garment and of the objects (black on a light garment, white on a dark one, or a colour for each object), drag the objects of the drawing onto the pieces and resize or turn them; the print areas can be shown and an object that sticks out is marked. Where the objects are is saved with the project (one undo step for each move).

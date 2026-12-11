@@ -66,14 +66,14 @@ Click its cross, click it with the **middle button**, or choose **Close tab** in
 
 ## Which drawing the tools work on
 
-One drawing is the **active** one: the tools, the menus and the keys work on it. A drawing in another pane is shown for looking only, with a zoom of its own. **Click it, or its tab, to make it the active one.**
+One drawing is the **active** one: the tools, the menus and the keys work on it. A drawing in another pane is shown for looking only, with a zoom of its own. **Click it, or its tab, to make it the active one.** While the preview, the G-code, the camera or another tab that is only looked at is in front of the pane you used last, the tools on the left, the arrange bar on the right and the colours of the layers are greyed out; a click in a drawing brings them back.
 
 ## Product preview
 
 **View → Product preview…** opens a tab that shows the active drawing on a product, for example a T-shirt, a sweatshirt or a hoodie. It needs a plugin of product previews: **Settings → Plugins… → Official plugins** → **T-shirts and hoodies**.
 
 * The left column has the choices of the plugin (garment, size XXS–XXXL, front pocket, zip, front and back or one side, sleeves, hood, sizes), the **Colour of the product** and the **Colour of the objects** (by default black on a light product, white on a dark one).
-* **Drag** an object of the drawing where it goes, also onto another piece (front, back, sleeve, hood); a corner resizes it. A click on an object shows its piece, position, scale, size, rotation and colour in the left column: **Real size** gives it the size it has in the drawing, **Centre** puts it in the middle of the piece, and it can have a colour of its own. The wheel zooms, a drag on the background moves the picture, a double click fits it.
+* **Drag** an object of the drawing where it goes, also onto another piece (front, back, sleeve, hood); a corner resizes it. A click on an object shows its piece, position, scale, size, rotation and colour in the left column: **Real size** gives it the size it has in the drawing, **Centre** puts it in the middle of the piece, and it can have a colour of its own. The wheel zooms, a drag on the background moves the picture, a double click fits it. The buttons in the lower left corner of the picture zoom in, zoom out and show the whole product.
 * **Show the print areas** draws the usual print areas; an object that sticks out of its piece is marked.
 * Where the objects are is saved with the project (one undo step for each move). The tab belongs to the drawing it was opened for.
 
