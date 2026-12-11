@@ -6,7 +6,8 @@ Only the newest released version receives security fixes.
 
 | Version | Supported |
 |---------|-----------|
-| v1.4.0 (latest) | yes |
+| v1.4.1 (latest) | yes |
+| v1.4.0 | no, please update |
 | v1.3.0 | no, please update |
 | v1.2.9 | no, please update |
 | v1.2.8 | no, please update |
