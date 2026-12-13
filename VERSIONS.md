@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.4.2 (not released yet)
+
+* **The Linux packages describe the program properly** (also in .rpm): the summary of the .deb is one short line (Ubuntu's App Center showed `??` in place of a dash and moved the last word into the description), and the packages bring AppStream data (`/usr/share/metainfo/io.github.michalsarna.lightcreator.metainfo.xml`): the software centres (App Center, GNOME Software, KDE Discover) show the licence, the authors, the links and the day of the release of the installed program. The page of a .deb file that is not installed yet still says “unknown”: App Center and PackageKit do not read these fields from a file.
+
 ## v1.4.1
 
 * **Tools greyed out when no drawing is in front** (baseCreator v3.7.1): while the preview, the G-code, the camera, the product preview or another tab that is only looked at is in front of the pane used last, the tools on the left, the arrange bar on the right and the colours of the layers are greyed out and do nothing. A click anywhere in a pane (not only on its tab) makes it the pane used last, so a click in a drawing brings the tools back.
