@@ -8,7 +8,7 @@ pub fn target_of(dev: &lc_core::Device) -> Option<Target> {
         return None;
     }
     Some(match dev.connection.link {
-        lc_core::LinkKind::Serial => Target::Serial { port: resolve_port(&dev.connection.port, &dev.connection.usb_id, &list_port_info()), baud: dev.connection.baud },
+        lc_core::LinkKind::Serial => Target::Serial { port: resolve_port(&dev.connection.port, &dev.connection.usb_id, &list_port_info()), baud: dev.connection.baud, release_dtr: dev.connection.release_dtr },
         lc_core::LinkKind::Tcp => Target::Tcp { host: dev.connection.host.trim().to_string(), port: dev.connection.tcp_port },
     })
 }

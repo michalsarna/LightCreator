@@ -3,11 +3,11 @@ name = "lightcreator"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "LightCreator — open-source laser engraver / cutter design and control software"
+description = "Open-source laser engraver / cutter design and control software"
 
 [dependencies]
 lc-core = { path = "../lc-core" }
-base-ui = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.7.1" }
+base-ui = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.7.4" }
 eframe = { version = "0.38", default-features = false, features = ["clipboard", "default_fonts", "glow", "x11", "wayland", "persistence", "links"] }
 rfd = "0.18"
 serialport = { version = "4", default-features = false }
@@ -44,6 +44,7 @@ assets = [
   ["target/release/lightcreator", "usr/bin/", "755"],
   ["../../assets/lightcreator.desktop", "usr/share/applications/", "644"],
   ["../../assets/lightcreator-mime.xml", "usr/share/mime/packages/lightcreator.xml", "644"],
+  ["../../assets/io.github.michalsarna.lightcreator.metainfo.xml", "usr/share/metainfo/io.github.michalsarna.lightcreator.metainfo.xml", "644"],
   ["../../assets/lightcreator.thumbnailer", "usr/share/thumbnailers/lightcreator.thumbnailer", "644"],
   ["../../assets/icons/icon-48.png", "usr/share/icons/hicolor/48x48/apps/lightcreator.png", "644"],
   ["../../assets/icons/icon-128.png", "usr/share/icons/hicolor/128x128/apps/lightcreator.png", "644"],
@@ -63,6 +64,7 @@ assets = [
   { source = "target/release/lightcreator", dest = "/usr/bin/lightcreator", mode = "755" },
   { source = "assets/lightcreator.desktop", dest = "/usr/share/applications/lightcreator.desktop", mode = "644" },
   { source = "assets/lightcreator-mime.xml", dest = "/usr/share/mime/packages/lightcreator.xml", mode = "644" },
+  { source = "assets/io.github.michalsarna.lightcreator.metainfo.xml", dest = "/usr/share/metainfo/io.github.michalsarna.lightcreator.metainfo.xml", mode = "644" },
   { source = "assets/lightcreator.thumbnailer", dest = "/usr/share/thumbnailers/lightcreator.thumbnailer", mode = "644" },
   { source = "assets/icons/icon-48.png", dest = "/usr/share/icons/hicolor/48x48/apps/lightcreator.png", mode = "644" },
   { source = "assets/icons/icon-128.png", dest = "/usr/share/icons/hicolor/128x128/apps/lightcreator.png", mode = "644" },
@@ -89,7 +91,7 @@ winit = { version = "0.30", default-features = false }
 # Renders the UI headlessly to PNG for the README screenshots (see src/screenshots.rs).
 egui_kittest = { version = "0.38", features = ["wgpu"] }
 # The harness of the tests against the GRBL simulator (src/grbl_sim_tests.rs).
-base-ui = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.7.1", features = ["sim-tests", "tool-checks"] }
+base-ui = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.7.4", features = ["sim-tests", "tool-checks"] }
 
 [features]
 # Live camera capture for the camera overlay: cargo run --release --features camera
