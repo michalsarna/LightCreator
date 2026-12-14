@@ -715,6 +715,7 @@ impl App {
                                 ui.label(tr("Baud rate"));
                                 ui.add(egui::DragValue::new(&mut d.connection.baud).range(1200..=1_000_000));
                                 ui.end_row();
+                                base_ui::device_pages::release_dtr_row(ui, &mut d.connection);
                             } else {
                                 ui.label(tr("Host"));
                                 ui.add(egui::TextEdit::singleline(&mut d.connection.host).hint_text("raspberrypi.local").desired_width(200.0));

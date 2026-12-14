@@ -2,8 +2,11 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.4.2 (not released yet)
+## v1.4.2
 
+* **USB connection to GRBL waits for the board to start** (baseCreator v3.7.4): opening a USB port restarts an Arduino, so the program sends nothing (no soft reset, no status request, no line) until GRBL prints its banner; a board that did not restart gets the soft reset after 3 s, as before. Bytes sent during the bootloader of an Arduino Mega 2560 kept GRBL from starting and the console stayed silent. A network (TCP) connection still sends the soft reset at once.
+* **Release DTR after opening the port** (baseCreator v3.7.4): a new choice on the **Connection** page of the device settings (serial port only, off by default) for a board that stays in reset while DTR is set (some Arduino Mega boards on macOS). Leave it off for ESP32 boards (FluidNC, Grbl_ESP32). Thanks to evolentini for finding the problem.
+* The dependencies are up to date (lopdf 0.48 in the tests, serde_json).
 * **The Linux packages describe the program properly** (also in .rpm): the summary of the .deb is one short line (Ubuntu's App Center showed `??` in place of a dash and moved the last word into the description), and the packages bring AppStream data (`/usr/share/metainfo/io.github.michalsarna.lightcreator.metainfo.xml`): the software centres (App Center, GNOME Software, KDE Discover) show the licence, the authors, the links and the day of the release of the installed program. The page of a .deb file that is not installed yet still says “unknown”: App Center and PackageKit do not read these fields from a file.
 
 ## v1.4.1
