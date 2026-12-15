@@ -123,7 +123,7 @@ fn bezier_ellipse_area_and_node_insert() {
 
 #[test]
 fn shape_to_bezier_keeps_geometry() {
-    let mut s = Shape { id: 1, layer: 0, kind: Kind::Rect { w: 10.0, h: 4.0 }, xf: Xf::translate(3.0, 2.0), group: None, locked: false };
+    let mut s = Shape { id: 1, layer: 0, kind: Kind::Rect { w: 10.0, h: 4.0 }, xf: Xf::translate(3.0, 2.0), group: None, locked: false, nest_area: false };
     let before = s.bounds().unwrap();
     s.to_bezier();
     let after = s.bounds().unwrap();
@@ -215,7 +215,7 @@ fn text_produces_outlines() {
     let t = TextData { text: "Hi".into(), size: 10.0, ..TextData::default() };
     let c = text::contours(&t);
     assert!(c.len() >= 3, "{}", c.len());
-    let s = Shape { id: 1, layer: 0, kind: Kind::Text(t), xf: Xf::IDENTITY, group: None, locked: false };
+    let s = Shape { id: 1, layer: 0, kind: Kind::Text(t), xf: Xf::IDENTITY, group: None, locked: false, nest_area: false };
     let b = s.bounds().unwrap();
     assert!(b.width() > 5.0 && b.height() > 4.0 && b.height() < 12.0, "{:?}", b);
 }
@@ -453,17 +453,17 @@ fn camera_rotation_is_stored_with_the_device() {
 #[test]
 fn crossing_selection_touches_partially_overlapped_shapes() {
     let area = Rect { min: Pt::new(0.0, 0.0), max: Pt::new(10.0, 10.0) };
-    let rect_at = |x: f64, y: f64, s: f64| Shape { id: 1, layer: 0, kind: Kind::Rect { w: s, h: s }, xf: Xf::translate(x, y), group: None, locked: false };
+    let rect_at = |x: f64, y: f64, s: f64| Shape { id: 1, layer: 0, kind: Kind::Rect { w: s, h: s }, xf: Xf::translate(x, y), group: None, locked: false, nest_area: false };
     assert!(rect_at(5.0, 5.0, 20.0).intersects_rect(&area), "partial overlap");
     assert!(rect_at(2.0, 2.0, 3.0).intersects_rect(&area), "fully inside");
     assert!(rect_at(-50.0, -50.0, 200.0).intersects_rect(&area), "area fully inside a big shape");
     assert!(!rect_at(11.0, 11.0, 5.0).intersects_rect(&area), "outside");
     // A diagonal line whose bounding box overlaps the area but which misses it.
-    let line = Shape { id: 2, layer: 0, kind: Kind::Path(vec![Polyline::new(vec![Pt::new(-1.0, 8.0), Pt::new(8.0, 20.0)], false)]), xf: Xf::IDENTITY, group: None, locked: false };
+    let line = Shape { id: 2, layer: 0, kind: Kind::Path(vec![Polyline::new(vec![Pt::new(-1.0, 8.0), Pt::new(8.0, 20.0)], false)]), xf: Xf::IDENTITY, group: None, locked: false, nest_area: false };
     assert!(!line.intersects_rect(&Rect { min: Pt::new(0.0, 0.0), max: Pt::new(3.0, 3.0) }));
     assert!(line.intersects_rect(&area));
     // A line crossing straight through the area with no vertex inside it.
-    let through = Shape { id: 3, layer: 0, kind: Kind::Path(vec![Polyline::new(vec![Pt::new(-5.0, 5.0), Pt::new(15.0, 5.0)], false)]), xf: Xf::IDENTITY, group: None, locked: false };
+    let through = Shape { id: 3, layer: 0, kind: Kind::Path(vec![Polyline::new(vec![Pt::new(-5.0, 5.0), Pt::new(15.0, 5.0)], false)]), xf: Xf::IDENTITY, group: None, locked: false, nest_area: false };
     assert!(through.intersects_rect(&area));
 }
 
@@ -2704,4 +2704,25 @@ fn two_sides_in_one_file_have_their_names_a_stop_between_them_and_one_end() {
     assert!(!gcode::generate_with(&d, None, &opts).gcode.contains("M0"));
     let one = gcode::generate_with(&d, None, &gcode::JobOptions { side_note: Some("Side A".into()), ..Default::default() }).gcode;
     assert!(one.contains("; Side A") && !one.contains("Side B"));
+}
+
+#[test]
+fn a_nesting_area_is_never_burnt_exported_or_checked() {
+    let plain = square_doc(LayerMode::Line);
+    let mut with_area = plain.clone();
+    // A big rectangle on the same layer, also beyond the work area: as a nesting area it changes nothing of the job.
+    let area = with_area.add(0, Kind::Rect { w: 500.0, h: 400.0 }, Xf::translate(1.0, 1.0));
+    let mut drawn = with_area.clone();
+    with_area.scene.shape_mut(area).unwrap().nest_area = true;
+    let job = |d: &Document| gcode::generate(&d.on_work_area()).gcode;
+    let unfiltered = |d: &Document| gcode::generate(d).gcode;
+    assert_eq!(job(&with_area), job(&plain));
+    assert_eq!(unfiltered(&with_area), unfiltered(&plain), "the G-code skips an area even when given the whole drawing");
+    assert_ne!(unfiltered(&drawn), unfiltered(&plain), "a plain rectangle is burnt");
+    assert_eq!(export::hpgl(&with_area), export::hpgl(&plain));
+    assert_eq!(export::dxf(&with_area), export::dxf(&plain));
+    assert_eq!(svg::export(&with_area), svg::export(&plain));
+    assert!(check::job_check(&with_area.on_work_area()).is_empty());
+    drawn.scene.shape_mut(area).unwrap().nest_area = false;
+    assert!(!check::job_check(&drawn.on_work_area()).is_empty(), "a plain rectangle beyond the work area is reported");
 }

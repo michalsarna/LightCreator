@@ -1118,8 +1118,8 @@ impl App {
         if self.job_running() {
             return;
         }
-        // The selected shapes, or all of them.
-        let ids: Vec<u64> = if self.ed.sel.is_empty() { self.doc.scene.shapes.iter().map(|s| s.id).collect() } else { self.ed.sel.clone() };
+        // The selected shapes, or all that are burnt (a nesting area is framed only when it is selected).
+        let ids: Vec<u64> = if self.ed.sel.is_empty() { self.doc.scene.shapes.iter().filter(|s| !s.nest_area).map(|s| s.id).collect() } else { self.ed.sel.clone() };
         let b = self.sel_bounds().or_else(|| self.doc.bounds_of(&ids));
         let Some(b) = b else { return };
         if !self.connected {
@@ -1666,7 +1666,7 @@ impl App {
                 self.open_online_clipart(ctx);
             }
             // The standard commands (also pictures and the operations on shapes) were run above, by baseCreator.
-            Act::ToCurves | Act::AutoJoin | Act::ClosePath | Act::DogboneCorners | Act::AddAsZones | Act::GridArray | Act::CircleArray | Act::CopyAlongPath | Act::TextOnPath | Act::TrimByShape | Act::RemoveDuplicates | Act::BreakApart | Act::SimplifyShapes | Act::SerialText | Act::MakeCode | Act::NestShapes | Act::MeasureShapes | Act::ExportSelectionSvg | Act::ExportSelectionDxf | Act::ExportAs(_) | Act::BoolUnion | Act::BoolIntersect | Act::BoolSubtract | Act::BoolXor | Act::OffsetShape | Act::RoundCorners | Act::ImportImage | Act::AdjustImage | Act::TraceImage | Act::StyleTrace | Act::GeometricTrace | Act::EditImage | Act::ToImage | Act::Tool(_) | Act::SplitView(_) | Act::SingleView => {}
+            Act::ToCurves | Act::AutoJoin | Act::ClosePath | Act::DogboneCorners | Act::AddAsZones | Act::GridArray | Act::CircleArray | Act::CopyAlongPath | Act::TextOnPath | Act::TrimByShape | Act::RemoveDuplicates | Act::BreakApart | Act::SimplifyShapes | Act::SerialText | Act::MakeCode | Act::NestShapes | Act::ToggleNestArea | Act::NestIntoArea | Act::MeasureShapes | Act::ExportSelectionSvg | Act::ExportSelectionDxf | Act::ExportAs(_) | Act::BoolUnion | Act::BoolIntersect | Act::BoolSubtract | Act::BoolXor | Act::OffsetShape | Act::RoundCorners | Act::ImportImage | Act::AdjustImage | Act::TraceImage | Act::StyleTrace | Act::GeometricTrace | Act::EditImage | Act::ToImage | Act::Tool(_) | Act::SplitView(_) | Act::SingleView => {}
             Act::QuickGuide => self.show_guide = true,
             Act::OpenGithub => ctx.open_url(egui::OpenUrl::new_tab(crate::help_ui::GITHUB_URL)),
             Act::CameraOverlay => self.ed.show_background = true,
