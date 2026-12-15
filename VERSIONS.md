@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.4.3 (not released yet)
+
+* The dependencies are up to date (serde 1.0.230; baseCreator v3.7.5).
+
 ## v1.4.2
 
 * **USB connection to GRBL waits for the board to start** (baseCreator v3.7.4): opening a USB port restarts an Arduino, so the program sends nothing (no soft reset, no status request, no line) until GRBL prints its banner; a board that did not restart gets the soft reset after 3 s, as before. Bytes sent during the bootloader of an Arduino Mega 2560 kept GRBL from starting and the console stayed silent. A network (TCP) connection still sends the soft reset at once.
