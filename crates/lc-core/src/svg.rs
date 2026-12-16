@@ -38,7 +38,8 @@ pub fn export(doc: &Document) -> String {
         w = bw,
         h = bh
     );
-    for sh in &doc.scene.shapes {
+    // A nesting area is only a place to nest shapes in: never exported.
+    for sh in doc.scene.shapes.iter().filter(|s| !s.nest_area) {
         let c = PALETTE[doc.layers[sh.layer].color.min(crate::LAYER_COUNT - 1)];
         let mut data = String::new();
         for p in sh.polys() {

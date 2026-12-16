@@ -790,7 +790,8 @@ pub fn generate_with(doc: &Document, back: Option<Pt>, opts: &JobOptions) -> Job
             let _ = writeln!(w.out, "; {l}");
         }
     }
-    let shapes: Vec<&Shape> = scene.shapes.iter().collect();
+    // A nesting area is only a place to nest shapes in: never burnt.
+    let shapes: Vec<&Shape> = scene.shapes.iter().filter(|s| !s.nest_area).collect();
     // Where we are in the job, for the variables of hooks.
     let burning: Vec<usize> = doc.layer_order().into_iter().filter(|&li| doc.layers[li].output && shapes.iter().any(|s| s.layer == li)).collect();
     let tol = dev.gcode.flatten_tolerance.clamp(0.001, 5.0);

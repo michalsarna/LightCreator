@@ -43,6 +43,8 @@ pub fn act_icon(a: Act) -> Option<&'static str> {
         Act::SerialText => "type",
         Act::MakeCode => "grid-2x2",
         Act::NestShapes => "layers",
+        Act::ToggleNestArea => "square-dashed",
+        Act::NestIntoArea => "package-open",
         Act::MeasureShapes => "move",
         Act::ExportSelectionSvg | Act::ExportSelectionDxf | Act::ExportAs(_) => "file-output",
         Act::BoolUnion => "squares-unite",
