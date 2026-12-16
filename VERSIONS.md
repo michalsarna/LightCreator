@@ -2,9 +2,9 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.4.3 (not released yet)
+## v1.4.3
 
-* **Nesting areas** (baseCreator v3.7.6, v3.7.7): a right click on a rectangle offers *Make nesting area*. The rectangle becomes a place to nest shapes in: drawn dashed in green with a pale fill and its name, it is never burned, framed, exported or printed. *Nest into the area* at the bottom of the right bar (also in *Arrange* and in the right-click menu under *Arrays and nesting*) puts as many of the selected shapes into it as fit, by their real outlines, around what already lies in the area, at the gap and in the turns of *Nest shapes…*; what does not fit stays where it was, selected. The areas are numbered in the order they were made; with several, a window asks which one to fill (the area under the mouse stands out), unless one is selected together with the shapes. The area may be turned; it stays a rectangle (curve, node, boolean and offset commands leave it alone), and a click inside it picks what lies there. The same right click turns it back into a rectangle. An older LightCreator does not know areas and makes such a rectangle as a plain one.
+* **Nesting areas** (baseCreator v3.7.6–v3.7.8): a right click on a rectangle offers *Make nesting area*. The rectangle becomes a place to nest shapes in: drawn dashed in green with a pale fill and its name, it is never burned, framed, exported or printed. *Nest into the area* at the bottom of the right bar (also in *Arrange* and in the right-click menu under *Arrays and nesting*) puts as many of the selected shapes into it as fit, by their real outlines, around what already lies in the area, at the gap and in the turns of *Nest shapes…*; what does not fit stays where it was, selected. The areas are numbered in the order they were made; with several, a window asks which one to fill (the area under the mouse stands out), unless one is selected together with the shapes. The area may be turned; it stays a rectangle (curve, node, boolean and offset commands leave it alone), and a click inside it picks what lies there. The same right click turns it back into a rectangle. An older LightCreator does not know areas and makes such a rectangle as a plain one.
 * The dependencies are up to date (serde 1.0.230; baseCreator v3.7.5).
 
 ## v1.4.2
