@@ -204,8 +204,8 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "base-core"
-version = "3.7.6"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v3.7.6#084d9236620d7e472332e4102ee8016870aed496"
+version = "3.7.7"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v3.7.7#4195acf5f03afce0b762614cb6fd3c5ea8760011"
 dependencies = [
  "argon2",
  "base64",
@@ -231,8 +231,8 @@ dependencies = [
 
 [[package]]
 name = "base-ui"
-version = "3.7.6"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v3.7.6#084d9236620d7e472332e4102ee8016870aed496"
+version = "3.7.7"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v3.7.7#4195acf5f03afce0b762614cb6fd3c5ea8760011"
 dependencies = [
  "arboard",
  "base-core",
