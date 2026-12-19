@@ -12,7 +12,7 @@ Each release gets the next version number and a branch with the same name. Newes
 * **Ctrl+U** (⌘U on a Mac) ungroups too, as Ctrl+Shift+G does.
 * **The preview is made only when its tab is opened, gone to or clicked**, not while the project is being changed, also with the preview in a pane beside the drawing. When the project has changed since, a line above the picture says so, with a *Refresh* button; TEST and the switch of the side in the preview make it again too. The *Toolpaths* over the work area follow the drawing as before.
 * **The buttons *Preview…* and *Camera view*** bring an open view to the front first when it is behind another tab, in a pane that is not in use or in a window of its own; they close it when it is in front.
-* **Outline and Outline frame** go only round the objects that lie on the work area; what lies wholly beside it is ignored, as in the job. It no longer stops them, nor *Save G-code*, with the message that the frame is outside the usable area.
+* **Outline and Outline frame** go only round the objects that lie on the work area; what lies wholly beside it is ignored, as in the job. It no longer stops them, nor *Save G-code*, with the message that the frame is outside the usable area. An object on the work area that reaches beyond it (or into a margin) still stops the frame: the warning has a bar in the colour of the theme and a blue *Cancel* across its bottom.
 
 ## v1.4.4
 
