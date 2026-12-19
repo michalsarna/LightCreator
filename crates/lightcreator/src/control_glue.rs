@@ -140,7 +140,8 @@ impl App {
     pub fn quick_row(&mut self, ui: &mut egui::Ui) {
         let ctrl = self.doc.device.link_controller();
         let moves = self.connected && !self.job_running();
-        let action = match control_ui::quick_buttons(ui, moves, self.connected) {
+        let held = control_ui::may_resume(&self.machine.0, self.job_running());
+        let action = match control_ui::quick_buttons(ui, moves, self.connected, held) {
             Some(Quick::Home) => ctrl.home(),
             Some(Quick::Unlock) => ctrl.unlock(),
             Some(Quick::Pause) => ctrl.pause(),
@@ -367,7 +368,7 @@ impl App {
 mod tests {
     use super::*;
     use crate::app::SideTab;
-    use egui_kittest::kittest::Queryable;
+    use egui_kittest::kittest::{NodeT, Queryable};
     use egui_kittest::Harness;
 
     fn harness(connected: bool, has_z: bool) -> Harness<'static, Option<App>> {
@@ -404,6 +405,19 @@ mod tests {
             assert!(h.query_by_label(hidden).is_none(), "{hidden} must not be there");
         }
         assert!(h.query_all_by_label("Z").count() > 0, "a machine with a Z axis has the Z rows");
+    }
+
+    #[test]
+    fn resume_is_live_only_while_the_job_is_held() {
+        let mut h = harness(true, true);
+        for (state, held) in [("Run", false), ("Idle", false), ("Hold:0", true)] {
+            let a = h.state_mut().as_mut().unwrap();
+            a.progress = (10, 100);
+            a.machine.0 = state.to_string();
+            h.run_steps(2);
+            assert_eq!(!h.get_by_label("Resume").accesskit_node().is_disabled(), held, "{state}");
+            assert!(!h.get_by_label("Pause").accesskit_node().is_disabled());
+        }
     }
 
     #[test]
@@ -476,7 +490,6 @@ mod tests {
 
     #[test]
     fn stop_is_live_only_while_the_machine_works_and_the_options_of_the_device_are_here() {
-        use egui_kittest::kittest::NodeT;
         let mut h = harness(true, true);
         assert!(h.get_by_label("STOP").accesskit_node().is_disabled(), "nothing is running");
         h.state_mut().as_mut().unwrap().machine = ("Run".into(), 10.0, 10.0);

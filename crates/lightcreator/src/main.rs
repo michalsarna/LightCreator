@@ -114,6 +114,7 @@ fn main() -> eframe::Result {
     let creator: eframe::AppCreator = Box::new(|cc| {
         #[cfg(target_os = "macos")]
         native_menu::set_dock_icon(app_icon().1);
+        base_ui::lost_release::install(&cc.egui_ctx);
         let mut app = app::App::new(cc);
         // The project files: the files the system hands over, and this program as theirs the first time a version runs.
         base_ui::open_files::set_context(&cc.egui_ctx);

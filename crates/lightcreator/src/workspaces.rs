@@ -114,6 +114,7 @@ impl App {
     /// New from the start screen: a blank tab is used as it is, otherwise (the start screen was reached with drawings open,
     /// by Switch device) a tab is added, so nothing that is open is replaced.
     pub fn new_tab_from_start(&mut self) -> bool {
+        self.settle_saves();
         if self.shown_tab_is_blank() {
             self.new_doc();
             true
@@ -124,6 +125,7 @@ impl App {
 
     /// Park the shown tab and show a fresh one (not yet initialised: the caller fills it). False when there is no room.
     fn make_room(&mut self) -> bool {
+        self.settle_saves();
         self.ensure_tabs();
         if self.tabs_state.parked.len() >= MAX_TABS {
             self.status = doc_tabs::limit_message();
@@ -164,6 +166,7 @@ impl App {
     /// Before a project file is put into the shown tab: a blank tab is used, otherwise a new one is made. False when the
     /// file is open in another tab already (that tab is shown) or there is no room.
     pub fn tab_for_file(&mut self, file: &std::path::Path) -> bool {
+        self.settle_saves();
         self.ensure_tabs();
         let same = |p: &PathBuf| std::fs::canonicalize(p).ok() == std::fs::canonicalize(file).ok();
         if self.path.as_ref().is_some_and(same) {
@@ -201,6 +204,7 @@ impl App {
     }
 
     pub fn switch_to(&mut self, i: usize) {
+        self.settle_saves();
         self.cam_tab_shown = false;
         self.pv_tab_shown = false;
         self.ensure_tabs();
@@ -217,6 +221,7 @@ impl App {
     /// Close the shown tab (its work is saved or given up by now). The last tab turns into a new, empty drawing and the
     /// start screen is shown.
     pub fn close_shown_tab(&mut self) {
+        self.settle_saves();
         self.ensure_tabs();
         lc_core::autosave::clear_slot(&self.data_base, "lightcreator", self.slot);
         let n = self.tabs_state.parked.len();
@@ -247,6 +252,7 @@ impl App {
 
     /// Close the shown tab, asking first when it has unsaved work (the cross of the tab, and Ctrl+W).
     pub fn close_tab_request(&mut self) {
+        self.settle_saves();
         if self.is_dirty() {
             self.tabs_state.closing = true;
         } else {
@@ -261,23 +267,18 @@ impl App {
             if !w.dirty() || w.autosaved_clean {
                 continue;
             }
+            let (path, kind) = match &w.path {
+                Some(p) => (p.clone(), base_ui::save_bg::Kind::Auto),
+                None => (lc_core::autosave::slot_path(&base, "lightcreator", w.slot), base_ui::save_bg::Kind::Recovery),
+            };
             if w.path.is_some() {
                 // Written to its own file: a save of the project (joined with the edit before it).
                 base_ui::authorship_ui::stamp(&mut w.doc.others.authorship, "LightCreator", crate::app::APP_VERSION, true);
             }
-            let ok = match &w.path {
-                Some(p) => lc_core::autosave::write_atomic(p, &w.lock.seal(w.doc.to_json())).is_ok_and(|_| {
-                    base_ui::start::set_file_icon(p);
-                    true
-                }),
-                None => lc_core::autosave::save_slot(&base, "lightcreator", w.slot, &w.lock.seal(w.doc.to_json())).is_ok(),
-            };
-            if ok {
-                w.autosaved_clean = true;
-                if w.path.is_some() {
-                    w.clean = true;
-                }
-            }
+            // Not again while it is on its way; `save_done` says whether it went well.
+            w.autosaved_clean = true;
+            let (seal, doc) = (w.lock.sealer(), w.doc.clone());
+            self.saver.start(w.slot, 0, &path, kind, move || seal(doc.to_json()));
         }
     }
 
@@ -293,6 +294,7 @@ impl App {
         match doc_tabs::ask_save(ctx, &doc_tabs::title_of(self.path.as_deref()), crate::window_ui::SAVE_GREEN) {
             Some(doc_tabs::Answer::Save) => {
                 self.save(false);
+                self.settle_saves();
                 if !self.is_dirty() {
                     self.tabs_state.closing = false;
                     self.close_shown_tab();
@@ -336,6 +338,7 @@ impl TabHost for App {
     }
     fn save_active(&mut self) {
         self.save(false);
+        self.settle_saves();
     }
     fn discard_active(&mut self) {
         lc_core::autosave::clear_slot(&self.data_base, "lightcreator", self.slot);
@@ -699,6 +702,7 @@ mod tests {
         assert!(a.parked_need_autosave());
         a.autosave_parked();
         assert!(!a.parked_need_autosave());
+        a.settle_saves();
         assert!(lc_core::autosave::slot_path(&a.data_base, "lightcreator", s0).is_file(), "the parked tab has its file");
         assert!(!lc_core::autosave::slot_path(&a.data_base, "lightcreator", s1).exists(), "the shown one is written by autosave_now");
         // Every unsaved tab is found again after a crash; closing a tab removes its file.

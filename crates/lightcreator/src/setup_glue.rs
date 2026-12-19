@@ -471,7 +471,7 @@ impl App {
             let o = self.doc.piece_origin();
             let pts = [o, Pt::new(o.x + w, o.y), Pt::new(o.x + w, o.y + h), Pt::new(o.x, o.y + h), o].map(to);
             let ink = egui::Color32::from_rgba_unmultiplied(0xb0, 0x7a, 0x30, 200);
-            v.painter.add(egui::Shape::dashed_line(&pts, egui::Stroke::new(1.2, ink), 8.0, 4.0));
+            v.painter.extend(base_ui::lines::dashed(v.rect, &pts, egui::Stroke::new(1.2, ink), 8.0, 4.0));
         }
         let (Some(t), Some(solid)) = (&self.doc.two, self.doc.solid()) else { return };
         let colour = base_ui::two_sided::ghost_colour(self.ed.grid_prefs.bed_fill(self.scheme.is_dark()));

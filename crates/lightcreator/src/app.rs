@@ -196,6 +196,8 @@ pub struct App {
     /// The corners of the outline the frame follows, when the device frames along the outline of the shapes.
     pub frame_path: Option<Vec<Pt>>,
     pub allow_close: bool,
+    /// Saves the projects in the background.
+    pub saver: base_ui::save_bg::Saver,
     pub show_options: bool,
     /// File → Project information.
     pub show_project_info: bool,
@@ -444,6 +446,7 @@ impl App {
             frame_bounds: None,
             frame_path: None,
             allow_close: false,
+            saver: Default::default(),
             show_options: false,
             show_project_info: false,
             check_updates: saved("check_updates").map(|v| v != "0").unwrap_or(true),
@@ -789,28 +792,29 @@ impl App {
         }
         true
     }
+    /// Save: to the file the project has in the background, told only when it fails; to a new one (asked for) at once.
     pub fn save(&mut self, as_new: bool) {
+        if let Some(p) = self.path.clone().filter(|_| !as_new) {
+            self.add_recent(&p);
+            self.save_behind(true);
+            return;
+        }
         self.overlay_sync_to_doc();
-        let path = if as_new || self.path.is_none() {
-            rfd::FileDialog::new().add_filter("Project", &[lc_core::project::EXTENSION]).set_file_name("untitled.cre").save_file()
-        } else {
-            self.path.clone()
-        };
-        if let Some(p) = path {
-            // Who saves it, and when: kept with the project for the next save too.
-            base_ui::authorship_ui::stamp(&mut self.doc.others.authorship, "LightCreator", APP_VERSION, false);
-            match std::fs::write(&p, self.lock.seal(self.doc.to_json())) {
-                Ok(_) => {
-                    self.status = trf("Saved {}", &[&p.display()]);
-                    let name = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-                    self.toast(trf("File saved: {}", &[&name]));
-                    self.add_recent(&p);
-                    base_ui::start::set_file_icon(&p);
-                    self.path = Some(p);
-                    self.mark_saved();
-                }
-                Err(e) => self.status = trf("Save failed: {}", &[&e]),
+        let Some(p) = rfd::FileDialog::new().add_filter("Project", &[lc_core::project::EXTENSION]).set_file_name("untitled.cre").save_file() else { return };
+        self.settle_saves();
+        // Who saves it, and when: kept with the project for the next save too.
+        base_ui::authorship_ui::stamp(&mut self.doc.others.authorship, "LightCreator", APP_VERSION, false);
+        match std::fs::write(&p, self.lock.seal(self.doc.to_json())) {
+            Ok(_) => {
+                self.status = trf("Saved {}", &[&p.display()]);
+                let name = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                self.toast(trf("File saved: {}", &[&name]));
+                self.add_recent(&p);
+                base_ui::start::set_file_icon(&p);
+                self.path = Some(p);
+                self.mark_saved();
             }
+            Err(e) => self.saver.failed(&p, &e.to_string()),
         }
     }
     pub fn import_svg(&mut self) {
@@ -1832,7 +1836,7 @@ impl App {
         let (w, h) = self.ed.canvas_avail;
         let mid = egui::vec2(w / 2.0, h / 2.0);
         let before = (mid - self.ed.view.pan) / self.ed.view.zoom;
-        self.ed.view.zoom = (self.ed.view.zoom * f).clamp(0.05, 200.0);
+        self.ed.view.zoom = (self.ed.view.zoom * f).clamp(base_ui::editor::MIN_ZOOM, base_ui::editor::MAX_ZOOM);
         self.ed.view.pan = mid - before * self.ed.view.zoom;
         self.ed.view.auto_fit = false;
     }
@@ -2221,6 +2225,8 @@ impl base_ui::menu::MenuHost for App {
 
 impl eframe::App for App {
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        // What is being saved is written before the program goes.
+        self.settle_saves();
         // The focus beam must not stay on when the program goes away; give the link thread a moment to send the line.
         if self.focus_on {
             self.focus_off();
@@ -3314,6 +3320,7 @@ mod lightburn_open_tests {
         assert!(a.lock.check(&mut a.doc.scene));
         assert_eq!(a.doc.scene.shapes.len(), 1, "the drawing is put back");
         a.save(false);
+        a.settle_saves();
         let text = std::fs::read_to_string(&file).unwrap();
         assert!(protect::is_sealed(&text));
         assert_eq!(protect::open(&text, &owner).unwrap().1.access, Access::Owner);
@@ -3413,7 +3420,9 @@ mod authorship_tests {
         a.path = Some(file.clone());
         assert!(a.act_enabled(Act::ProjectInfo));
         a.save(false);
+        a.settle_saves();
         a.save(false);
+        a.settle_saves();
         let back = Document::from_json(&std::fs::read_to_string(&file).unwrap()).unwrap().others.authorship;
         assert_eq!(back.creator.unwrap().name, "Anna");
         assert_eq!(back.contributors.len(), 1);
