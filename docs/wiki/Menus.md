@@ -91,7 +91,7 @@ The commands work on the selection. Most of them are also in the right-click men
 | **Flip horizontal** / **Flip vertical** | | Mirrors the selection. |
 | **Rotate 90° CW** / **Rotate 90° CCW** | | Turns the selection a quarter turn. |
 | **Group** | Ctrl+G | Joins the selection into a group. |
-| **Ungroup** | Ctrl+Shift+G | Takes the group apart. |
+| **Ungroup** | Ctrl+Shift+G / Ctrl+U | Takes the group apart. |
 | **Lock** | Ctrl+L | Locked objects cannot be moved, edited or deleted, but can be selected and copied. |
 | **Unlock** | Ctrl+Shift+L | Unlocks the selection. |
 | **Bring to front** / **Send to back** | | Changes the order of the objects. |

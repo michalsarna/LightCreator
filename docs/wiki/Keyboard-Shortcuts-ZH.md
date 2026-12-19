@@ -43,7 +43,7 @@
 
 | 快捷键 | 操作 |
 |---|---|
-| Ctrl+G / Ctrl+Shift+G | 编组 / 取消编组 |
+| Ctrl+G / Ctrl+Shift+G / Ctrl+U | 编组 / 取消编组 |
 | Ctrl+L / Ctrl+Shift+L | 锁定 / 解锁 |
 | N | 编辑节点（节点工具） |
 

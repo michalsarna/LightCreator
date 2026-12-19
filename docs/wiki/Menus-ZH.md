@@ -93,7 +93,7 @@
 | **水平翻转**（**Flip horizontal**）/ **垂直翻转**（**Flip vertical**） | | 镜像所选内容。 |
 | **顺时针旋转 90°**（**Rotate 90° CW**）/ **逆时针旋转 90°**（**Rotate 90° CCW**） | | 将所选内容旋转四分之一圈。 |
 | **编组**（**Group**） | Ctrl+G | 将所选内容合并为一个编组。 |
-| **取消编组**（**Ungroup**） | Ctrl+Shift+G | 拆开编组。 |
+| **取消编组**（**Ungroup**） | Ctrl+Shift+G / Ctrl+U | 拆开编组。 |
 | **锁定**（**Lock**） | Ctrl+L | 已锁定的对象不能移动、编辑或删除，但可以选中和复制。 |
 | **解锁**（**Unlock**） | Ctrl+Shift+L | 解锁所选内容。 |
 | **移到最前**（**Bring to front**）/ **移到最后**（**Send to back**） | | 更改对象的顺序。 |

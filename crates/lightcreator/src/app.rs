@@ -39,6 +39,8 @@ pub enum SideTab {
     Zones,
     /// The styles of a picture, while one is selected.
     PictureStyles,
+    /// The tree of the groups, while a grouped shape is selected.
+    Groups,
     /// The tab of a plugin with settings (which one: `App::plugin_tab`).
     Plugin,
 }
@@ -68,6 +70,7 @@ impl SideTab {
             SideTab::Camera => "camera",
             SideTab::Zones => "zones",
             SideTab::PictureStyles => base_ui::editor::style_gallery::TAB_ID,
+            SideTab::Groups => base_ui::editor::group_tree::TAB_ID,
             SideTab::Plugin => "plugin",
         }
     }
@@ -76,7 +79,7 @@ impl SideTab {
     pub const IDS: [&'static str; 8] = ["properties", "layers", "device", "control", "console", "clipart", "description", "recording"];
 
     pub fn from_id(id: &str) -> Option<SideTab> {
-        SideTab::ALL.iter().map(|(t, _)| *t).chain([SideTab::Camera, SideTab::Zones, SideTab::PictureStyles]).find(|t| t.id() == id)
+        SideTab::ALL.iter().map(|(t, _)| *t).chain([SideTab::Camera, SideTab::Zones, SideTab::PictureStyles, SideTab::Groups]).find(|t| t.id() == id)
     }
 
     /// The English name of the tab (translated where it is shown).
@@ -86,6 +89,9 @@ impl SideTab {
         }
         if self == SideTab::PictureStyles {
             return "Picture styles";
+        }
+        if self == SideTab::Groups {
+            return base_ui::editor::group_tree::TAB;
         }
         SideTab::ALL.iter().find(|(t, _)| *t == self).map(|(_, l)| *l).unwrap_or("Camera view")
     }
@@ -1666,7 +1672,7 @@ impl App {
                 self.open_online_clipart(ctx);
             }
             // The standard commands (also pictures and the operations on shapes) were run above, by baseCreator.
-            Act::ToCurves | Act::AutoJoin | Act::ClosePath | Act::DogboneCorners | Act::AddAsZones | Act::GridArray | Act::CircleArray | Act::CopyAlongPath | Act::TextOnPath | Act::TrimByShape | Act::RemoveDuplicates | Act::BreakApart | Act::SimplifyShapes | Act::SerialText | Act::MakeCode | Act::NestShapes | Act::ToggleNestArea | Act::NestIntoArea | Act::MeasureShapes | Act::ExportSelectionSvg | Act::ExportSelectionDxf | Act::ExportAs(_) | Act::BoolUnion | Act::BoolIntersect | Act::BoolSubtract | Act::BoolXor | Act::OffsetShape | Act::RoundCorners | Act::ImportImage | Act::AdjustImage | Act::TraceImage | Act::StyleTrace | Act::GeometricTrace | Act::EditImage | Act::ToImage | Act::Tool(_) | Act::SplitView(_) | Act::SingleView => {}
+            Act::ToCurves | Act::AutoJoin | Act::ClosePath | Act::DogboneCorners | Act::AddAsZones | Act::GridArray | Act::CircleArray | Act::CopyAlongPath | Act::TextOnPath | Act::BendArc | Act::TrimByShape | Act::RemoveDuplicates | Act::BreakApart | Act::SimplifyShapes | Act::SerialText | Act::MakeCode | Act::NestShapes | Act::ToggleNestArea | Act::NestIntoArea | Act::MeasureShapes | Act::ExportSelectionSvg | Act::ExportSelectionDxf | Act::ExportAs(_) | Act::BoolUnion | Act::BoolIntersect | Act::BoolSubtract | Act::BoolXor | Act::OffsetShape | Act::RoundCorners | Act::ImportImage | Act::AdjustImage | Act::TraceImage | Act::StyleTrace | Act::GeometricTrace | Act::EditImage | Act::ToImage | Act::Tool(_) | Act::SplitView(_) | Act::SingleView => {}
             Act::QuickGuide => self.show_guide = true,
             Act::OpenGithub => ctx.open_url(egui::OpenUrl::new_tab(crate::help_ui::GITHUB_URL)),
             Act::CameraOverlay => self.ed.show_background = true,

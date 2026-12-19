@@ -43,7 +43,7 @@ macOS에서는 **Ctrl**을 **Cmd**로 읽으십시오. 텍스트 입력 칸에 �
 
 | 단축키 | 동작 |
 |---|---|
-| Ctrl+G / Ctrl+Shift+G | 그룹 / 그룹 해제 |
+| Ctrl+G / Ctrl+Shift+G / Ctrl+U | 그룹 / 그룹 해제 |
 | Ctrl+L / Ctrl+Shift+L | 잠금 / 잠금 해제 |
 | N | 노드 편집(노드 도구) |
 

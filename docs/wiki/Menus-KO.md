@@ -93,7 +93,7 @@ macOS에서는 **Ctrl**을 **Cmd**로 읽으십시오. 단축키는 [키보드 �
 | **좌우 뒤집기** (Flip horizontal) / **상하 뒤집기** (Flip vertical) | | 선택 항목을 대칭 반전합니다. |
 | **시계 방향 90° 회전** (Rotate 90° CW) / **반시계 방향 90° 회전** (Rotate 90° CCW) | | 선택 항목을 4분의 1 바퀴 돌립니다. |
 | **그룹** (Group) | Ctrl+G | 선택 항목을 하나의 그룹으로 묶습니다. |
-| **그룹 해제** (Ungroup) | Ctrl+Shift+G | 그룹을 풉니다. |
+| **그룹 해제** (Ungroup) | Ctrl+Shift+G / Ctrl+U | 그룹을 풉니다. |
 | **잠금** (Lock) | Ctrl+L | 잠긴 객체는 이동, 편집, 삭제할 수 없지만 선택과 복사는 할 수 있습니다. |
 | **잠금 해제** (Unlock) | Ctrl+Shift+L | 선택 항목의 잠금을 해제합니다. |
 | **맨 앞으로 가져오기** (Bring to front) / **맨 뒤로 보내기** (Send to back) | | 객체의 순서를 바꿉니다. |

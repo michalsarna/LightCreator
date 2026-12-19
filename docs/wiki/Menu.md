@@ -91,7 +91,7 @@ Polecenia działają na zaznaczeniu. Większość z nich jest też w menu praweg
 | **Odbij w poziomie** / **Odbij w pionie** | | Odbija zaznaczenie lustrzanie. |
 | **Obróć 90° w prawo** / **Obróć 90° w lewo** | | Obraca zaznaczenie o ćwierć obrotu. |
 | **Grupuj** (Group) | Ctrl+G | Łączy zaznaczenie w grupę. |
-| **Rozgrupuj** (Ungroup) | Ctrl+Shift+G | Rozbija grupę. |
+| **Rozgrupuj** (Ungroup) | Ctrl+Shift+G / Ctrl+U | Rozbija grupę. |
 | **Zablokuj** (Lock) | Ctrl+L | Zablokowanych obiektów nie można przesuwać, edytować ani usuwać, ale można je zaznaczać i kopiować. |
 | **Odblokuj** (Unlock) | Ctrl+Shift+L | Odblokowuje zaznaczenie. |
 | **Przesuń na wierzch** / **Przesuń na spód** | | Zmienia kolejność obiektów. |
