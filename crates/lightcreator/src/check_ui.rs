@@ -54,6 +54,8 @@ impl App {
         let issues = match (what, frame_bounds) {
             (Pending::Frame, Some(b)) => check::check_frame(&self.doc.device, b),
             (Pending::Start, _) => check::job_check(&self.job_doc().0),
+            // The file holds what the job holds: not what lies beside the work area.
+            (Pending::ExportGcode, _) => check::job_check(&self.job_source()),
             _ => check::job_check(&self.doc),
         };
         if issues.is_empty() {

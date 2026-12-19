@@ -1122,15 +1122,21 @@ impl App {
     }
 
     /// Trace the box round the shapes (the selected ones, or all), or, with `outline`, the outline that wraps them like a
-    /// rubber band.
+    /// rubber band. What lies wholly beside the work area is not in the job, so it is not in the frame either.
     pub fn frame_with(&mut self, outline: bool) {
         if self.job_running() {
             return;
         }
         // The selected shapes, or all that are burnt (a nesting area is framed only when it is selected).
-        let ids: Vec<u64> = if self.ed.sel.is_empty() { self.doc.scene.shapes.iter().filter(|s| !s.nest_area).map(|s| s.id).collect() } else { self.ed.sel.clone() };
-        let b = self.sel_bounds().or_else(|| self.doc.bounds_of(&ids));
-        let Some(b) = b else { return };
+        let mut ids: Vec<u64> = if self.ed.sel.is_empty() { self.doc.scene.shapes.iter().filter(|s| !s.nest_area).map(|s| s.id).collect() } else { self.ed.sel.clone() };
+        let (w, h) = self.doc.device.work_size();
+        let asked = ids.len();
+        ids.retain(|i| self.doc.shape(*i).and_then(|s| s.bounds()).is_some_and(|b| b.max.x >= 0.0 && b.max.y >= 0.0 && b.min.x <= w && b.min.y <= h));
+        if ids.is_empty() && asked > 0 {
+            base_ui::area_note::tell(asked, 0, false);
+            return;
+        }
+        let Some(b) = self.doc.bounds_of(&ids) else { return };
         if !self.connected {
             self.status = tr("Connect to the machine first (Device tab)").into();
             return;
