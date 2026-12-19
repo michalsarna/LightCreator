@@ -1,7 +1,6 @@
 use base_ui::clipart_ui::ClipGallery;
 use base_ui::editor::EditorImages;
 use base_ui::editor::EditorCommands;
-use base_ui::editor::EditorHost;
 use crate::laser::{self, Cmd, ConsoleLine, Evt, LaserLink};
 use crate::i18n::{self, tr, trf, Lang};
 use crate::menu::{menus, Act};
@@ -2341,6 +2340,7 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use base_ui::editor::EditorHost;
 
     #[test]
     fn the_g_code_can_be_previewed_without_writing_a_file() {
@@ -2801,6 +2801,7 @@ mod tool_name_tests {
 #[cfg(test)]
 mod shape_popup_tests {
     use super::*;
+    use base_ui::editor::EditorHost;
 
     #[test]
     fn changing_the_number_of_sides_reshapes_the_last_polygon() {
