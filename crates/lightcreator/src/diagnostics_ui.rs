@@ -5,33 +5,13 @@
 use crate::app::{App, APP_VERSION};
 use crate::i18n::{tr, trf};
 use crate::laser::Cmd;
+use lc_core::diag::hide_passwords;
 use lc_core::Controller;
 use std::io::Write;
 use std::path::Path;
 
 /// Settings that are left out: a key and paths of files.
 const LEFT_OUT: [&str; 2] = ["api_access", "recent_files"];
-
-/// `user:password@` in an address is hidden: `http://user:secret@host/` → `http://***@host/`.
-pub fn hide_passwords(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(i) = rest.find("://") {
-        out.push_str(&rest[..i + 3]);
-        rest = &rest[i + 3..];
-        let end = rest.find(|c: char| c == '/' || c == '"' || c == '\'' || c.is_whitespace()).unwrap_or(rest.len());
-        match rest[..end].rfind('@') {
-            Some(at) => {
-                out.push_str("***");
-                out.push_str(&rest[at..end]);
-            }
-            None => out.push_str(&rest[..end]),
-        }
-        rest = &rest[end..];
-    }
-    out.push_str(rest);
-    out
-}
 
 /// A run of the program through the check mode of GRBL.
 pub struct CheckRun {
@@ -249,7 +229,7 @@ impl App {
             ("device.json", hide_passwords(&serde_json::to_string_pretty(d).unwrap_or_default())),
             ("settings.txt", hide_passwords(&settings)),
             ("grbl-settings.txt", fw),
-            ("console.txt", console),
+            ("console.txt", hide_passwords(&console)),
             ("program.gcode", gcode),
             ("project.cre", self.lock.seal(self.doc.to_json())),
         ]
@@ -291,12 +271,6 @@ mod tests {
         let mut g = base_ui::gcode_text_ui::GcodeText::new(0, "a.gc", "; LightCreator\nG21\nG99\nG1 X5\nM5\n".into());
         g.mark_errors(&a.job_errors);
         assert_eq!(g.errors(), &[(2, 20)]);
-    }
-
-    #[test]
-    fn passwords_in_addresses_are_hidden() {
-        assert_eq!(hide_passwords("\"rtsp://user:secret@192.168.1.5/live\" and http://host:80/x"), "\"rtsp://***@192.168.1.5/live\" and http://host:80/x");
-        assert_eq!(hide_passwords("no address"), "no address");
     }
 
     #[test]

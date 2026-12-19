@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.4.6 (not released yet)
+## v1.4.6
 
 * **The selection frame no longer sticks to the pointer** (baseCreator v3.8.2): when the mouse button was let go outside the window, the program took it for still pressed, and the frame, an object or a slider followed the pointer with nothing pressed (Windows and macOS).
 * **The computer stays awake while a job is sent**: it does not go to sleep by itself until the machine has done the job, also while the job waits at a pause. The screen may still go dark, and closing the lid of a laptop still puts it to sleep.
@@ -11,6 +11,7 @@ Each release gets the next version number and a branch with the same name. Newes
 * **Nesting turns the shapes by any angle** when more of them fit so: in a nesting area and in *Nest shapes…*, where *Turning* has the new choice *Any angle* (on by default). Quarter turns are kept when everything fits with them.
 * **Zoom up to 100,000 %** (it was 10,000 %): a millimetre is 2,000 pixels wide. Curves are drawn finer the closer you look, so a circle stays round.
 * **Resume is dimmed while a job runs**: it is live only when the job is paused or held (and with a controller that does not tell its state).
+* **The password of a camera stays in the program** (baseCreator v3.8.4): the web server no longer gives out the address of a camera that has a user name and a password in it; its page shows the picture of the program instead, while the camera view is open. The zip of diagnostics now hides passwords given as `?user=…&password=…` too, not only those before the `@`.
 
 ## v1.4.5
 

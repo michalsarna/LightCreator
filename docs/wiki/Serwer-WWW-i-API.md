@@ -26,7 +26,7 @@ Wszystkie odpowiedzi to JSON, o ile nie napisano inaczej. Polecenia wymagają `P
 |---|---|
 | `GET /api/status` | program, urządzenie (nazwa, sterownik, połączenie, stan, X, Y), zadanie (praca, wykonane / wszystkie linie, sekundy upłynęły i szacowane) i projekt (nazwa pliku, rewizja, opis) |
 | `GET /api/project.svg` | projekt jako SVG |
-| `GET /api/cameras` | kamery: numer, nazwa, włączona, aktywna, `url` (własny adres http / https kamery albo `null`) i `snapshot` |
+| `GET /api/cameras` | kamery: numer, nazwa, włączona, aktywna, `url` (własny adres http / https kamery albo `null`, także gdy w adresie jest login i hasło: nie są podawane, a obrazem jest wtedy `snapshot`) i `snapshot` |
 | `GET /api/camera.jpg` | najnowszy obraz widoku kamery jako JPEG (tylko gdy Widok kamery jest otwarty w programie; inaczej 503) |
 | `POST /api/stop` | zatrzymuje trwające zadanie (jak STOP) |
 | `POST /api/home` | bazowanie, tylko przy połączeniu i bez trwającego zadania |
