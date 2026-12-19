@@ -2,6 +2,13 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.4.6 (not released yet)
+
+* **The selection frame no longer sticks to the pointer** (baseCreator v3.8.2): when the mouse button was let go outside the window, the program took it for still pressed, and the frame, an object or a slider followed the pointer with nothing pressed (Windows and macOS).
+* **The computer stays awake while a job is sent**: it does not go to sleep by itself until the machine has done the job, also while the job waits at a pause. The screen may still go dark, and closing the lid of a laptop still puts it to sleep.
+* **Saving to the file of the project goes on in the background**, also the automatic saving: the window does not wait for it, and you are told only when it fails. The project counts as saved when the file is written; closing a tab or the program waits for that.
+* **The Groups tab comes forward by itself** when a group is selected or made; when it is deselected, the tab that was shown before comes back.
+
 ## v1.4.5
 
 * **Groups in groups** (baseCreator v3.8.0): grouping groups keeps them inside the new group, up to 30 one in another, and *Ungroup* takes apart only the group made last: *group 1* and *group 2* put into *group 3* are *group 1* and *group 2* again.

@@ -66,11 +66,9 @@ impl App {
         if self.side_tab == SideTab::Camera && !extra.contains(&"camera") || self.side_tab == SideTab::Zones && !extra.contains(&"zones") || self.side_tab == SideTab::Plugin && !extra.contains(&self.plugin_tab) || self.side_tab == SideTab::PictureStyles && !extra.contains(&base_ui::editor::style_gallery::TAB_ID) {
             self.side_tab = SideTab::Properties;
         }
-        // The tab of the groups goes with the last grouped shape and comes back with the next one, when it was shown.
-        match base_ui::editor::group_tree::follow(self, self.side_tab == SideTab::Groups, self.side_tab == SideTab::Properties) {
-            Some(base_ui::editor::group_tree::Go::Properties) => self.side_tab = SideTab::Properties,
-            Some(base_ui::editor::group_tree::Go::Groups) => self.side_tab = SideTab::Groups,
-            None => {}
+        // The tab of the groups comes forward with a group that is selected or made, and goes with the last one.
+        if let Some(id) = base_ui::editor::group_tree::follow(self, self.shown_tab_id()) {
+            self.pick_side_tab(id);
         }
         // A picture that becomes selected shows the tab of its styles (a picture picked in the tree of the groups leaves the tree open).
         let picture = base_ui::editor::style_gallery::picture_selected(self);

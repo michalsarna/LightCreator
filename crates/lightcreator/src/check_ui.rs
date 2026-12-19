@@ -18,9 +18,6 @@ pub enum Pending {
     DryRun,
 }
 
-/// *Cancel* of the warning of a frame: the blue of the buttons of an open window.
-const CANCEL_BLUE: Color32 = Color32::from_rgb(0x3f, 0xa9, 0xf5);
-
 pub struct CheckDlg {
     pub issues: Vec<Issue>,
     pub pending: Pending,
@@ -152,47 +149,10 @@ impl App {
     /// bar at the top in the colour of the scheme, *Cancel* in blue across the whole bottom.
     fn frame_warning(&mut self, ctx: &egui::Context) {
         let Some(dlg) = &self.check_dlg else { return };
-        const WIDTH: f32 = 460.0;
         let zones: Vec<String> = self.doc.device.zones.iter().map(|z| z.name.clone()).collect();
         let names = self.layer_names();
-        let style = ctx.global_style();
-        let round = style.visuals.window_corner_radius;
-        let mut close = false;
-        let mut moved = egui::Vec2::ZERO;
-        let shown = egui::Window::new("frame_warning")
-            .title_bar(false)
-            .frame(egui::Frame::window(&style).inner_margin(0))
-            .resizable(false)
-            .collapsible(false)
-            .movable(false)
-            .pivot(egui::Align2::CENTER_CENTER)
-            .default_pos(ctx.content_rect().center())
-            .show(ctx, |ui| {
-                ui.set_width(WIDTH);
-                ui.spacing_mut().item_spacing.y = 0.0;
-                // The bar is the handle of the window, as in every window.
-                let (bar, grab) = ui.allocate_exact_size(egui::vec2(WIDTH, 34.0), egui::Sense::drag());
-                moved = grab.drag_delta();
-                ui.painter().rect_filled(bar, egui::CornerRadius { sw: 0, se: 0, ..round }, theme::accent());
-                ui.painter().text(bar.left_center() + egui::vec2(12.0, 0.0), egui::Align2::LEFT_CENTER, format!("⚠  {}", tr("Check before the job")), egui::FontId::proportional(15.0), Color32::WHITE);
-                egui::Frame::new().inner_margin(12).show(ui, |ui| {
-                    ui.spacing_mut().item_spacing.y = 8.0;
-                    for i in &dlg.issues {
-                        ui.add(egui::Label::new(describe(i, &names, &zones, true)).wrap());
-                    }
-                    ui.add_space(4.0);
-                    let cancel = egui::Button::new(RichText::new(tr("Cancel")).color(Color32::WHITE).strong()).fill(CANCEL_BLUE);
-                    close = ui.add_sized([ui.available_width(), 34.0], cancel).clicked();
-                });
-            });
-        if let (Some(r), true) = (shown, moved != egui::Vec2::ZERO) {
-            let layer = r.response.layer_id;
-            if let Some(mut state) = egui::AreaState::load(ctx, layer.id) {
-                state.set_left_top_pos(state.left_top_pos() + moved);
-                ctx.memory_mut(|m| m.areas_mut().set_state(layer, state));
-            }
-        }
-        if close || ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+        let lines: Vec<String> = dlg.issues.iter().map(|i| describe(i, &names, &zones, true)).collect();
+        if base_ui::window::warning(ctx, "frame_warning", &tr("Check before the job"), &lines, &tr("Cancel")) {
             self.check_dlg = None;
         }
     }
