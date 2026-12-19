@@ -1,7 +1,8 @@
 //! Saving as the user sees it: a short "file saved" message, automatic saving, the question asked when the
 //! program is closed with unsaved work, and the program options window that sets the auto-save interval.
 use crate::app::App;
-use crate::i18n::{tr, trf};
+use crate::i18n::tr;
+use base_ui::save_bg::{Kind, Saved};
 use eframe::egui::{self, Color32, RichText};
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
@@ -35,26 +36,61 @@ impl App {
         self.toast = Some((text, Instant::now() + Duration::from_secs(TOAST_SECS)));
     }
 
-    /// Write the document now: to its own file when it has one, otherwise to the temporary file. Returns where.
-    pub fn autosave_now(&mut self) -> Option<PathBuf> {
+    /// Save the shown project in the background (`base_ui::save_bg`): to its own file when it has one, otherwise (the automatic
+    /// saving) to the temporary file. Returns where; `save_done` takes the result.
+    pub fn save_behind(&mut self, by_hand: bool) -> PathBuf {
         self.overlay_sync_to_doc();
-        let target = match &self.path {
-            Some(p) => p.clone(),
-            None => temp_autosave_path(&self.data_base, self.slot),
+        let (target, kind) = match &self.path {
+            Some(p) if by_hand => (p.clone(), Kind::ByHand),
+            Some(p) => (p.clone(), Kind::Auto),
+            None => (temp_autosave_path(&self.data_base, self.slot), Kind::Recovery),
         };
-        if self.path.is_some() {
-            // Written to its own file: a save of the project (joined with the edit before it).
-            base_ui::authorship_ui::stamp(&mut self.doc.others.authorship, "LightCreator", crate::app::APP_VERSION, true);
+        if kind != Kind::Recovery {
+            // Who saves it, and when: kept with the project for the next save too (an automatic one is joined with the edit before it).
+            base_ui::authorship_ui::stamp(&mut self.doc.others.authorship, "LightCreator", crate::app::APP_VERSION, kind == Kind::Auto);
         }
-        lc_core::autosave::write_atomic(&target, &self.lock.seal(self.doc.to_json())).ok()?;
-        self.autosaved_revision = self.revision;
-        if self.path.is_some() {
-            // The real file is up to date, so there is nothing left to ask about when closing.
-            self.saved_revision = self.revision;
-            base_ui::start::set_file_icon(&target);
-        }
+        let (seal, doc) = (self.lock.sealer(), self.doc.clone());
+        self.saver.start(self.slot, self.revision, &target, kind, move || seal(doc.to_json()));
+        target
+    }
+
+    /// Write the document now, by the automatic saving, and wait for it. Returns where, when it went well.
+    pub fn autosave_now(&mut self) -> Option<PathBuf> {
+        let target = self.save_behind(false);
+        self.settle_saves();
         self.last_autosave = Instant::now();
-        Some(target)
+        (self.autosaved_revision == self.revision).then_some(target)
+    }
+
+    /// A saving in the background is done. Nothing is said when it went well; a failure is shown by the saver, and the project
+    /// stays unsaved.
+    fn save_done(&mut self, s: Saved) {
+        let ok = s.result.is_ok();
+        if s.slot != self.slot {
+            let Some(w) = self.tabs_state.parked.iter_mut().flatten().find(|w| w.slot == s.slot) else { return };
+            w.autosaved_clean = ok;
+            w.clean |= ok && s.kind != Kind::Recovery;
+            return;
+        }
+        if !ok || s.kind != Kind::Recovery && self.path.as_ref() != Some(&s.path) {
+            return;
+        }
+        // What was changed while it was written is not in the file.
+        self.autosaved_revision = s.rev;
+        if s.kind != Kind::Recovery {
+            self.saved_revision = s.rev;
+        }
+        if s.kind == Kind::ByHand {
+            lc_core::autosave::clear_slot(&self.data_base, "lightcreator", s.slot);
+            self.recovery.retain(|f| f.slot != s.slot);
+        }
+    }
+
+    /// Wait for what is being saved, before anything that has to know whether the project is saved.
+    pub fn settle_saves(&mut self) {
+        for s in self.saver.finish() {
+            self.save_done(s);
+        }
     }
 
     /// Open the recovery file of `slot` (unlocked already when it is protected) as unsaved work in a tab.
@@ -84,6 +120,7 @@ impl App {
 
     /// Close the program, after asking when there is unsaved work.
     pub fn request_close(&mut self, ctx: &egui::Context) {
+        self.settle_saves();
         if self.any_dirty() && !self.allow_close {
             self.show_close_dlg = true;
         } else {
@@ -94,20 +131,26 @@ impl App {
 
     /// Called every frame: auto-save, the close question, the saved message and the options window.
     pub fn session_tick(&mut self, ctx: &egui::Context) {
+        for s in self.saver.poll(ctx) {
+            self.save_done(s);
+        }
+        self.saver.window(ctx);
         // The window's own close button or the system asks to close.
-        if ctx.input(|i| i.viewport().close_requested()) && self.any_dirty() && !self.allow_close {
+        let asked = ctx.input(|i| i.viewport().close_requested());
+        if asked {
+            self.settle_saves();
+        }
+        if asked && self.any_dirty() && !self.allow_close {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             self.show_close_dlg = true;
         }
         // Auto-save: the shown tab, and the ones that are not shown.
-        let shown_due = self.is_dirty() && self.revision != self.autosaved_revision;
+        let shown_due = self.is_dirty() && self.revision != self.autosaved_revision && !self.saver.saving(self.slot);
         if self.autosave_opts.on && (shown_due || self.parked_need_autosave()) {
             let every = self.autosave_opts.every();
             if self.last_autosave.elapsed() >= every {
                 if shown_due {
-                    if let Some(p) = self.autosave_now() {
-                        self.status = trf("Auto-saved {}", &[&p.display()]);
-                    }
+                    self.save_behind(false);
                 }
                 self.autosave_parked();
                 self.last_autosave = Instant::now();
@@ -375,6 +418,36 @@ mod tests {
         assert!(!a.is_dirty(), "the real file is up to date");
         a.toast("File saved: work.cre".into());
         assert!(a.toast.is_some());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// *Save* of a project that has a file goes on in the background: what is changed meanwhile stays unsaved, nothing is said when
+    /// it went well, and a failure is shown and leaves the project unsaved.
+    #[test]
+    fn saving_to_the_file_of_the_project_goes_on_behind() {
+        let dir = std::env::temp_dir().join(format!("lc-save-behind-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut a = App::build(&egui::Context::default(), None, false);
+        a.data_base = dir.clone();
+        a.path = Some(dir.join("a.cre"));
+        a.doc.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::IDENTITY);
+        a.touch();
+        a.status.clear();
+        a.save(false);
+        assert!(a.is_dirty(), "not before it is written");
+        a.doc.add(0, Kind::Rect { w: 20.0, h: 10.0 }, Xf::IDENTITY);
+        a.touch();
+        a.settle_saves();
+        assert!(a.is_dirty(), "the second shape is not in the file");
+        assert_eq!(lc_core::Document::from_json(&std::fs::read_to_string(dir.join("a.cre")).unwrap()).unwrap().scene.shapes.len(), 1);
+        a.save(false);
+        a.settle_saves();
+        assert!(!a.is_dirty() && a.toast.is_none() && a.status.is_empty() && a.saver.failure().is_none());
+        a.path = Some(dir.join("gone").join("a.cre"));
+        a.touch();
+        a.save(false);
+        a.settle_saves();
+        assert!(a.is_dirty() && a.saver.failure() == Some("a.cre"));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

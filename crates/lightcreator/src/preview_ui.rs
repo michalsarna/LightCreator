@@ -438,7 +438,7 @@ impl App {
                 if let (Some(m), true) = (resp.hover_pos(), scroll.abs() > 0.0) {
                     let f = (scroll * 0.0015).exp();
                     let before = (m - o - self.pv.view.pan) / self.pv.view.zoom;
-                    self.pv.view.zoom = (self.pv.view.zoom * f).clamp(0.05, 200.0);
+                    self.pv.view.zoom = (self.pv.view.zoom * f).clamp(base_ui::editor::MIN_ZOOM, base_ui::editor::MAX_ZOOM);
                     self.pv.view.pan = m - o - before * self.pv.view.zoom;
                     self.pv.view.auto_fit = false;
                 }
@@ -520,7 +520,7 @@ impl App {
             let whole = crate::canvas::fit_view((rect.width(), rect.height()), (bw, bh), 20.0).0.max(1e-6);
             let zoom_about_middle = |v: &mut base_ui::editor::View, f: f32| {
                 let c = rect.size() / 2.0;
-                let z = (v.zoom * f).clamp(0.05, 200.0);
+                let z = (v.zoom * f).clamp(base_ui::editor::MIN_ZOOM, base_ui::editor::MAX_ZOOM);
                 v.pan = c - (c - v.pan) * (z / v.zoom);
                 v.zoom = z;
                 v.auto_fit = false;

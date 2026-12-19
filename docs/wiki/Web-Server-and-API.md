@@ -26,7 +26,7 @@ All answers are JSON unless said otherwise. Commands need `POST`.
 |---|---|
 | `GET /api/status` | the program, the device (name, controller, connected, state, X, Y), the job (running, done / total lines, elapsed and estimated seconds) and the project (file name, revision, description) |
 | `GET /api/project.svg` | the project as SVG |
-| `GET /api/cameras` | the cameras: index, name, enabled, active, `rotation`, `rotated`, `url` (the camera's own http / https address, or `null`) and `snapshot` |
+| `GET /api/cameras` | the cameras: index, name, enabled, active, `rotation`, `rotated`, `url` (the camera's own http / https address, or `null`: also when the address has a login in it, which is never given out; the snapshot is the picture then) and `snapshot` |
 | `GET /api/camera.jpg` | the newest picture of the camera view as JPEG (only while the Camera view is open in the program; otherwise 503) |
 | `POST /api/stop` | stops the running job (like STOP) |
 | `POST /api/home` | homing, only with a connection and no job running |
