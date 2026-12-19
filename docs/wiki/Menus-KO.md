@@ -93,7 +93,7 @@ macOS에서는 **Ctrl**을 **Cmd**로 읽으십시오. 단축키는 [키보드 �
 | **좌우 뒤집기** (Flip horizontal) / **상하 뒤집기** (Flip vertical) | | 선택 항목을 대칭 반전합니다. |
 | **시계 방향 90° 회전** (Rotate 90° CW) / **반시계 방향 90° 회전** (Rotate 90° CCW) | | 선택 항목을 4분의 1 바퀴 돌립니다. |
 | **그룹** (Group) | Ctrl+G | 선택 항목을 하나의 그룹으로 묶습니다. |
-| **그룹 해제** (Ungroup) | Ctrl+Shift+G | 그룹을 풉니다. |
+| **그룹 해제** (Ungroup) | Ctrl+Shift+G / Ctrl+U | 그룹을 풉니다. |
 | **잠금** (Lock) | Ctrl+L | 잠긴 객체는 이동, 편집, 삭제할 수 없지만 선택과 복사는 할 수 있습니다. |
 | **잠금 해제** (Unlock) | Ctrl+Shift+L | 선택 항목의 잠금을 해제합니다. |
 | **맨 앞으로 가져오기** (Bring to front) / **맨 뒤로 보내기** (Send to back) | | 객체의 순서를 바꿉니다. |
@@ -163,7 +163,7 @@ macOS에서는 **Ctrl**을 **Cmd**로 읽으십시오. 단축키는 [키보드 �
 | **제어 장치 ▸** (Control devices ▸) | | 제어 장치 설정…(Control device settings…)은 키보드와 패드, 그리고 그 키의 창을 엽니다. 이 기계의 제어 장치…(Control device of this machine…)는 열린 기계의 제어 장치를 선택합니다. [제어 장치](Control-Devices-KO)를 참고하십시오. |
 | **진단 및 통계…** (Diagnostics and statistics…) | | 컨트롤러의 입력, 기계 통계, 유지 보수 카운터, 저장할 수 있는 zip입니다. |
 | **네트워크로 공유 (ser2net)…** (Share over network (ser2net)…) | | Linux 전용: ser2net으로 로컬 시리얼 포트를 TCP로 공유합니다. [장치와 컨트롤러](Devices-and-Controllers-KO#tcp와-ser2net)를 참고하십시오. |
-| **프레임** (Frame) | | 레이저가 프레임 출력으로 선택한 도형(아무것도 선택하지 않으면 전부)을 둘러싼 상자를 따라갑니다. **제어**(Control) 탭의 **윤곽 프레임**(Outline frame)과 같습니다. 연결이 필요하고 실행 중인 작업이 없어야 합니다. |
+| **프레임** (Frame) | | 레이저가 프레임 출력으로 선택한 도형(아무것도 선택하지 않으면 전부)을 둘러싼 상자를 따라갑니다. **제어**(Control) 탭의 **윤곽 프레임**(Outline frame)과 같습니다. 작업 영역 밖에 완전히 벗어나 있는 도형은 작업에서와 마찬가지로 제외됩니다. 연결이 필요하고 실행 중인 작업이 없어야 합니다. |
 | **작업 시작** (Start job) | | **START**와 같습니다: 작업을 검사하고 레이저로 보냅니다(Ruida와 Trocen에서는 대신 PLT / DXF 파일을 내보냅니다). |
 | **줄부터 시작…** (Start from line…) | | 선택한 프로그램의 줄부터 작업을 시작합니다. 기계는 먼저 그 줄에서 프로그램이 갖는 상태로 맞춰집니다. 연결이 필요합니다. |
 | **프로그램 검사** (Check the program) | | GRBL이 검사 모드(`$C`)로 프로그램을 훑어봅니다: 아무것도 움직이지 않고, 받아들이지 않는 줄을 보고합니다. 연결된 기계가 필요합니다. |

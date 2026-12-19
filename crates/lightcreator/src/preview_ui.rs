@@ -151,7 +151,40 @@ fn op_label(job: &gcode::Job, i: usize, layers: &[lc_core::Layer]) -> String {
     s
 }
 
+/// What the preview is drawn from, as it was when the preview was made (see `base_ui::preview_hold`). The job itself stays in
+/// [`PreviewState`], with the stamp of this.
+pub struct Previewed {
+    doc: lc_core::Document,
+    sel: Vec<u64>,
+    revision: u64,
+    switch_revisions: u64,
+    one_by_one: bool,
+    selection_only: bool,
+}
+
 impl App {
+    /// The project as it is now, for the preview.
+    fn previewed(&self) -> Previewed {
+        Previewed {
+            doc: self.doc.clone(),
+            sel: self.ed.sel.clone(),
+            revision: self.revision,
+            switch_revisions: self.switch_revisions,
+            one_by_one: self.one_by_one,
+            selection_only: self.selection_only,
+        }
+    }
+
+    /// Put what the preview was made from in the place of the project, to draw the preview; called again it puts the project back.
+    fn swap_previewed(&mut self, s: &mut Previewed) {
+        std::mem::swap(&mut self.doc, &mut s.doc);
+        std::mem::swap(&mut self.ed.sel, &mut s.sel);
+        std::mem::swap(&mut self.revision, &mut s.revision);
+        std::mem::swap(&mut self.switch_revisions, &mut s.switch_revisions);
+        std::mem::swap(&mut self.one_by_one, &mut s.one_by_one);
+        std::mem::swap(&mut self.selection_only, &mut s.selection_only);
+    }
+
     /// Rebuild the job when the design changed and advance the playback. None while there is no job.
     pub(crate) fn preview_prepare(&mut self, ctx: &egui::Context) -> Option<gcode::Job> {
         if self.pv.job.as_ref().map(|j| j.0) != Some(self.job_stamp()) {
@@ -185,13 +218,32 @@ impl App {
         if self.pv.playing && base_ui::playback::clicked_away(ui, ui.max_rect()) {
             self.pv.playing = false;
         }
-        let Some(job) = self.preview_prepare(ui.ctx()) else { return };
+        // Made when the tab is opened or gone to, not while the project changes: until then it is drawn from what it was made from.
+        if self.pv_hold.begin(ui.ctx(), self.slot) {
+            self.pv_hold.keep(self.slot, self.job_stamp(), self.previewed());
+        }
+        let stale = self.pv_hold.stale(self.job_stamp());
         // The fitting of the picture is on its zoom bar.
-        ui.label(RichText::new(tr("Preview")).strong());
-        // The stamp of the job that was shown: when the body changed the project (the switch of the side), the job is made again.
-        let stamp = self.job_stamp();
-        egui::Frame::new().inner_margin(egui::Margin { left: 8, right: 8, top: 0, bottom: 3 }).show(ui, |ui| self.preview_body(ui, &job));
-        self.pv.job = Some((stamp, job));
+        self.pv_hold.title(ui, stale);
+        let mut held = if stale { self.pv_hold.take() } else { None };
+        if let Some(s) = held.as_mut() {
+            self.swap_previewed(s);
+        }
+        let mut want = None;
+        if let Some(job) = self.preview_prepare(ui.ctx()) {
+            want = egui::Frame::new().inner_margin(egui::Margin { left: 8, right: 8, top: 0, bottom: 3 }).show(ui, |ui| self.preview_body(ui, &job)).inner;
+            self.pv.job = Some((self.job_stamp(), job));
+        }
+        if let Some(mut s) = held {
+            self.swap_previewed(&mut s);
+            self.pv_hold.give_back(s);
+        }
+        if let Some(want) = want {
+            // The side or the face chosen in the preview: shown in the work area too.
+            self.show_face(want);
+            self.pv_hold.refresh();
+            ui.ctx().request_repaint();
+        }
     }
 
     /// Is the preview a tab of the work area (so that the bar of the tabs has one for it)?
@@ -223,7 +275,8 @@ impl App {
     }
 
     /// Options, totals and the picture of the toolpath (the same in the window and in the tab).
-    pub(crate) fn preview_body(&mut self, ui: &mut egui::Ui, job: &gcode::Job) {
+    /// The side or face chosen in it, when another one than the shown was.
+    pub(crate) fn preview_body(&mut self, ui: &mut egui::Ui, job: &gcode::Job) -> Option<usize> {
         let units = self.doc.device.units;
         let bed_fill = self.ed.grid_prefs.preview_fill(self.scheme.is_dark());
         let line_w = self.ed.grid_prefs.line_width;
@@ -294,11 +347,6 @@ impl App {
                 }
             });
         });
-        if let (Some(now), Some(want)) = (shown, want) {
-            if now != want {
-                self.show_face(want);
-            }
-        }
         ui.separator();
         let n_ops = job.ops.len();
         // Totals under the picture: time, length, number of passes (operations) and moves.
@@ -495,7 +543,7 @@ impl App {
             }
         });
         });
-
+        want.filter(|w| shown != Some(*w))
     }
 }
 
@@ -748,9 +796,56 @@ mod tests {
         assert_eq!((k1, &moves1), (k0, &moves0), "the same jobs after the switch");
         a.doc.add(0, lc_core::Kind::Rect { w: 20.0, h: 10.0 }, lc_core::Xf::translate(40.0, 10.0));
         a.touch();
+        assert_eq!(frame(&mut a).unwrap(), (k0, moves0), "not while the project is worked on");
+        a.pv_hold.refresh();
         let (k2, moves2) = frame(&mut a).unwrap();
         assert_ne!(k2, k0, "made again after a change");
         assert!(moves2[2] > 0, "the new rectangle is on face C, shown now: {moves2:?}");
+    }
+
+    /// The preview in a pane beside the drawing: the changes of the drawing make no preview; a click on its button goes to the tab and
+    /// makes it, and the next one closes it.
+    #[test]
+    fn a_preview_beside_the_drawing_waits_until_it_is_gone_to_and_its_button_brings_it_to_the_front_first() {
+        use base_ui::work_panes::Content;
+        let (mut a, ctx) = editor();
+        let doc = Content::Doc(a.slot);
+        let frame = |a: &mut App| {
+            let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+                a.preview_window(ui.ctx());
+                egui::CentralPanel::no_frame().show(ui, |ui| a.central_panes(ui));
+            });
+            out.textures_delta.clear();
+        };
+        let moves = |a: &App| a.pv.job.as_ref().unwrap().1.moves.len();
+        a.toggle_preview_window(&ctx);
+        frame(&mut a);
+        a.panes.move_to(Content::Preview, 1, None);
+        a.panes.select(doc);
+        frame(&mut a);
+        let (before, shapes) = (moves(&a), a.doc.scene.shapes.len());
+        a.doc.add(0, lc_core::Kind::Rect { w: 20.0, h: 10.0 }, lc_core::Xf::translate(10.0, 10.0));
+        a.touch();
+        for _ in 0..3 {
+            frame(&mut a);
+        }
+        assert!(moves(&a) == before && a.pv_hold.stale(a.job_stamp()), "not while the drawing is worked on");
+        assert_eq!(a.doc.scene.shapes.len(), shapes + 1, "the drawing is back in its place");
+        a.toggle_preview_window(&ctx);
+        frame(&mut a);
+        assert!(a.show_preview && moves(&a) > before && !a.pv_hold.stale(a.job_stamp()), "gone to: made now");
+        a.toggle_preview_window(&ctx);
+        frame(&mut a);
+        assert!(!a.show_preview, "it was in use: closed");
+        // As a tab behind the drawing: to the front first.
+        a.toggle_preview_window(&ctx);
+        frame(&mut a);
+        a.panes.select(doc);
+        frame(&mut a);
+        a.toggle_preview_window(&ctx);
+        assert!(a.show_preview && a.panes.panes[a.panes.focus].shown() == Some(Content::Preview));
+        a.toggle_preview_window(&ctx);
+        assert!(!a.show_preview);
     }
 
     #[test]

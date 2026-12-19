@@ -41,7 +41,7 @@ Na macOS **Ctrl** czytaj jako **Cmd**. Gdy piszesz w polu tekstowym, klawisze na
 
 | Skrót | Działanie |
 |---|---|
-| Ctrl+G / Ctrl+Shift+G | Grupuj / rozgrupuj |
+| Ctrl+G / Ctrl+Shift+G / Ctrl+U | Grupuj / rozgrupuj |
 | Ctrl+L / Ctrl+Shift+L | Zablokuj / odblokuj |
 | N | Edytuj węzły (narzędzie węzłów) |
 

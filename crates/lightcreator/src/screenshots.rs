@@ -1887,3 +1887,46 @@ fn pictures_of_posts_and_blocks() {
     }
     shot(&mut h, "lc-two-sided-save.png");
 }
+
+/// The warning of a frame that an object on the work area reaches out of: *Cancel* across its bottom closes it. An object beside the
+/// work area makes no warning.
+#[test]
+fn the_warning_of_a_frame_has_cancel_across_its_bottom() {
+    use egui_kittest::kittest::Queryable;
+    let mut h: Shot = Harness::builder().with_accessibility_check(false).with_size([1280.0, 800.0]).build_ui_state(
+        |ui, state: &mut Option<App>| {
+            let a = state.get_or_insert_with(|| App::build(ui.ctx(), None, false));
+            a.draw(ui);
+        },
+        None,
+    );
+    h.run_steps(2);
+    {
+        let a = app(&mut h);
+        a.lang = Lang::En;
+        i18n::set_lang(Lang::En);
+        a.profiles = vec![Device::default()];
+        a.cfg = None;
+        a.enter_editor(0);
+        a.connected = true;
+        let (w, _) = a.doc.device.work_size();
+        a.doc.add(0, Kind::Rect { w: 40.0, h: 30.0 }, Xf::translate(60.0, 60.0));
+        a.doc.add(0, Kind::Rect { w: 40.0, h: 30.0 }, Xf::translate(w + 60.0, 60.0));
+        a.touch();
+        a.frame_with(true);
+        assert!(a.check_dlg.is_none() && a.frame_bounds.is_some(), "beside the work area: ignored");
+        a.doc.add(0, Kind::Rect { w: 40.0, h: 30.0 }, Xf::translate(w - 10.0, 60.0));
+        a.touch();
+        a.frame_with(true);
+        assert!(a.check_dlg.is_some(), "it reaches beyond the work area");
+    }
+    h.run_steps(4);
+    if let Ok(out) = std::env::var("SHOT_OUT") {
+        h.render().expect("render").save(PathBuf::from(out).join("frame-warning.png")).unwrap();
+    }
+    let cancel = h.get_by_label("Cancel");
+    assert!(cancel.rect().width() > 400.0, "{:?}", cancel.rect());
+    cancel.click();
+    h.run_steps(3);
+    assert!(app(&mut h).check_dlg.is_none());
+}

@@ -279,10 +279,10 @@ impl App {
         }
         base_ui::editor::dims_button(ui, &mut self.ed);
         if window_toggle(ui, &tr("Preview…"), &tr("Open the preview window"), self.show_preview, true) {
-            self.toggle_preview_window();
+            self.toggle_preview_window(ui.ctx());
         }
         if self.doc.device.stream_url().is_some() && window_toggle(ui, &tr("Camera view"), &tr("Show the live camera picture of this machine"), self.show_stream, true) {
-            self.show_stream = !self.show_stream;
+            self.toggle_camera_view(ui.ctx());
         }
         let (overlay_on, can_overlay) = self.overlay_state();
         if window_toggle(ui, &tr("Overlay"), &tr("Show or hide the camera overlay on the work area"), overlay_on, can_overlay) {
@@ -658,6 +658,40 @@ mod tests {
 mod frame_tests {
     use crate::app::App;
     use lc_core::{Kind, Xf};
+
+    /// What lies wholly beside the work area is not burned: neither frame goes round it, and it does not stop them (nor the export).
+    #[test]
+    fn the_frames_leave_out_what_lies_beside_the_work_area() {
+        let mut a = App::build(&eframe::egui::Context::default(), None, false);
+        a.connected = true;
+        let (w, _) = a.doc.device.work_size();
+        a.doc.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(20.0, 20.0));
+        a.doc.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(80.0, 80.0));
+        a.doc.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(w + 50.0, 20.0));
+        let off = a.doc.scene.shapes[2].id;
+        a.touch();
+        for all_selected in [false, true] {
+            if all_selected {
+                a.ed.sel = a.doc.scene.shapes.iter().map(|s| s.id).collect();
+            }
+            for outline in [false, true] {
+                (a.frame_bounds, a.frame_path) = (None, None);
+                a.frame_with(outline);
+                assert!(a.check_dlg.is_none());
+                let b = a.frame_bounds.expect("framed");
+                assert!((b.min.x - 20.0).abs() < 1e-9 && (b.max.x - 90.0).abs() < 1e-9, "{b:?}");
+                assert_eq!(a.frame_path.as_ref().map(|p| p.len()), outline.then_some(6));
+            }
+        }
+        assert!(a.guard(crate::check_ui::Pending::ExportGcode, None), "the file does not hold it");
+        // Only what lies beside is selected: nothing is framed, and the reason is told.
+        a.ed.sel = vec![off];
+        a.frame_bounds = None;
+        a.frame();
+        assert!(a.frame_bounds.is_none() && a.check_dlg.is_none());
+        assert_eq!(base_ui::area_note::shown().map(|o| o.count), Some(1));
+        base_ui::area_note::tell(0, 0, false);
+    }
 
     #[test]
     fn the_frame_follows_the_outline_of_all_shapes_when_asked() {

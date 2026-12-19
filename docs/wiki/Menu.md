@@ -91,7 +91,7 @@ Polecenia działają na zaznaczeniu. Większość z nich jest też w menu praweg
 | **Odbij w poziomie** / **Odbij w pionie** | | Odbija zaznaczenie lustrzanie. |
 | **Obróć 90° w prawo** / **Obróć 90° w lewo** | | Obraca zaznaczenie o ćwierć obrotu. |
 | **Grupuj** (Group) | Ctrl+G | Łączy zaznaczenie w grupę. |
-| **Rozgrupuj** (Ungroup) | Ctrl+Shift+G | Rozbija grupę. |
+| **Rozgrupuj** (Ungroup) | Ctrl+Shift+G / Ctrl+U | Rozbija grupę. |
 | **Zablokuj** (Lock) | Ctrl+L | Zablokowanych obiektów nie można przesuwać, edytować ani usuwać, ale można je zaznaczać i kopiować. |
 | **Odblokuj** (Unlock) | Ctrl+Shift+L | Odblokowuje zaznaczenie. |
 | **Przesuń na wierzch** / **Przesuń na spód** | | Zmienia kolejność obiektów. |
@@ -161,7 +161,7 @@ Polecenia działają na zaznaczeniu. Większość z nich jest też w menu praweg
 | **Urządzenia sterujące ▸** | | Ustawienia urządzeń sterujących… otwiera okno klawiatur i padów oraz ich klawiszy; Urządzenie sterujące tej maszyny… wybiera urządzenie otwartej maszyny. Zobacz [Urządzenia sterujące](Urzadzenia-sterujace). |
 | **Diagnostyka i statystyki…** (Diagnostics and statistics…) | | Wejścia sterownika, statystyki maszyny, liczniki przeglądów i zip do zapisania. |
 | **Udostępnij w sieci (ser2net)…** (Share over network (ser2net)…) | | Tylko Linux: udostępnia lokalny port szeregowy przez TCP za pomocą ser2net. Zobacz [Urządzenia i sterowniki](Urzadzenia-i-sterowniki#tcp-i-ser2net). |
-| **Obrys** (Frame) | | Laser objeżdża prostokąt wokół zaznaczonych kształtów (wszystkich, gdy nic nie jest zaznaczone) z mocą obrysu; to samo co **Obrys ramka** (Outline frame) w zakładce **Sterowanie**, a nie przycisk **Obrys** (Outline) obok niego, który objeżdża kształty jak gumka. Wymaga połączenia i braku trwającego zadania. |
+| **Obrys** (Frame) | | Laser objeżdża prostokąt wokół zaznaczonych kształtów (wszystkich, gdy nic nie jest zaznaczone) z mocą obrysu. Kształty leżące w całości poza obszarem roboczym są pomijane, tak jak w zadaniu; to samo co **Obrys ramka** (Outline frame) w zakładce **Sterowanie**, a nie przycisk **Obrys** (Outline) obok niego, który objeżdża kształty jak gumka. Wymaga połączenia i braku trwającego zadania. |
 | **Rozpocznij zadanie** (Start job) | | To samo co **START**: sprawdza zadanie i wysyła je do lasera (dla Ruida i Trocen zamiast tego eksportuje plik PLT / DXF). |
 | **Start od wiersza…** (Start from line…) | | Zaczyna zadanie od wybranego wiersza programu; maszyna najpierw dostaje stan, jaki program ma w tym wierszu. Wymaga połączenia. |
 | **Sprawdź program** (Check the program) | | GRBL przechodzi przez program w trybie sprawdzania (`$C`): nic się nie rusza, a wiersze, których nie przyjmuje, są zgłaszane. Wymaga podłączonej maszyny. |

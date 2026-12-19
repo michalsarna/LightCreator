@@ -41,7 +41,7 @@ On macOS read **Ctrl** as **Cmd**. While you type in a text field the keys belon
 
 | Shortcut | Action |
 |---|---|
-| Ctrl+G / Ctrl+Shift+G | Group / ungroup |
+| Ctrl+G / Ctrl+Shift+G / Ctrl+U | Group / ungroup |
 | Ctrl+L / Ctrl+Shift+L | Lock / unlock |
 | N | Edit nodes (the node tool) |
 

@@ -79,6 +79,31 @@ impl App {
         }
     }
 
+    /// The Camera view button: open the view the way of the camera; an open one comes to the front, and is closed when it is there
+    /// already.
+    pub fn toggle_camera_view(&mut self, ctx: &egui::Context) {
+        if !self.show_stream {
+            self.show_stream = true;
+            return;
+        }
+        if self.camera_to_front(ctx) {
+            self.stream_closed();
+        }
+    }
+
+    /// Bring the open camera view to the front; `true` when it was there already.
+    pub fn camera_to_front(&mut self, ctx: &egui::Context) -> bool {
+        let in_front = match self.stream_mode {
+            StreamMode::Tab => self.side_tab == SideTab::Camera && !self.tabs.collapsed,
+            StreamMode::Workspace => self.panes.close_or_raise(ctx, base_ui::work_panes::Content::Camera),
+            StreamMode::Detached => base_ui::window::close_or_raise(ctx, CAM_WINDOW.into()),
+        };
+        if !in_front {
+            self.show_mode(self.stream_mode);
+        }
+        in_front
+    }
+
     /// When another camera was made the active one, its own way of opening is taken.
     fn follow_active_camera(&mut self) {
         if self.cam_view_for != self.doc.device.active_camera {
@@ -483,6 +508,15 @@ mod tests {
         a.set_camera_mode(0, StreamMode::Tab);
         frame(&mut a, &ctx);
         assert!(!a.camera_work_tab() && !a.cam_tab_shown);
+        // The button brings the view to the front when it is behind another tab or in the collapsed panel, and closes it from there.
+        a.side_tab = SideTab::Properties;
+        a.toggle_camera_view(&ctx);
+        assert!(a.show_stream && a.side_tab == SideTab::Camera);
+        a.tabs.collapsed = true;
+        a.toggle_camera_view(&ctx);
+        assert!(a.show_stream && !a.tabs.collapsed);
+        a.toggle_camera_view(&ctx);
+        assert!(!a.show_stream);
     }
 
     #[test]

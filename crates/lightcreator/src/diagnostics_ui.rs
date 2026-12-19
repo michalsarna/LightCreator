@@ -85,6 +85,7 @@ impl App {
         self.test_follow = Some(base_ui::test_run::TestFollow::new(&lines, true, self.doc.device.speeds.travel_speed));
         self.start_check(lines, None);
         self.open_preview_window();
+        self.pv_hold.refresh();
         self.pv.playing = false;
         self.pv.progress = 0.0;
         self.status = tr("Checking the program…").to_string();

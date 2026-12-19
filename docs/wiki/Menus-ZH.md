@@ -93,7 +93,7 @@
 | **水平翻转**（**Flip horizontal**）/ **垂直翻转**（**Flip vertical**） | | 镜像所选内容。 |
 | **顺时针旋转 90°**（**Rotate 90° CW**）/ **逆时针旋转 90°**（**Rotate 90° CCW**） | | 将所选内容旋转四分之一圈。 |
 | **编组**（**Group**） | Ctrl+G | 将所选内容合并为一个编组。 |
-| **取消编组**（**Ungroup**） | Ctrl+Shift+G | 拆开编组。 |
+| **取消编组**（**Ungroup**） | Ctrl+Shift+G / Ctrl+U | 拆开编组。 |
 | **锁定**（**Lock**） | Ctrl+L | 已锁定的对象不能移动、编辑或删除，但可以选中和复制。 |
 | **解锁**（**Unlock**） | Ctrl+Shift+L | 解锁所选内容。 |
 | **移到最前**（**Bring to front**）/ **移到最后**（**Send to back**） | | 更改对象的顺序。 |
@@ -163,7 +163,7 @@
 | **控制设备 ▸**（**Control devices ▸**） | | 控制设备设置…（Control device settings…）打开键盘和手柄及其按键的窗口；本机的控制设备…（Control device of this machine…）为当前打开的机器选择控制设备。参见 [控制设备](Control-Devices-ZH)。 |
 | **诊断与统计…**（**Diagnostics and statistics…**） | | 控制器的输入、机器的统计数据、维护计数器，以及可保存的 zip 文件。 |
 | **通过网络共享 (ser2net)…**（**Share over network (ser2net)…**） | | 仅限 Linux：通过 ser2net 以 TCP 方式共享本地串口。参见 [设备与控制器](Devices-and-Controllers-ZH)。 |
-| **框选**（**Frame**） | | 激光以框选功率沿包围所选形状（未选中任何内容时为全部形状）的矩形框移动；与 **控制**（**Control**）标签页中的 **轮廓框**（**Outline frame**）相同。需要连接且没有正在运行的作业。 |
+| **框选**（**Frame**） | | 激光以框选功率沿包围所选形状（未选中任何内容时为全部形状）的矩形框移动；与 **控制**（**Control**）标签页中的 **轮廓框**（**Outline frame**）相同。完全位于工作区之外的形状会被忽略，与作业中一样。需要连接且没有正在运行的作业。 |
 | **开始作业**（**Start job**） | | 与 **START** 相同：检查作业并将其发送到激光器（对于 Ruida 和 Trocen，则改为导出 PLT / DXF 文件）。 |
 | **从某行开始…**（**Start from line…**） | | 从你选择的程序行开始作业；机器会先被置于程序在该行时所处的状态。需要连接。 |
 | **检查程序**（**Check the program**） | | GRBL 以检查模式（`$C`）运行程序：不会有任何移动，会报告它不接受的行。需要已连接的机器。 |

@@ -36,6 +36,7 @@ pub fn act_icon(a: Act) -> Option<&'static str> {
         Act::CircleArray => "rotate-cw",
         Act::CopyAlongPath => "copy-plus",
         Act::TextOnPath => "type",
+        Act::BendArc => "bend-arc",
         Act::TrimByShape => "squares-subtract",
         Act::RemoveDuplicates => "copy",
         Act::BreakApart => "ungroup",

@@ -17,7 +17,7 @@ pub use base_ui::editor::View;
 pub use base_ui::editor::Tool;
 
 /// Human-facing release label (branch name matches it).
-pub const APP_VERSION: &str = "v1.4.4";
+pub const APP_VERSION: &str = "v1.4.5";
 
 /// Tabs of the right-hand panel.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
@@ -39,6 +39,8 @@ pub enum SideTab {
     Zones,
     /// The styles of a picture, while one is selected.
     PictureStyles,
+    /// The tree of the groups, while a grouped shape is selected.
+    Groups,
     /// The tab of a plugin with settings (which one: `App::plugin_tab`).
     Plugin,
 }
@@ -68,6 +70,7 @@ impl SideTab {
             SideTab::Camera => "camera",
             SideTab::Zones => "zones",
             SideTab::PictureStyles => base_ui::editor::style_gallery::TAB_ID,
+            SideTab::Groups => base_ui::editor::group_tree::TAB_ID,
             SideTab::Plugin => "plugin",
         }
     }
@@ -76,7 +79,7 @@ impl SideTab {
     pub const IDS: [&'static str; 8] = ["properties", "layers", "device", "control", "console", "clipart", "description", "recording"];
 
     pub fn from_id(id: &str) -> Option<SideTab> {
-        SideTab::ALL.iter().map(|(t, _)| *t).chain([SideTab::Camera, SideTab::Zones, SideTab::PictureStyles]).find(|t| t.id() == id)
+        SideTab::ALL.iter().map(|(t, _)| *t).chain([SideTab::Camera, SideTab::Zones, SideTab::PictureStyles, SideTab::Groups]).find(|t| t.id() == id)
     }
 
     /// The English name of the tab (translated where it is shown).
@@ -86,6 +89,9 @@ impl SideTab {
         }
         if self == SideTab::PictureStyles {
             return "Picture styles";
+        }
+        if self == SideTab::Groups {
+            return base_ui::editor::group_tree::TAB;
         }
         SideTab::ALL.iter().find(|(t, _)| *t == self).map(|(_, l)| *l).unwrap_or("Camera view")
     }
@@ -254,6 +260,8 @@ pub struct App {
     pub read_cfg: Option<crate::device_ui::ReadCfg>,
     pub show_preview: bool,
     pub pv: crate::preview_ui::PreviewState,
+    /// What the preview shows: the project as it was when the preview was opened or gone to.
+    pub pv_hold: base_ui::preview_hold::PreviewHold<crate::preview_ui::Previewed>,
     /// The project changed (a new one, an opened file, another tab): the overlay on the screen is the one of the project, to be put there.
     pub overlay_reload: bool,
     /// The shown project had no unsaved changes before the editor was entered from the start screen (entering it puts the chosen
@@ -486,6 +494,7 @@ impl App {
             read_cfg: None,
             show_preview: false,
             pv: Default::default(),
+            pv_hold: Default::default(),
             overlay_reload: false,
             clean_at_start: false,
             cam_list: vec![],
@@ -1113,15 +1122,21 @@ impl App {
     }
 
     /// Trace the box round the shapes (the selected ones, or all), or, with `outline`, the outline that wraps them like a
-    /// rubber band.
+    /// rubber band. What lies wholly beside the work area is not in the job, so it is not in the frame either.
     pub fn frame_with(&mut self, outline: bool) {
         if self.job_running() {
             return;
         }
         // The selected shapes, or all that are burnt (a nesting area is framed only when it is selected).
-        let ids: Vec<u64> = if self.ed.sel.is_empty() { self.doc.scene.shapes.iter().filter(|s| !s.nest_area).map(|s| s.id).collect() } else { self.ed.sel.clone() };
-        let b = self.sel_bounds().or_else(|| self.doc.bounds_of(&ids));
-        let Some(b) = b else { return };
+        let mut ids: Vec<u64> = if self.ed.sel.is_empty() { self.doc.scene.shapes.iter().filter(|s| !s.nest_area).map(|s| s.id).collect() } else { self.ed.sel.clone() };
+        let (w, h) = self.doc.device.work_size();
+        let asked = ids.len();
+        ids.retain(|i| self.doc.shape(*i).and_then(|s| s.bounds()).is_some_and(|b| b.max.x >= 0.0 && b.max.y >= 0.0 && b.min.x <= w && b.min.y <= h));
+        if ids.is_empty() && asked > 0 {
+            base_ui::area_note::tell(asked, 0, false);
+            return;
+        }
+        let Some(b) = self.doc.bounds_of(&ids) else { return };
         if !self.connected {
             self.status = tr("Connect to the machine first (Device tab)").into();
             return;
@@ -1189,9 +1204,14 @@ impl App {
 
     /// The preview is opened or closed (by the person: the menu or the button *Preview…* of the toolbar); opened, it tells what the
     /// job leaves out beside the work area.
-    pub fn toggle_preview_window(&mut self) {
+    /// An open one that is not in front comes to the front (and is made again); it is closed when it is there already.
+    pub fn toggle_preview_window(&mut self, ctx: &egui::Context) {
         if self.show_preview {
-            self.show_preview = false;
+            if self.panes.close_or_raise(ctx, base_ui::work_panes::Content::Preview) {
+                self.preview_close();
+            } else {
+                self.pv_hold.refresh();
+            }
         } else {
             self.open_preview_window();
             self.pv_tab_shown = true;
@@ -1666,7 +1686,7 @@ impl App {
                 self.open_online_clipart(ctx);
             }
             // The standard commands (also pictures and the operations on shapes) were run above, by baseCreator.
-            Act::ToCurves | Act::AutoJoin | Act::ClosePath | Act::DogboneCorners | Act::AddAsZones | Act::GridArray | Act::CircleArray | Act::CopyAlongPath | Act::TextOnPath | Act::TrimByShape | Act::RemoveDuplicates | Act::BreakApart | Act::SimplifyShapes | Act::SerialText | Act::MakeCode | Act::NestShapes | Act::ToggleNestArea | Act::NestIntoArea | Act::MeasureShapes | Act::ExportSelectionSvg | Act::ExportSelectionDxf | Act::ExportAs(_) | Act::BoolUnion | Act::BoolIntersect | Act::BoolSubtract | Act::BoolXor | Act::OffsetShape | Act::RoundCorners | Act::ImportImage | Act::AdjustImage | Act::TraceImage | Act::StyleTrace | Act::GeometricTrace | Act::EditImage | Act::ToImage | Act::Tool(_) | Act::SplitView(_) | Act::SingleView => {}
+            Act::ToCurves | Act::AutoJoin | Act::ClosePath | Act::DogboneCorners | Act::AddAsZones | Act::GridArray | Act::CircleArray | Act::CopyAlongPath | Act::TextOnPath | Act::BendArc | Act::TrimByShape | Act::RemoveDuplicates | Act::BreakApart | Act::SimplifyShapes | Act::SerialText | Act::MakeCode | Act::NestShapes | Act::ToggleNestArea | Act::NestIntoArea | Act::MeasureShapes | Act::ExportSelectionSvg | Act::ExportSelectionDxf | Act::ExportAs(_) | Act::BoolUnion | Act::BoolIntersect | Act::BoolSubtract | Act::BoolXor | Act::OffsetShape | Act::RoundCorners | Act::ImportImage | Act::AdjustImage | Act::TraceImage | Act::StyleTrace | Act::GeometricTrace | Act::EditImage | Act::ToImage | Act::Tool(_) | Act::SplitView(_) | Act::SingleView => {}
             Act::QuickGuide => self.show_guide = true,
             Act::OpenGithub => ctx.open_url(egui::OpenUrl::new_tab(crate::help_ui::GITHUB_URL)),
             Act::CameraOverlay => self.ed.show_background = true,
@@ -1685,6 +1705,11 @@ impl App {
                 self.restore_backup_dialog(ctx, confirm);
             }
             Act::PreviewWindow => {
+                if self.show_preview {
+                    // Open already: to the front, made again.
+                    self.panes.close_or_raise(ctx, base_ui::work_panes::Content::Preview);
+                    self.pv_hold.refresh();
+                }
                 self.open_preview_window();
                 self.pv_tab_shown = true;
                 self.cam_tab_shown = false;
@@ -1700,7 +1725,7 @@ impl App {
             Act::CameraView => {
                 if self.doc.device.stream_url().is_none() {
                     self.status = tr("Set a camera URL in the device settings first.").to_string();
-                } else {
+                } else if !self.show_stream || !self.camera_to_front(ctx) {
                     self.show_stream = true;
                 }
             }
@@ -1723,7 +1748,7 @@ impl App {
                 }
             }
             Act::TogglePreview => self.preview_on = !self.preview_on,
-            Act::TogglePreviewWindow => self.toggle_preview_window(),
+            Act::TogglePreviewWindow => self.toggle_preview_window(ctx),
             Act::DeviceSettings => self.show_device = true,
             Act::SwitchDevice => {
                 self.start_sel = self.active;

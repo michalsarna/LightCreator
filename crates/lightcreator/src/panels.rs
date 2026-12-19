@@ -13,7 +13,7 @@ impl App {
     /// The ids of the tabs that exist only sometimes: the camera view, and the tab of every plugin that has settings.
     pub(crate) fn extra_tabs(&self) -> Vec<&'static str> {
         let camera_tab = self.show_stream && self.stream_mode == crate::stream_ui::StreamMode::Tab;
-        camera_tab.then_some("camera").into_iter().chain((!self.doc.device.zones.is_empty()).then_some("zones")).chain(self.plugins.side_tabs().into_iter().map(|(id, _)| id)).chain(base_ui::editor::style_gallery::picture_selected(self).then_some(base_ui::editor::style_gallery::TAB_ID)).collect()
+        camera_tab.then_some("camera").into_iter().chain(base_ui::editor::group_tree::group_selected(self).then_some(base_ui::editor::group_tree::TAB_ID)).chain((!self.doc.device.zones.is_empty()).then_some("zones")).chain(self.plugins.side_tabs().into_iter().map(|(id, _)| id)).chain(base_ui::editor::style_gallery::picture_selected(self).then_some(base_ui::editor::style_gallery::TAB_ID)).collect()
     }
 
     /// The label of a tab (translated), also of a tab of a plugin.
@@ -23,6 +23,9 @@ impl App {
         }
         if id == base_ui::editor::style_gallery::TAB_ID {
             return base_ui::editor::style_gallery::tab_label().to_string();
+        }
+        if id == base_ui::editor::group_tree::TAB_ID {
+            return base_ui::editor::group_tree::tab_label().to_string();
         }
         SideTab::from_id(id).map(|t| tr(t.label()).to_string()).unwrap_or_default()
     }
@@ -63,9 +66,15 @@ impl App {
         if self.side_tab == SideTab::Camera && !extra.contains(&"camera") || self.side_tab == SideTab::Zones && !extra.contains(&"zones") || self.side_tab == SideTab::Plugin && !extra.contains(&self.plugin_tab) || self.side_tab == SideTab::PictureStyles && !extra.contains(&base_ui::editor::style_gallery::TAB_ID) {
             self.side_tab = SideTab::Properties;
         }
-        // A picture that becomes selected shows the tab of its styles.
+        // The tab of the groups goes with the last grouped shape and comes back with the next one, when it was shown.
+        match base_ui::editor::group_tree::follow(self, self.side_tab == SideTab::Groups, self.side_tab == SideTab::Properties) {
+            Some(base_ui::editor::group_tree::Go::Properties) => self.side_tab = SideTab::Properties,
+            Some(base_ui::editor::group_tree::Go::Groups) => self.side_tab = SideTab::Groups,
+            None => {}
+        }
+        // A picture that becomes selected shows the tab of its styles (a picture picked in the tree of the groups leaves the tree open).
         let picture = base_ui::editor::style_gallery::picture_selected(self);
-        if picture && !self.picture_was_selected {
+        if picture && !self.picture_was_selected && self.side_tab != SideTab::Groups {
             self.side_tab = SideTab::PictureStyles;
         }
         self.picture_was_selected = picture;
@@ -99,6 +108,7 @@ impl App {
                 });
             }
             SideTab::PictureStyles => base_ui::editor::style_gallery::panel(self, ui),
+            SideTab::Groups => base_ui::editor::group_tree::panel(self, ui),
             SideTab::Zones => {
                 let u = self.doc.device.units;
                 let has_z = self.doc.device.axes.has_z;
