@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.4.5 (not released yet)
+## v1.4.5
 
 * **Groups in groups** (baseCreator v3.8.0): grouping groups keeps them inside the new group, up to 30 one in another, and *Ungroup* takes apart only the group made last: *group 1* and *group 2* put into *group 3* are *group 1* and *group 2* again.
 * **Groups tab** in the right panel while a grouped object is selected: the tree of its groups. A click on a group or an object selects only that one on the work area, to move, turn, size and change it inside its group; Ctrl or Shift adds to the selection; a double click or the pencil names a group. An older version opens such a file with the outermost groups only, and loses the tree and the names when it saves.
