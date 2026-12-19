@@ -1836,7 +1836,7 @@ impl App {
         let (w, h) = self.ed.canvas_avail;
         let mid = egui::vec2(w / 2.0, h / 2.0);
         let before = (mid - self.ed.view.pan) / self.ed.view.zoom;
-        self.ed.view.zoom = (self.ed.view.zoom * f).clamp(0.05, 200.0);
+        self.ed.view.zoom = (self.ed.view.zoom * f).clamp(base_ui::editor::MIN_ZOOM, base_ui::editor::MAX_ZOOM);
         self.ed.view.pan = mid - before * self.ed.view.zoom;
         self.ed.view.auto_fit = false;
     }

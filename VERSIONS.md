@@ -8,6 +8,9 @@ Each release gets the next version number and a branch with the same name. Newes
 * **The computer stays awake while a job is sent**: it does not go to sleep by itself until the machine has done the job, also while the job waits at a pause. The screen may still go dark, and closing the lid of a laptop still puts it to sleep.
 * **Saving to the file of the project goes on in the background**, also the automatic saving: the window does not wait for it, and you are told only when it fails. The project counts as saved when the file is written; closing a tab or the program waits for that.
 * **The Groups tab comes forward by itself** when a group is selected or made; when it is deselected, the tab that was shown before comes back.
+* **Nesting turns the shapes by any angle** when more of them fit so: in a nesting area and in *Nest shapes…*, where *Turning* has the new choice *Any angle* (on by default). Quarter turns are kept when everything fits with them.
+* **Zoom up to 100,000 %** (it was 10,000 %): a millimetre is 2,000 pixels wide. Curves are drawn finer the closer you look, so a circle stays round.
+* **Resume is dimmed while a job runs**: it is live only when the job is paused or held (and with a controller that does not tell its state).
 
 ## v1.4.5
 
