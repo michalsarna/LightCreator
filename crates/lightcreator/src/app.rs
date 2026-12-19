@@ -260,6 +260,8 @@ pub struct App {
     pub read_cfg: Option<crate::device_ui::ReadCfg>,
     pub show_preview: bool,
     pub pv: crate::preview_ui::PreviewState,
+    /// What the preview shows: the project as it was when the preview was opened or gone to.
+    pub pv_hold: base_ui::preview_hold::PreviewHold<crate::preview_ui::Previewed>,
     /// The project changed (a new one, an opened file, another tab): the overlay on the screen is the one of the project, to be put there.
     pub overlay_reload: bool,
     /// The shown project had no unsaved changes before the editor was entered from the start screen (entering it puts the chosen
@@ -492,6 +494,7 @@ impl App {
             read_cfg: None,
             show_preview: false,
             pv: Default::default(),
+            pv_hold: Default::default(),
             overlay_reload: false,
             clean_at_start: false,
             cam_list: vec![],
@@ -1195,9 +1198,14 @@ impl App {
 
     /// The preview is opened or closed (by the person: the menu or the button *Preview…* of the toolbar); opened, it tells what the
     /// job leaves out beside the work area.
-    pub fn toggle_preview_window(&mut self) {
+    /// An open one that is not in front comes to the front (and is made again); it is closed when it is there already.
+    pub fn toggle_preview_window(&mut self, ctx: &egui::Context) {
         if self.show_preview {
-            self.show_preview = false;
+            if self.panes.close_or_raise(ctx, base_ui::work_panes::Content::Preview) {
+                self.preview_close();
+            } else {
+                self.pv_hold.refresh();
+            }
         } else {
             self.open_preview_window();
             self.pv_tab_shown = true;
@@ -1691,6 +1699,11 @@ impl App {
                 self.restore_backup_dialog(ctx, confirm);
             }
             Act::PreviewWindow => {
+                if self.show_preview {
+                    // Open already: to the front, made again.
+                    self.panes.close_or_raise(ctx, base_ui::work_panes::Content::Preview);
+                    self.pv_hold.refresh();
+                }
                 self.open_preview_window();
                 self.pv_tab_shown = true;
                 self.cam_tab_shown = false;
@@ -1706,7 +1719,7 @@ impl App {
             Act::CameraView => {
                 if self.doc.device.stream_url().is_none() {
                     self.status = tr("Set a camera URL in the device settings first.").to_string();
-                } else {
+                } else if !self.show_stream || !self.camera_to_front(ctx) {
                     self.show_stream = true;
                 }
             }
@@ -1729,7 +1742,7 @@ impl App {
                 }
             }
             Act::TogglePreview => self.preview_on = !self.preview_on,
-            Act::TogglePreviewWindow => self.toggle_preview_window(),
+            Act::TogglePreviewWindow => self.toggle_preview_window(ctx),
             Act::DeviceSettings => self.show_device = true,
             Act::SwitchDevice => {
                 self.start_sel = self.active;

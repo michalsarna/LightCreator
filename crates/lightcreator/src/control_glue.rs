@@ -279,10 +279,10 @@ impl App {
         }
         base_ui::editor::dims_button(ui, &mut self.ed);
         if window_toggle(ui, &tr("Preview…"), &tr("Open the preview window"), self.show_preview, true) {
-            self.toggle_preview_window();
+            self.toggle_preview_window(ui.ctx());
         }
         if self.doc.device.stream_url().is_some() && window_toggle(ui, &tr("Camera view"), &tr("Show the live camera picture of this machine"), self.show_stream, true) {
-            self.show_stream = !self.show_stream;
+            self.toggle_camera_view(ui.ctx());
         }
         let (overlay_on, can_overlay) = self.overlay_state();
         if window_toggle(ui, &tr("Overlay"), &tr("Show or hide the camera overlay on the work area"), overlay_on, can_overlay) {

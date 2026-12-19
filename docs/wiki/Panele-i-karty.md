@@ -89,7 +89,8 @@ Jeden rysunek jest **aktywny**: na nim działają narzędzia, menu i klawisze. R
 
 ## Trzy sposoby pracy
 
-* **Rysunek i podgląd obok siebie:** otwórz podgląd (**Laser → Okno podglądu…** albo przycisk **Podgląd…**; Ctrl+Shift+P), a potem **Widok → Podziel widok: obok siebie**. Sprawdź, czy do panelu 2 trafiła karta podglądu; jeśli nie, przeciągnij ją tam.
+* **Rysunek i podgląd obok siebie:** otwórz podgląd (**Laser → Okno podglądu…** albo przycisk **Podgląd…**; Ctrl+Shift+P), a potem **Widok → Podziel widok: obok siebie**. Sprawdź, czy do panelu 2 trafiła karta podglądu; jeśli nie, przeciągnij ją tam. Podgląd powstaje, gdy otwierasz jego kartę, przechodzisz na nią albo ją klikasz, a nie podczas pracy nad projektem. Gdy podgląd jest w panelu obok rysunku, wiersz nad obrazem mówi, że projekt się od tego czasu zmienił, a **Odśwież** (albo kliknięcie karty) tworzy go od nowa.
+* **Podgląd…** i **Widok z kamery** na pasku najpierw wyciągają otwarty widok na wierzch, gdy jest za inną kartą, w nieużywanym panelu albo w osobnym oknie; wciśnięte, gdy jest on na wierzchu, zamykają go.
 * **Dwa rysunki naraz:** otwórz oba, a potem **Widok → Podziel widok: obok siebie**. Kliknij ten, który chcesz edytować: drugi zostaje na widoku z własnym przybliżeniem.
 * **Podgląd na drugim monitorze:** kliknij prawym przyciskiem kartę podglądu, **Otwórz w osobnym oknie**, i przeciągnij okno na ten monitor.
 

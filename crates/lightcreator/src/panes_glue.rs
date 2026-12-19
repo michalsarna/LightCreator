@@ -46,6 +46,11 @@ impl App {
             panes.select(base_ui::mockup_ui::TAB);
         }
         let event = panes.show(self, ui);
+        // Going to the preview makes it again: a click on its tab (also when it is in front already) or a press in its pane or window.
+        if panes.take_gone_to() == Some(Content::Preview) {
+            self.pv_hold.refresh();
+            ui.ctx().request_repaint();
+        }
         self.panes = panes;
         self.pane_event(event);
     }
@@ -58,6 +63,11 @@ impl App {
         let mut panes = std::mem::take(&mut self.panes);
         panes.normalize(&self.pane_tabs(), self.slot);
         let event = panes.show_windows(self, ctx);
+        // Going to the preview makes it again: a click on its tab (also when it is in front already) or a press in its pane or window.
+        if panes.take_gone_to() == Some(Content::Preview) {
+            self.pv_hold.refresh();
+            ctx.request_repaint();
+        }
         self.panes = panes;
         self.pane_event(event);
     }

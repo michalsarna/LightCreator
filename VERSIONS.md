@@ -10,6 +10,8 @@ Each release gets the next version number and a branch with the same name. Newes
 * **Node edit, key I**: with the pointer on the line the new node comes under the pointer, also when nothing is selected. Beside the line it goes in the middle of the segment, as before.
 * **Groups keep their shape when they are aligned**: *Align* and *Centre on each other* move a whole group as one object, also together with other groups and objects; until now *Align* moved every shape inside it. A single group is aligned to the work area. A group with a locked object stays where it is. The grid and circular arrays and *Copy along path…* copy a group as a group.
 * **Ctrl+U** (⌘U on a Mac) ungroups too, as Ctrl+Shift+G does.
+* **The preview is made only when its tab is opened, gone to or clicked**, not while the project is being changed, also with the preview in a pane beside the drawing. When the project has changed since, a line above the picture says so, with a *Refresh* button; TEST and the switch of the side in the preview make it again too. The *Toolpaths* over the work area follow the drawing as before.
+* **The buttons *Preview…* and *Camera view*** bring an open view to the front first when it is behind another tab, in a pane that is not in use or in a window of its own; they close it when it is in front.
 
 ## v1.4.4
 
