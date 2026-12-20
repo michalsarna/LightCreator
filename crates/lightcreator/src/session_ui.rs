@@ -129,23 +129,25 @@ impl App {
         }
     }
 
-    /// Called every frame: auto-save, the close question, the saved message and the options window.
-    pub fn session_tick(&mut self, ctx: &egui::Context) {
+    /// The saving in the background, the auto-save, and the program asked to close: `true` when it stays for the question about
+    /// unsaved work. Nothing is shown here.
+    pub(crate) fn save_tick(&mut self, ctx: &egui::Context) -> bool {
         for s in self.saver.poll(ctx) {
             self.save_done(s);
         }
-        self.saver.window(ctx);
         // The window's own close button or the system asks to close.
         let asked = ctx.input(|i| i.viewport().close_requested());
         if asked {
             self.settle_saves();
         }
-        if asked && self.any_dirty() && !self.allow_close {
+        let ask = asked && self.any_dirty() && !self.allow_close;
+        if ask {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             self.show_close_dlg = true;
         }
-        // Auto-save: the shown tab, and the ones that are not shown.
-        let shown_due = self.is_dirty() && self.revision != self.autosaved_revision && !self.saver.saving(self.slot);
+        // Auto-save: the shown tab (not while a mouse button is held: a copy of a big project would stop the object that is being
+        // dragged), and the ones that are not shown.
+        let shown_due = self.is_dirty() && self.revision != self.autosaved_revision && !self.saver.saving(self.slot) && !ctx.input(|i| i.pointer.any_down());
         if self.autosave_opts.on && (shown_due || self.parked_need_autosave()) {
             let every = self.autosave_opts.every();
             if self.last_autosave.elapsed() >= every {
@@ -157,6 +159,13 @@ impl App {
             }
             ctx.request_repaint_after(Duration::from_secs(1));
         }
+        ask
+    }
+
+    /// Called every frame: auto-save, the close question, the saved message and the options window.
+    pub fn session_tick(&mut self, ctx: &egui::Context) {
+        self.save_tick(ctx);
+        self.saver.window(ctx);
         self.update_tick(ctx);
         self.api_tick(ctx);
         self.material_tick();
@@ -485,6 +494,22 @@ mod tests {
         c.recovery_choice(base_ui::autosave_ui::Recovery::Discard);
         assert!(lc_core::autosave::find(&base, "lightcreator").is_none() && c.recovery.is_empty());
         let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// With the screen off, or the window minimised or covered, only `App::logic` is called: the work goes on there.
+    #[test]
+    fn the_work_goes_on_while_the_window_is_not_drawn() {
+        let ctx = egui::Context::default();
+        let mut a = App::build(&ctx, None, false);
+        a.screen = crate::app::Screen::Editor;
+        a.connected = true;
+        a.progress = (1, 10);
+        a.doc.add(0, lc_core::Kind::Ellipse { w: 5.0, h: 5.0 }, lc_core::Xf::translate(20.0, 20.0));
+        a.touch();
+        let out = base_ui::unseen::hidden_pass(&ctx, true, |c| a.unseen_tick(c));
+        assert!(a.job_started.is_some(), "the machine is looked after");
+        let cmds = &out.viewport_commands[&egui::ViewportId::ROOT];
+        assert!(cmds.contains(&egui::ViewportCommand::CancelClose) && a.show_close_dlg, "unsaved work is not lost: {cmds:?}");
     }
 }
 

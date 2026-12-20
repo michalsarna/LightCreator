@@ -16,7 +16,7 @@ pub use base_ui::editor::View;
 pub use base_ui::editor::Tool;
 
 /// Human-facing release label (branch name matches it).
-pub const APP_VERSION: &str = "v1.4.6";
+pub const APP_VERSION: &str = "v1.4.7";
 
 /// Tabs of the right-hand panel.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
@@ -198,6 +198,7 @@ pub struct App {
     pub allow_close: bool,
     /// Saves the projects in the background.
     pub saver: base_ui::save_bg::Saver,
+    pub unseen: base_ui::unseen::Unseen,
     pub show_options: bool,
     /// File → Project information.
     pub show_project_info: bool,
@@ -447,6 +448,7 @@ impl App {
             frame_path: None,
             allow_close: false,
             saver: Default::default(),
+            unseen: Default::default(),
             show_options: false,
             show_project_info: false,
             check_updates: saved("check_updates").map(|v| v != "0").unwrap_or(true),
@@ -2240,6 +2242,10 @@ impl eframe::App for App {
         }
     }
 
+    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.unseen_tick(ctx);
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.draw(ui);
     }
@@ -2274,8 +2280,32 @@ impl App {
         v
     }
 
+    /// Before every frame, and instead of it while the window is not drawn (the screen is off, the window is minimised or covered):
+    /// the machine, the recordings, the web page and the saving go on then. Nothing may be shown here.
+    pub fn unseen_tick(&mut self, ctx: &egui::Context) {
+        let busy = self.connected || self.reconnect_at.is_some() || self.web.on || self.saver.busy() || self.rigs.recorders().iter().any(|r| r.active());
+        if !self.unseen.logic(ctx, busy) {
+            return;
+        }
+        self.poll_laser();
+        if self.save_tick(ctx) {
+            base_ui::unseen::stay_and_ask(ctx);
+        }
+        self.api_tick(ctx);
+        self.material_tick();
+        self.read_tick(ctx);
+        self.reconnect_tick(ctx);
+        self.rigs_tick(ctx);
+        // The camera in use is read by the view: its recording and the web page go on.
+        let url = self.doc.device.stream_url().unwrap_or("").to_string();
+        if !url.is_empty() && (self.rigs.active(self.doc.device.active_camera) || self.web.on && self.show_stream) {
+            self.stream_poll(ctx, &url);
+        }
+    }
+
     /// Draw one frame of the whole application into `ui`.
     pub fn draw(&mut self, ui: &mut egui::Ui) {
+        self.unseen.drawn();
         let ctx = ui.ctx().clone();
         self.poll_laser();
         // Before the editor: a key of the control device is not also a key of the editor.

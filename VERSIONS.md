@@ -2,6 +2,15 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.4.7
+
+* **The program is no longer closed by the system after hours with the camera on** (baseCreator v3.8.7): with the screen off, or the window minimised or covered, the pictures of the camera piled up in the memory (tens of gigabytes after an hour) until the system ended the program, also in the middle of a job. Now only the newest picture waits. All earlier versions have this fault.
+* **The work goes on with the screen off**: photos, the time-lapse and videos, stops for a photo, connecting again, the web page with its STOP and the automatic saving did not go on while the window was not drawn. A program that is asked to close then, with unsaved work, stays and asks.
+* **Text is typed on the work area**: a click with the text tool puts a blinking cursor there, without the word *Text* to type over, and the letters appear where it stands. When the last letter is taken away, the cursor waits for new ones; a text left without letters goes when another tool is chosen. A click between the letters moves the cursor, a drag selects them, a double click with the select tool opens a text again. The *Properties* tab still has the font and all the rest, also before the first letter. (baseCreator v3.8.6)
+* **Dragging, turning and sizing are smooth**: objects with many curves, whole groups and big projects follow the pointer three to four times faster, and the view moves and zooms faster too. The automatic saving and the web server no longer break into a drag. A great many small objects selected at once have thin plain frames instead of dashed ones.
+* **Anything can be bent into an arc, and smoothly**: a selected text, shape, picture or group has a round handle under it. Drag it up for an arch or down for a smile; the work area shows the result and the angle while you drag (*Shift*: steps of 15°, *Esc*: back, double click: straight). *Properties* has an *Arc* slider for everything, not only for a text. The project keeps what the objects were before: their arc can be changed later, also after moving, turning or saving, and 0° brings the original objects back. Pictures can be bent too, also in the window *Bend into an arc…*. (baseCreator v3.8.5)
+* **Curves look round**: a long gentle curve was drawn on the work area as a polygon. What is exported or sent to the machine was right.
+
 ## v1.4.6
 
 * **The selection frame no longer sticks to the pointer** (baseCreator v3.8.2): when the mouse button was let go outside the window, the program took it for still pressed, and the frame, an object or a slider followed the pointer with nothing pressed (Windows and macOS).
