@@ -83,7 +83,7 @@ The **Preview**, the **G-code text** and the **Camera view** can go to a separat
 
 1. Right-click the tab and choose **Open in a separate window**.
 2. Move the window where you want it. It remembers its place and its size.
-3. **Back to the main window**, at the top of the window, or closing the window puts the tab back, in the pane you used last.
+3. **Back to the main window**, at the top of the window, or closing the window puts the tab back, in the pane it was taken out of.
 
 **View → Single view** does not touch these windows.
 
@@ -91,6 +91,7 @@ The **Preview**, the **G-code text** and the **Camera view** can go to a separat
 
 * **Drawing and preview side by side:** open the preview (**Laser → Preview window…** or the **Preview…** button; Ctrl+Shift+P), then **View → Split view: side by side**. Check that the preview tab is the one that went to pane 2; if not, drag it there. The preview is made when its tab is opened, gone to or clicked, not while you work on the project. With the preview in a pane beside the drawing, a line above the picture says when the project has changed since, and **Refresh** there (or a click on the tab) makes it again.
 * **Preview…** and **Camera view** on the bar first bring an open view to the front when it is behind another tab, in a pane that is not in use or in a window of its own; pressed when it is in front, they close it.
+* **A closed view comes back to its place:** the preview, the G-code, the product preview and the camera view open again in the pane (or the window) they were closed in, also when that pane went away with them, and the pane has its size again. The program remembers this after it is closed too. **View → Single view** forgets it.
 * **Two drawings at once:** open both, then **View → Split view: side by side**. Click the one you want to edit: the other stays in view with its own zoom.
 * **Preview on a second monitor:** right-click the preview tab, **Open in a separate window**, and drag the window to that monitor.
 

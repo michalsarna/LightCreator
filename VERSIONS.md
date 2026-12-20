@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.4.8
+
+* **A closed tab comes back to its place** (baseCreator v3.8.8): the camera view, the preview, the G-code and the product preview open again in the pane (or the window) they were closed in, also when that pane went away with them, and the pane has its size again. Before, they opened in the pane used last. The program remembers this after it is closed too; *View → Single view* forgets it.
+
 ## v1.4.7
 
 * **The program is no longer closed by the system after hours with the camera on** (baseCreator v3.8.7): with the screen off, or the window minimised or covered, the pictures of the camera piled up in the memory (tens of gigabytes after an hour) until the system ended the program, also in the middle of a job. Now only the newest picture waits. All earlier versions have this fault.
