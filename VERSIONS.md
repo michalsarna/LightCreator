@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.4.8 (not released yet)
+## v1.4.8
 
 * **A closed tab comes back to its place** (baseCreator v3.8.8): the camera view, the preview, the G-code and the product preview open again in the pane (or the window) they were closed in, also when that pane went away with them, and the pane has its size again. Before, they opened in the pane used last. The program remembers this after it is closed too; *View → Single view* forgets it.
 
