@@ -83,7 +83,7 @@ Jeden rysunek jest **aktywny**: na nim działają narzędzia, menu i klawisze. R
 
 1. Kliknij kartę prawym przyciskiem i wybierz **Otwórz w osobnym oknie**.
 2. Przesuń okno, gdzie chcesz. Okno pamięta swoje miejsce i rozmiar.
-3. **Wróć do głównego okna**, na górze okna, albo zamknięcie okna przywraca kartę do ostatnio używanego panelu.
+3. **Wróć do głównego okna**, na górze okna, albo zamknięcie okna przywraca kartę do panelu, z którego została wyjęta.
 
 **Widok → Jeden widok** nie rusza tych okien.
 
@@ -91,6 +91,7 @@ Jeden rysunek jest **aktywny**: na nim działają narzędzia, menu i klawisze. R
 
 * **Rysunek i podgląd obok siebie:** otwórz podgląd (**Laser → Okno podglądu…** albo przycisk **Podgląd…**; Ctrl+Shift+P), a potem **Widok → Podziel widok: obok siebie**. Sprawdź, czy do panelu 2 trafiła karta podglądu; jeśli nie, przeciągnij ją tam. Podgląd powstaje, gdy otwierasz jego kartę, przechodzisz na nią albo ją klikasz, a nie podczas pracy nad projektem. Gdy podgląd jest w panelu obok rysunku, wiersz nad obrazem mówi, że projekt się od tego czasu zmienił, a **Odśwież** (albo kliknięcie karty) tworzy go od nowa.
 * **Podgląd…** i **Widok z kamery** na pasku najpierw wyciągają otwarty widok na wierzch, gdy jest za inną kartą, w nieużywanym panelu albo w osobnym oknie; wciśnięte, gdy jest on na wierzchu, zamykają go.
+* **Zamknięty widok wraca na swoje miejsce:** podgląd, G-code, podgląd na produkcie i widok z kamery otwierają się ponownie w tym panelu (albo oknie), w którym zostały zamknięte, także gdy ten panel zniknął razem z nimi, a panel ma znów swój rozmiar. Program pamięta to też po zamknięciu. **Widok → Jeden widok** to kasuje.
 * **Dwa rysunki naraz:** otwórz oba, a potem **Widok → Podziel widok: obok siebie**. Kliknij ten, który chcesz edytować: drugi zostaje na widoku z własnym przybliżeniem.
 * **Podgląd na drugim monitorze:** kliknij prawym przyciskiem kartę podglądu, **Otwórz w osobnym oknie**, i przeciągnij okno na ten monitor.
 
