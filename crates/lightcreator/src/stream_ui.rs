@@ -131,7 +131,7 @@ impl App {
     }
 
     /// Keep the worker running for the current URL and turn new frames into textures.
-    fn stream_poll(&mut self, ctx: &egui::Context, url: &str) {
+    pub(crate) fn stream_poll(&mut self, ctx: &egui::Context, url: &str) {
         if self.stream.as_ref().map(|s| s.0.as_str()) != Some(url) {
             self.stream_err.clear();
             self.stream = Some((url.to_string(), camera_stream::spawn(url.to_string(), ctx.clone())));
@@ -258,15 +258,20 @@ impl App {
         }
     }
 
-    pub fn stream_window(&mut self, ctx: &egui::Context) {
-        let url = self.doc.device.stream_url().unwrap_or("").to_string();
+    /// The recordings of the cameras.
+    pub(crate) fn rigs_tick(&mut self, ctx: &egui::Context) {
         // Every camera records on its own; the one of the view gets its pictures from the view's stream, the others read their own.
         self.rigs.sync(&self.doc.device.cameras, self.path.as_deref());
-        let view = (!url.is_empty()).then_some(self.doc.device.active_camera);
+        let view = self.doc.device.stream_url().is_some_and(|u| !u.is_empty()).then_some(self.doc.device.active_camera);
         self.rigs.pump(ctx, &self.doc.device.cameras, view, std::time::Instant::now());
         if self.rigs.reading() {
             ctx.request_repaint_after(std::time::Duration::from_millis(100));
         }
+    }
+
+    pub fn stream_window(&mut self, ctx: &egui::Context) {
+        let url = self.doc.device.stream_url().unwrap_or("").to_string();
+        self.rigs_tick(ctx);
         if !self.show_stream || url.is_empty() {
             if self.show_stream {
                 self.stream_closed();
