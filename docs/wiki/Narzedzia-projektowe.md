@@ -14,6 +14,8 @@
 Przeciągaj węzły i uchwyty, przełączaj węzeł narożny / gładki, wstawiaj (dwuklik na segmencie albo klawisz I z kursorem na linii; gdy kursor jest obok, węzeł trafia w połowę odcinka za zaznaczonym węzłem) i usuwaj węzły, zamieniaj segmenty na linie lub krzywe, otwieraj i zamykaj ścieżki. Otworzysz ją drugim narzędziem, przez **Rozmieść → Edytuj węzły** (Arrange → Edit nodes, N), menu prawego przycisku lub dwukliknięciem kształtu. Cliparty edytuje się tak samo. Tekst nie jest zamieniany automatycznie: najpierw użyj **Rozmieść → Zamień na krzywe** (Convert to curves).
 
 ## Tekst (T)
+Wybierz **Tekst (T)** i kliknij na obszarze roboczym: miga tam kursor, a to, co piszesz, pojawia się od razu w tym miejscu; działają klawisze pola tekstowego (strzałki, Shift zaznacza, kopiowanie i wklejanie, Enter zaczyna nowy wiersz). Obok otwiera się karta **Właściwości** z czcionką, rozmiarem, pogrubieniem i kursywą, odstępami między literami i wierszami, łukiem i wyrównaniem; tam też można zmienić treść. Kliknięcie między literami przenosi kursor, a przeciągnięcie po nich je zaznacza. Po skasowaniu ostatniej litery kursor czeka na nowe; tekst bez liter znika, gdy wybierzesz inne narzędzie. *Esc* kończy pisanie, a podwójne kliknięcie tekstu narzędziem zaznaczania otwiera go ponownie.
+
 Tekst na żywo z czcionek systemowych (wyszukiwanie rodziny, pogrubienie, kursywa, rozmiar, odstępy liter i wierszy, wyrównanie), z możliwością zamiany na krzywe. Devanagari i arabski nie są kształtowane.
 ![Tekst](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/08-text.png)
 

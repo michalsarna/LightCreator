@@ -73,3 +73,22 @@ fn perf_open_gcode_and_preview() {
     }
     report("preview", ms(t), &format!("{faces} faces"));
 }
+
+/// How long a frame takes while a drawing is dragged and turned: one with traced pictures and texts, and the test project.
+#[test]
+#[ignore = "performance; run by scripts/perf.sh of baseCreator"]
+fn perf_open_drag() {
+    for block in [false, true] {
+        let ctx = egui::Context::default();
+        let mut a = App::build(&ctx, None, false);
+        if block {
+            assert!(a.open_path(perf_file()), "the test project opens");
+            a.ed.sel = a.doc.scene.shapes.iter().map(|s| s.id).collect();
+        } else {
+            a.new_tab();
+            base_ui::perf_drag::drawing(&mut a);
+        }
+        a.screen = Screen::Editor;
+        base_ui::perf_drag::measure(&mut a, if block { "block" } else { "traced" }, |a, ui| a.draw(ui), report, &ctx);
+    }
+}

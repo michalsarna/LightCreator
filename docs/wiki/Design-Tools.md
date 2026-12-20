@@ -14,6 +14,8 @@
 Drag nodes and handles, switch corner / smooth, insert (double-click a segment, or press I with the pointer on the line; beside it the node goes in the middle of the segment after the selected node) and delete nodes, turn segments into lines or curves, open and close paths. Open it from the second tool, **Arrange → Edit nodes** (N), the right-click menu, or by double-clicking a shape. Clipart is editable the same way. Text is not converted automatically: use **Arrange → Convert to curves** first.
 
 ## Text (T)
+Choose **Text (T)** and click on the work area: a cursor blinks there, and what you type appears where it stands, with the keys of a text field (arrows, Shift to select, copy and paste, Enter for a new line). The **Properties** tab opens beside it with the font, the size, bold and italic, the letter and line spacing, the arc and the alignment; the text can be changed there too. A click between the letters moves the cursor and a drag over them selects them. When the last letter is taken away, the cursor waits for new ones; a text left without letters goes when you choose another tool. *Esc* ends the typing, and a double click on a text with the select tool opens it again.
+
 Live text from system fonts (family search, bold, italic, size, letter and line spacing, alignment), convertible to curves. Devanagari and Arabic are not shaped.
 ![Text](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/08-text.png)
 

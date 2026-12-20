@@ -144,8 +144,9 @@ impl App {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             self.show_close_dlg = true;
         }
-        // Auto-save: the shown tab, and the ones that are not shown.
-        let shown_due = self.is_dirty() && self.revision != self.autosaved_revision && !self.saver.saving(self.slot);
+        // Auto-save: the shown tab (not while a mouse button is held: a copy of a big project would stop the object that is being
+        // dragged), and the ones that are not shown.
+        let shown_due = self.is_dirty() && self.revision != self.autosaved_revision && !self.saver.saving(self.slot) && !ctx.input(|i| i.pointer.any_down());
         if self.autosave_opts.on && (shown_due || self.parked_need_autosave()) {
             let every = self.autosave_opts.every();
             if self.last_autosave.elapsed() >= every {
