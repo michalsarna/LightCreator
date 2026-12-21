@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.0
+
+* **Newer window library** (baseCreator v3.9.4): egui and eframe 0.38.1, with faster text where font sizes are mixed and fixes for screenshots, and the ZIP library 9.10.0 with small fixes for reading archives.
+
 ## v1.4.9
 
 * **Asked before a job when objects lie beside the work area** (baseCreator v3.8.9): START (also from a pendant or gamepad, and Start from line…) does not start at once any more when some objects lie beside the work area. A window says how many and asks: **Continue** (green) starts the job, **Cancel** (blue) goes back to the project. With *Do not show again in this session* ticked, **Continue** also starts the next jobs of this project without asking, until it is opened again.
