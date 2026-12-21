@@ -2,6 +2,18 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.4.9
+
+* **Asked before a job when objects lie beside the work area** (baseCreator v3.8.9): START (also from a pendant or gamepad, and Start from line…) does not start at once any more when some objects lie beside the work area. A window says how many and asks: **Continue** (green) starts the job, **Cancel** (blue) goes back to the project. With *Do not show again in this session* ticked, **Continue** also starts the next jobs of this project without asking, until it is opened again.
+* **The note about those objects can be kept away**: the note shown with the preview and the G-code has *Do not show again in this session* too. Ticked, it does not come back for this project until the project is opened again.
+* **An arc left or right too** (baseCreator v3.9.0): beside the round handle under the selection there is one at its right side, which bends the selection left or right. Both arcs are there together, each with its own angle (↕ and ↔ in *Properties*, two rows in *Bend into an arc…*), and changing one leaves the other as it is. The handles turn with a turned text.
+* **A short text or a column of letters bent into an arc** is not squeezed to nothing or blown up any more, and can be bent much further (baseCreator v3.9.0).
+* **A text cut into pieces** (baseCreator v3.8.9): a right click on a text offers *Split into lines*, *Split into words* and *Split into letters*. Each piece becomes a text of its own in the same place, with the same font, layer and group; spaces and line ends are left out, and the letters of a bent text follow its arc.
+* **Nest into the area** is also in *Arrange* in the menu of the right button (baseCreator v3.8.9).
+* **Trace image draws a smooth line** (baseCreator v3.9.1): the outline runs where the greys at an edge say it is, between the pixels, so slanted and round edges have no steps any more, with sharp corners left sharp. **Smoothing** takes out what ripples are left (0 turns it off), and **Auto** puts the threshold halfway between the background and the shapes. The preview of a big picture is that of the result now.
+* **Trace image makes a group** (baseCreator v3.9.2): every closed line is an object of its own, and *Ungroup* sets them free. A hole stays a hole in the print, in *Convert to image*, in the product preview and in the offset.
+* **The settings of the jog buttons are off while a job runs** (baseCreator v3.9.3), like the buttons themselves: the step, *Hold to move*, *Keyboard* and the speed.
+
 ## v1.4.8
 
 * **A closed tab comes back to its place** (baseCreator v3.8.8): the camera view, the preview, the G-code and the product preview open again in the pane (or the window) they were closed in, also when that pane went away with them, and the pane has its size again. Before, they opened in the pane used last. The program remembers this after it is closed too; *View → Single view* forgets it.

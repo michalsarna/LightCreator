@@ -545,6 +545,11 @@ mod tests {
         assert_eq!(shown(), Some(Outside { count: 2, partly: 0, several: true }), "the button of the toolbar");
         // The machine burns the side that is shown.
         assert_eq!(a.outside_objects(false), (1, 0, false));
+        // Not shown again for this project in this session, when the person asked so.
+        tell(0, 0, false);
+        a.ed.outside_quiet.note = true;
+        a.preview_gcode();
+        assert_eq!(shown(), None);
     }
 
     #[test]

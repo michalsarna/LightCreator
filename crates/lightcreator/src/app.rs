@@ -16,7 +16,7 @@ pub use base_ui::editor::View;
 pub use base_ui::editor::Tool;
 
 /// Human-facing release label (branch name matches it).
-pub const APP_VERSION: &str = "v1.4.8";
+pub const APP_VERSION: &str = "v1.4.9";
 
 /// Tabs of the right-hand panel.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
@@ -614,6 +614,7 @@ impl App {
         self.undo.clear();
         self.redo.clear();
         self.ed.sel.clear();
+        self.ed.outside_quiet = Default::default();
         self.path = None;
         self.lock = Default::default();
         self.ed.locked = false;
@@ -695,6 +696,8 @@ impl App {
                 self.undo.clear();
                 self.redo.clear();
                 self.ed.sel.clear();
+                // Asked again for a project opened again (the notes kept away were for this session of it).
+                self.ed.outside_quiet = Default::default();
                 self.status = trf("Opened {}", &[&p.display()]);
                 if !other_setup.is_empty() {
                     // The project was made for a machine that differs where it matters: say so before anything is burned.
@@ -1026,10 +1029,18 @@ impl App {
         Some(laser::clean_gcode(&job.gcode))
     }
 
-    /// Send the job, starting at line `from` of the program (0-based; 0 is all of it).
+    /// Send the job, starting at line `from` of the program (0-based; 0 is all of it). With objects beside the work area the person is
+    /// asked first (`base_ui::area_note`): nothing is sent or changed before *Continue*.
     pub fn send_job_from(&mut self, from: usize) {
+        let (off, partly, several) = self.outside_objects(false);
+        if base_ui::area_note::ask_start(off, partly, several, from, &self.ed.outside_quiet) {
+            self.send_job_go(from);
+        }
+    }
+
+    /// Send the job from line `from`, once the person said so (or there was nothing to ask).
+    pub fn send_job_go(&mut self, from: usize) {
         let Some(all) = self.program_lines() else { return };
-        self.note_outside(false);
         // The real job waits for a clean check run, when the device asks for that.
         if from == 0 && self.doc.device.check_first && self.doc.device.controller == lc_core::Controller::Grbl {
             self.start_check(all.clone(), Some(all));
@@ -1200,11 +1211,11 @@ impl App {
         }
     }
 
-    /// Tell the person what the job leaves out beside the work area (nothing when all of it is on it); `whole` as in
-    /// [`App::outside_objects`].
+    /// Tell the person what the job leaves out beside the work area (nothing when all of it is on it, or when they asked not to be told
+    /// again for this project); `whole` as in [`App::outside_objects`].
     pub fn note_outside(&self, whole: bool) {
         let (off, partly, several) = self.outside_objects(whole);
-        base_ui::area_note::tell(off, partly, several);
+        base_ui::area_note::tell_job(off, partly, several, &self.ed.outside_quiet);
     }
 
     /// The preview is opened or closed (by the person: the menu or the button *Preview…* of the toolbar); opened, it tells what the
