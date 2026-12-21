@@ -10,6 +10,7 @@ Each release gets the next version number and a branch with the same name. Newes
 * **A short text or a column of letters bent into an arc** is not squeezed to nothing or blown up any more, and can be bent much further (baseCreator v3.9.0).
 * **A text cut into pieces** (baseCreator v3.8.9): a right click on a text offers *Split into lines*, *Split into words* and *Split into letters*. Each piece becomes a text of its own in the same place, with the same font, layer and group; spaces and line ends are left out, and the letters of a bent text follow its arc.
 * **Nest into the area** is also in *Arrange* in the menu of the right button (baseCreator v3.8.9).
+* **Trace image draws a smooth line** (baseCreator v3.9.1): the outline runs where the greys at an edge say it is, between the pixels, so slanted and round edges have no steps any more, with sharp corners left sharp. **Smoothing** takes out what ripples are left (0 turns it off), and **Auto** puts the threshold halfway between the background and the shapes. The preview of a big picture is that of the result now.
 
 ## v1.4.8
 

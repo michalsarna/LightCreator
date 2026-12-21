@@ -73,7 +73,7 @@
 * **描摹图像：****排列 → 描摹图像…**（**Arrange → Trace image…**）（选中一张图片时）将暗区或亮区转换为贝塞尔曲线，可设置阈值、斑点过滤、简化和平滑。
 * **编辑图像…**（**Edit image…**）（**排列** 菜单、鼠标右键菜单，或 **图片风格**（**Picture styles**）标签页中的橙色按钮）会打开所选图片的照片编辑器：**画笔**（**brush**）、**橡皮擦**（**eraser**）（涂成白色）、**仿制图章**（**clone stamp**）（Ctrl+单击，在 Mac 上为 Cmd+单击，指定复制源，然后涂抹）以及对单击处周围相似灰度区域的 **填充**（**fill**），仅限灰度，可设置大小、硬度、不透明度和容差，并支持撤销和重做。滚轮用于缩放，右键或中键用于移动图片；只有在按 **应用**（**Apply**）后绘图才会改变。
 * **转换为图像…**（**Convert to image…**）（已选中形状，且其中没有图片）将它们转换为一张图片：预览、分辨率（DPI）、尺寸、填充闭合形状以及线宽。**之后删除这些对象**（**Delete the objects afterwards**）会删除这些形状；**隐藏这些对象**（**Hide the objects**）仅在预览中不显示它们的轮廓。
-* **描摹图像**（**Trace image**）和 **风格描摹**（**Style trace**）窗口中的 **隐藏图片**（**Hide the picture**）会在预览中只显示结果。
+* **描摹图像**（**Trace image**）和 **风格描摹**（**Style trace**）窗口中的 **隐藏图片**（**Hide the picture**）会在预览中只显示结果。在 **描摹图像**（**Trace image**）窗口中，**阈值** 下方的 **自动**（**Auto**）把阈值设在背景与形状的中间，**平滑**（**Smoothing**，0–10）去除轮廓的波纹而保留尖角；0 表示关闭。轮廓在像素之间经过，位置由边缘的灰度决定。若要严格沿像素边缘的轮廓，请把 **简化** 和 **平滑** 设为 0，并取消 **平滑曲线**。
   ![描摹](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/14-trace.png)
 * **风格描摹：****排列 → 风格描摹…**（**Arrange → Style trace…**）以 21 种风格之一（波浪线、螺旋线、点画、排线、流线、一笔画…）将图片重新绘制为线条：参见 [风格描摹](Style-Trace-ZH)。
   ![风格描摹](https://raw.githubusercontent.com/michalsarna/LightCreator/main/docs/screenshots/14b-style-trace.png)
