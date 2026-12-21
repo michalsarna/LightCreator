@@ -250,6 +250,33 @@ mod tests {
         assert!(check::has_error(&a.check_dlg.as_ref().unwrap().issues));
     }
 
+    /// Objects beside the work area: the person is asked before the job starts, nothing is done before the answer, Cancel sends
+    /// nothing, and Continue with the box ticked starts the next jobs of the project without asking, until it is opened again.
+    #[test]
+    fn objects_beside_the_work_area_are_asked_about_before_the_job_starts() {
+        use base_ui::area_note::{answer, asked};
+        let mut a = app_with_rect(100.0);
+        a.connected = true;
+        let (w, _) = a.doc.device.work_size();
+        a.doc.add(0, Kind::Rect { w: 5.0, h: 5.0 }, Xf::translate(w + 40.0, 10.0));
+        a.touch();
+        a.send_job();
+        assert!(a.check_dlg.is_none(), "beside the work area is no error of the check");
+        assert_eq!(asked().map(|(o, from)| (o.count, from)), Some((1, 0)));
+        assert!(a.doc.job_info.date.is_empty(), "nothing is done before the answer");
+        assert_eq!(answer(false, true, &mut a.ed.outside_quiet), None);
+        assert!(a.doc.job_info.date.is_empty() && !a.ed.outside_quiet.start, "Cancel");
+        a.send_job();
+        let from = answer(true, true, &mut a.ed.outside_quiet).expect("Continue");
+        a.send_job_go(from);
+        assert!(!a.doc.job_info.date.is_empty(), "the job went");
+        a.doc.job_info = Default::default();
+        a.send_job();
+        assert!(asked().is_none() && !a.doc.job_info.date.is_empty(), "not asked again for this project");
+        a.new_doc();
+        assert_eq!(a.ed.outside_quiet, Default::default(), "a new project is asked about again");
+    }
+
     #[test]
     fn a_job_inside_the_area_goes_ahead() {
         let mut a = app_with_rect(100.0);

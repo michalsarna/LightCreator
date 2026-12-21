@@ -2,6 +2,14 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.4.9 (not released yet)
+
+* **Asked before a job when objects lie beside the work area** (baseCreator v3.8.9): START (also from a pendant or gamepad, and Start from line…) does not start at once any more when some objects lie beside the work area. A window says how many and asks: **Continue** (green) starts the job, **Cancel** (blue) goes back to the project. With *Do not show again in this session* ticked, **Continue** also starts the next jobs of this project without asking, until it is opened again.
+* **The note about those objects can be kept away**: the note shown with the preview and the G-code has *Do not show again in this session* too. Ticked, it does not come back for this project until the project is opened again.
+* **An arc left or right too** (baseCreator v3.8.9): beside the round handle under the selection there is one at its right side. It bends the selection into an arc running from top to bottom. *Properties* and *Bend into an arc…* choose the way with ↕ and ↔. A selection has one arc: bent the other way, it is bent from what it was. The handles turn with a turned text.
+* **A text cut into pieces** (baseCreator v3.8.9): a right click on a text offers *Split into lines*, *Split into words* and *Split into letters*. Each piece becomes a text of its own in the same place, with the same font, layer and group; spaces and line ends are left out, and the letters of a bent text follow its arc.
+* **Nest into the area** is also in *Arrange* in the menu of the right button (baseCreator v3.8.9).
+
 ## v1.4.8
 
 * **A closed tab comes back to its place** (baseCreator v3.8.8): the camera view, the preview, the G-code and the product preview open again in the pane (or the window) they were closed in, also when that pane went away with them, and the pane has its size again. Before, they opened in the pane used last. The program remembers this after it is closed too; *View → Single view* forgets it.
