@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.4.9 (not released yet)
+## v1.4.9
 
 * **Asked before a job when objects lie beside the work area** (baseCreator v3.8.9): START (also from a pendant or gamepad, and Start from line…) does not start at once any more when some objects lie beside the work area. A window says how many and asks: **Continue** (green) starts the job, **Cancel** (blue) goes back to the project. With *Do not show again in this session* ticked, **Continue** also starts the next jobs of this project without asking, until it is opened again.
 * **The note about those objects can be kept away**: the note shown with the preview and the G-code has *Do not show again in this session* too. Ticked, it does not come back for this project until the project is opened again.
