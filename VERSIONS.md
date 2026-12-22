@@ -2,6 +2,12 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.1
+
+* **Bold and italic in every font** (baseCreator v3.9.5): a font without a bold or an italic face of its own (Arial Black, a font of one face) gets its letters made thicker or slanted by 12°, as in other programs; before, *Bold* and *Italic* changed nothing in it. A bold letter takes as much more room as it got thicker, and a notch narrower than the extra thickness closes, as in a real bold. A text with *Bold* or *Italic* ticked in such a font looks different now and is a little wider.
+* **A selection in the photo editor** (baseCreator v3.9.6): in *Edit image…* the new tool **Select area** marks a part of the picture with a drag, and the brush, the eraser, the clone stamp and the fill then work only inside it. **Cut out** (Ctrl+X) puts the part into the clipboard and leaves white in its place, **Copy** (Ctrl+C) only puts it there, **Delete** makes it white, **Escape** drops the selection. **Paste as a new picture** (Ctrl+V) puts the picture of the clipboard on the page as a picture of its own: a part copied in the editor lands exactly where it lay. **Crop to selection** keeps only the selected part; with **Apply** the picture on the page becomes that part, in the same place.
+* **Fixed**: while the photo editor was open, Delete and the arrows acted on the drawing, so Delete could take away the picture being edited (baseCreator v3.9.6).
+
 ## v1.5.0
 
 * **Newer window library** (baseCreator v3.9.4): egui and eframe 0.38.1, with faster text where font sizes are mixed and fixes for screenshots, and the ZIP library 9.10.0 with small fixes for reading archives.
