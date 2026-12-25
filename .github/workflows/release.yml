@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - id: ff
-        uses: michalsarna/baseCreator/.github/actions/ffmpeg@v3.9.6
+        uses: michalsarna/baseCreator/.github/actions/ffmpeg@v3.9.7
         with:
           target: windows
       - uses: actions/upload-artifact@v7
@@ -73,7 +73,7 @@ jobs:
       - name: ffmpeg (Linux, macOS)
         if: runner.os != 'Windows'
         id: ff
-        uses: michalsarna/baseCreator/.github/actions/ffmpeg@v3.9.6
+        uses: michalsarna/baseCreator/.github/actions/ffmpeg@v3.9.7
       - name: ffmpeg (Windows, built on Linux)
         if: runner.os == 'Windows'
         uses: actions/download-artifact@v8
@@ -224,7 +224,7 @@ jobs:
           merge-multiple: true
       - name: Checksums
         run: sha256sum lightcreator-* > SHA256SUMS.txt
-      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+      - uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           files: |
             lightcreator-*

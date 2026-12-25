@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.2
+
+* Updated libraries (baseCreator v3.9.7): the one that joins, cuts and offsets shapes (i_overlay 9.4.0), the macOS menu bar (muda 0.22.3) and the Windows system calls (windows-sys 0.101). Nothing changes in how the program is used.
+
 ## v1.5.1
 
 * **Bold and italic in every font** (baseCreator v3.9.5): a font without a bold or an italic face of its own (Arial Black, a font of one face) gets its letters made thicker or slanted by 12°, as in other programs; before, *Bold* and *Italic* changed nothing in it. A bold letter takes as much more room as it got thicker, and a notch narrower than the extra thickness closes, as in a real bold. A text with *Bold* or *Italic* ticked in such a font looks different now and is a little wider.
