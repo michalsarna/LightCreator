@@ -2,6 +2,11 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.3 (not released yet)
+
+* **Rounded corners that can be changed later** (baseCreator v3.9.8): a shape remembers its sharp corners, so the radius can be set again as often as one likes, also after the shape was moved, scaled or saved, and 0 brings back what was there (a rectangle, a text). Drag the **round handle inside a corner** of a selected shape (Shift: steps of 1 mm, double click: sharp corners), use the slider **Round corners in Properties** (for several shapes, groups and texts too) or *Shape operations → Round corners…*.
+* **Corners between curves are rounded too**: letters, traced pictures, hearts, shapes bent into an arc. The rounding and the arc can each be changed or taken away without the other.
+
 ## v1.5.2
 
 * Updated libraries (baseCreator v3.9.7): the one that joins, cuts and offsets shapes (i_overlay 9.4.0), the macOS menu bar (muda 0.22.3) and the Windows system calls (windows-sys 0.101). Nothing changes in how the program is used.

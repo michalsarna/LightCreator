@@ -15,9 +15,11 @@
   way, all parts of a grouped picture at once. Text is not converted behind your back: use Convert to curves first.
 * **Text tool (T):** live text from system fonts (family search, bold, italic, size, letter and line spacing,
   alignment), convertible to curves. Complex scripts such as Devanagari and Arabic are not shaped.
-* **Round corners:** Arrange > "Round corners…" replaces sharp straight corners of the selected shapes with
-  arcs of a radius you give (too large a radius is limited to what fits); with two straight lines selected it joins
-  them with a rounded corner instead. In the node tool the bar rounds just the selected corners.
+* **Round corners:** drag the round handle inside a corner of a selected shape, set the radius in Properties, or use
+  Shape operations > "Round corners…" on the right button. Corners between curves are rounded too (letters, hearts). The
+  radius can be changed later and 0 brings the sharp corners back (too large a radius is limited to what fits). With two
+  straight lines selected the window joins them with a rounded corner. In the node tool the bar rounds just the selected
+  corners.
 * **Boolean operations:** union, intersection, subtract and exclusive or of selected shapes.
 * **Offset shape:** grow or shrink outlines by a distance, keeping or replacing the original.
 * Numeric position and size, rotate, flip, align, centre on bed, **centre on each other** (Arrange menu and
