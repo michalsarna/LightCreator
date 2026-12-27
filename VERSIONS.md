@@ -2,6 +2,14 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.3
+
+* **Rounded corners that can be changed later** (baseCreator v3.9.8): a shape remembers its sharp corners, so the radius can be set again as often as one likes, also after the shape was moved, scaled or saved, and 0 brings back what was there (a rectangle, a text). Drag the **round handle inside a corner** of a selected shape (Shift: steps of 1 mm, double click: sharp corners), use the slider **Round corners in Properties** (for several shapes, groups and texts too) or *Shape operations → Round corners…*.
+* **Corners between curves are rounded too**: letters, traced pictures, hearts, shapes bent into an arc. The rounding and the arc can each be changed or taken away without the other.
+* **Fixed: Online clipart stopped after the first search** (baseCreator v3.9.9), with every picture waiting for ever, because the picture service refuses too many requests. The pictures now come many at a time and only once; when the service still wants a pause, the window says so and goes on by itself, and what could not be loaded has a button **Try again**. The pictures also no longer stand in a slanting line while they load.
+* **Fixed: a shape that looks closed was not filled** (baseCreator v3.9.9), such as the ring of the "power" clipart: many pictures leave out the sign that closes a line. Objects already in your projects are filled too.
+* **A clipart of several parts is placed as a group** (baseCreator v3.9.9): every line is an object of its own, and a hole stays a hole.
+
 ## v1.5.2
 
 * Updated libraries (baseCreator v3.9.7): the one that joins, cuts and offsets shapes (i_overlay 9.4.0), the macOS menu bar (muda 0.22.3) and the Windows system calls (windows-sys 0.101). Nothing changes in how the program is used.
