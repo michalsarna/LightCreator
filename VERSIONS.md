@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.5
+
+* **Snap to grid takes the secondary grid too** (baseCreator v4.0.1): when it is switched on, objects, nodes and drawn points jump to the nearest line of either grid, not only of the main one. It works at every zoom, also where the secondary grid is not drawn (200 % and less).
+
 ## v1.5.4
 
 * **The title bar of every window is in the colour of the scheme** (baseCreator v4.0.0): *Round corners*, *Program options*, *Online clipart* and all the others, also the questions about saving and closing, which now have a cross and can be moved, and the window of a project of another program (it was yellow). The title and the cross are black or white, whichever reads better on the colour. The red window of a machine alarm stays red.

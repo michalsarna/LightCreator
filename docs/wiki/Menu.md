@@ -129,7 +129,7 @@ Polecenia działają na zaznaczeniu. Większość z nich jest też w menu praweg
 | Pozycja | Klawisz | Co robi |
 |---|---|---|
 | **Siatka** (Grid) | | Pokazuje lub ukrywa siatkę. |
-| **Przyciągaj do siatki** (Snap to grid) | | Przesuwane i rysowane punkty przeskakują do siatki. |
+| **Przyciągaj do siatki** (Snap to grid) | | Przesuwane i rysowane punkty przeskakują do siatki, także do pomocniczej, gdy jest włączona. |
 | **Przyciągaj do obiektów** (Snap to objects) | | Przesuwane zaznaczenie wyrównuje się do krawędzi i środków pobliskich obiektów. |
 | **Powiększ** / **Pomniejsz** (Zoom in / Zoom out) | Ctrl++ / Ctrl+- | Zbliża lub oddala wokół środka widoku. |
 | **Dopasuj stół do okna** (Fit bed to window) | Ctrl+Shift+0 | Dopasowuje obszar roboczy do okna i trzyma go dopasowanym, dopóki nie zmienisz powiększenia ręcznie. |
