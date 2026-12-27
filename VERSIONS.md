@@ -2,7 +2,7 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.5.5 (not released yet)
+## v1.5.5
 
 * **Snap to grid takes the secondary grid too** (baseCreator v4.0.1): when it is switched on, objects, nodes and drawn points jump to the nearest line of either grid, not only of the main one. It works at every zoom, also where the secondary grid is not drawn (200 % and less).
 
