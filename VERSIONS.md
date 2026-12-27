@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.4
+
+* **The title bar of every window is in the colour of the scheme** (baseCreator v4.0.0): *Round corners*, *Program options*, *Online clipart* and all the others, also the questions about saving and closing, which now have a cross and can be moved, and the window of a project of another program (it was yellow). The title and the cross are black or white, whichever reads better on the colour. The red window of a machine alarm stays red.
+
 ## v1.5.3
 
 * **Rounded corners that can be changed later** (baseCreator v3.9.8): a shape remembers its sharp corners, so the radius can be set again as often as one likes, also after the shape was moved, scaled or saved, and 0 brings back what was there (a rectangle, a text). Drag the **round handle inside a corner** of a selected shape (Shift: steps of 1 mm, double click: sharp corners), use the slider **Round corners in Properties** (for several shapes, groups and texts too) or *Shape operations → Round corners…*.
