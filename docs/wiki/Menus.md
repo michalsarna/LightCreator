@@ -129,7 +129,7 @@ The commands work on the selection. Most of them are also in the right-click men
 | Entry | Key | What it does |
 |---|---|---|
 | **Grid** | | Shows or hides the grid. |
-| **Snap to grid** | | Moves and drawn points jump to the grid. |
+| **Snap to grid** | | Moves and drawn points jump to the grid, also to the secondary grid when it is on. |
 | **Snap to objects** | | A moved selection lines up with the edges and middles of nearby objects. |
 | **Zoom in** / **Zoom out** | Ctrl++ / Ctrl+- | Zooms around the middle of the view. |
 | **Fit bed to window** | Ctrl+Shift+0 | Fits the work area to the window and keeps it fitted until you zoom by hand. |
