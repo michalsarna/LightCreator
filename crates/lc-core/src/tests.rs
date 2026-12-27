@@ -593,7 +593,8 @@ fn user_clipart_library_roundtrip() {
 fn clipart_import_scales_centres_and_groups_on_one_layer() {
     let mut d = Document::default();
     let ids = clipart::import_clip(CAT_SVG.as_bytes(), &mut d, 7, 50.0, Pt::new(100.0, 80.0)).unwrap();
-    assert_eq!(ids.len(), 1, "one path element");
+    assert_eq!(ids.len(), 2, "one path element with two lines: a group of two");
+    assert_eq!(d.group_of(ids[0]).len(), 2);
     let b = d.bounds_of(&ids).unwrap();
     assert!((b.width().max(b.height()) - 50.0).abs() < 1e-6, "{b:?}");
     assert!(b.center().dist(Pt::new(100.0, 80.0)) < 1e-6);
@@ -2725,4 +2726,32 @@ fn a_nesting_area_is_never_burnt_exported_or_checked() {
     assert!(check::job_check(&with_area.on_work_area()).is_empty());
     drawn.scene.shape_mut(area).unwrap().nest_area = false;
     assert!(!check::job_check(&drawn.on_work_area()).is_empty(), "a plain rectangle beyond the work area is reported");
+}
+
+/// The ring of "power" (Material Design Icons) has no Z in the file: it is filled all the same, also as a project made before has it (one
+/// object, the ring open with its ends on each other).
+#[test]
+fn a_clipart_whose_lines_are_not_marked_closed_is_filled() {
+    let power = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m16.56 5.44l-1.45 1.45A5.97 5.97 0 0 1 18 12a6 6 0 0 1-6 6a6 6 0 0 1-6-6c0-2.17 1.16-4.06 2.88-5.12L7.44 5.44A7.96 7.96 0 0 0 4 12a8 8 0 0 0 8 8a8 8 0 0 0 8-8c0-2.72-1.36-5.12-3.44-6.56M13 3h-2v10h2"/></svg>"#;
+    let mut d = Document::default();
+    let ids = clipart::import_clip(power, &mut d, 0, 50.0, Pt::new(100.0, 100.0)).unwrap();
+    assert_eq!(ids.len(), 2, "the ring and the bar");
+    assert!(d.shape(ids[0]).unwrap().group.is_some() && d.shape(ids[0]).unwrap().group == d.shape(ids[1]).unwrap().group);
+    let filled = |d: &Document| {
+        let polys: Vec<_> = d.scene.shapes.iter().flat_map(|s| s.polys()).collect();
+        gcode::fill_lines(&polys, 0.5, 0.0, false).iter().map(|(a, b)| a.dist(*b) * 0.5).sum::<f64>()
+    };
+    let new = filled(&d);
+    // The bar is 2 by 10 of the 17 units of height, the ring some 80 square units.
+    assert!(new > 600.0, "{new}");
+    for s in &mut d.scene.shapes {
+        if let Kind::Bezier(cs) = &mut s.kind {
+            if cs[0].nodes.len() > 4 {
+                let start = cs[0].nodes[0];
+                cs[0].nodes.push(start);
+                cs[0].closed = false;
+            }
+        }
+    }
+    assert!((filled(&d) - new).abs() < 1.0, "{} {new}", filled(&d));
 }
