@@ -204,8 +204,8 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "base-core"
-version = "4.0.3"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.3#293f18ea7fa3c97d6d33b4a212ece500f9147309"
+version = "4.0.4"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.4#81aae4ec914fa3d48d75daf3a4cbc79d1ca63555"
 dependencies = [
  "argon2",
  "base64",
@@ -231,8 +231,8 @@ dependencies = [
 
 [[package]]
 name = "base-ui"
-version = "4.0.3"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.3#293f18ea7fa3c97d6d33b4a212ece500f9147309"
+version = "4.0.4"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.4#81aae4ec914fa3d48d75daf3a4cbc79d1ca63555"
 dependencies = [
  "arboard",
  "base-core",
@@ -5669,9 +5669,9 @@ dependencies = [
 
 [[package]]
 name = "zip"
-version = "9.10.0"
+version = "9.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9fffaf455379727f22cc7e9c3cbb53957829e61d7d92d8462d626e7f9114d304"
+checksum = "2818a6b0a5ec71ca380f55ac6af397b26bfdb8e3764115e2e628245e096a6611"
 dependencies = [
  "constant_time_eq",
  "crc32fast",
