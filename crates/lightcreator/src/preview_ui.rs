@@ -6,7 +6,6 @@ use crate::i18n::{tr, trf};
 use crate::theme;
 use eframe::egui::{self, Color32, Pos2, RichText, Sense, Stroke};
 use lc_core::gcode;
-use lc_core::PALETTE;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum ColorBy {
@@ -73,6 +72,8 @@ pub struct PreviewState {
     pub orbit3: base_ui::view3d::Camera,
     /// The lines in the colour of a burn on wood (darker for more power) instead of the colours of the operations.
     pub burn_look: bool,
+    /// The colours chosen by the user in the list of the operations.
+    pub colours: crate::preview_colours::PreviewColours,
     /// The jobs of all the faces of a job on more than one side, for the object in 3D, made for the project as it was then.
     pub face_jobs: Option<(u64, Vec<gcode::Job>)>,
 }
@@ -96,28 +97,10 @@ impl Default for PreviewState {
             box3d: None,
             orbit3: Default::default(),
             burn_look: true,
+            colours: Default::default(),
             face_jobs: None,
         }
     }
-}
-
-/// Evenly spread, clearly different colours for the n-th of `n` operations, deep enough to stand out on a light work area (as the
-/// pens of PenCreator do).
-fn op_color(i: usize, n: usize) -> Color32 {
-    let h = (i as f32 / n.max(1) as f32) * 0.85 + 0.02;
-    let (s, v) = (0.85, 0.66 - 0.10 * ((i % 2) as f32));
-    let k = |off: f32| {
-        let t = (h * 6.0 + off).rem_euclid(6.0);
-        let x = (t - 3.0).abs() - 1.0;
-        v * (1.0 - s * x.clamp(0.0, 1.0))
-    };
-    Color32::from_rgb((k(0.0) * 255.0) as u8, (k(4.0) * 255.0) as u8, (k(2.0) * 255.0) as u8)
-}
-
-/// The colour of a layer in the preview: the colour of the layer, deepened so a light one (yellow, cyan) shows on a light work area.
-fn layer_ink(p: [u8; 3]) -> Color32 {
-    let k = |c: u8| (c as f32 * 0.7).round() as u8;
-    Color32::from_rgb(k(p[0]), k(p[1]), k(p[2]))
 }
 
 /// The part of the move from `a` to `b` that lies on the rectangle from (0, 0) to (`w`, `h`) (Liang and Barsky): the preview draws
@@ -370,6 +353,7 @@ impl App {
             ui.vertical(|ui| {
                 ui.set_width(210.0);
                 ui.label(RichText::new(tr("Operations")).strong());
+                let colours = self.pv.colours.of_job(self.pv.color_by, job, &self.doc.layers);
                 egui::ScrollArea::vertical().id_salt("pv_ops").max_height(ui.available_height().max(120.0)).show(ui, |ui| {
                     if n_ops == 0 {
                         ui.label(RichText::new(tr("Nothing to burn: no shapes on output layers")).color(theme::text_dim()));
@@ -384,14 +368,14 @@ impl App {
                                     self.pv.hidden.push(i);
                                 }
                             }
-                            let c = match self.pv.color_by {
-                                ColorBy::Operation => op_color(i, n_ops),
-                                ColorBy::Layer => {
-                                    layer_ink(PALETTE[self.doc.layers[job.ops[i].layer].color.min(lc_core::LAYER_COUNT - 1)])
+                            let (by, op) = (self.pv.color_by, &job.ops[i]);
+                            if let Some(c) = crate::preview_colours::swatch(ui, colours[i], self.pv.colours.is_own(by, op)) {
+                                self.pv.colours.set(by, op, c);
+                                // Seen at once on the object in 3D too.
+                                if !(rotary && self.pv.cylinder) && self.pv.box3d.unwrap_or(self.doc.two.is_some()) {
+                                    self.pv.burn_look = false;
                                 }
-                            };
-                            let (r, _) = ui.allocate_exact_size(egui::vec2(14.0, 14.0), Sense::hover());
-                            ui.painter().rect_filled(r, 3.0, c);
+                            }
                             ui.label(format!("{}. {}", i + 1, op_label(&job, i, &self.doc.layers)));
                         });
                     }
@@ -465,18 +449,13 @@ impl App {
             let on_bed = painter.with_clip_rect(painter.clip_rect().intersect(bed.expand(1.0)));
             let mut shapes = base_ui::lines::Lines::new(on_bed.clip_rect());
             let skip_travel = job.moves.len() > 200_000;
+            let colours = self.pv.colours.of_job(self.pv.color_by, job, &self.doc.layers);
             let style_of = |m: &gcode::Move| -> Option<Stroke> {
                 if self.pv.hidden.contains(&m.op) {
                     return None;
                 }
                 if m.laser {
-                    let c = match self.pv.color_by {
-                        ColorBy::Operation => op_color(m.op, n_ops),
-                        ColorBy::Layer => {
-                            layer_ink(PALETTE[self.doc.layers[m.layer].color.min(lc_core::LAYER_COUNT - 1)])
-                        }
-                    };
-                    Some(Stroke::new(line_w * 0.8, c))
+                    Some(Stroke::new(line_w * 0.8, colours.get(m.op).copied().unwrap_or(Color32::GRAY)))
                 } else if self.pv.show_travel && !skip_travel {
                     Some(Stroke::new(0.5, Color32::from_rgb(0x90, 0x90, 0xa0).gamma_multiply(0.8)))
                 } else {
@@ -548,17 +527,13 @@ impl App {
 }
 
 impl App {
-    /// The colour of a move in the preview, or `None` when it is not drawn.
-    fn move_stroke(&self, m: &gcode::Move, n_ops: usize, line_w: f32, travel: bool) -> Option<Stroke> {
+    /// The line of a move in the preview, `colours` being those of the operations of its job, or `None` when it is not drawn.
+    fn move_stroke(&self, m: &gcode::Move, colours: &[Color32], line_w: f32, travel: bool) -> Option<Stroke> {
         if self.pv.hidden.contains(&m.op) {
             return None;
         }
         if m.laser {
-            let c = match self.pv.color_by {
-                ColorBy::Operation => op_color(m.op, n_ops),
-                ColorBy::Layer => layer_ink(PALETTE[self.doc.layers[m.layer].color.min(lc_core::LAYER_COUNT - 1)]),
-            };
-            Some(Stroke::new(line_w * 0.8, c))
+            Some(Stroke::new(line_w * 0.8, colours.get(m.op).copied().unwrap_or(Color32::GRAY)))
         } else if travel {
             Some(Stroke::new(0.5, Color32::from_rgb(0x90, 0x90, 0xa0).gamma_multiply(0.8)))
         } else {
@@ -601,25 +576,26 @@ impl App {
             let letters: Vec<_> = (0..solid.count()).map(|j| { let f = solid.face(j); (frame.moves[j], [f.w, f.h], Solid::letter(j)) }).collect();
             v3::paint_letters(painter, &pj, &letters, wood);
         }
-        let n_ops = job.ops.len();
+        let colours = self.pv.colours.of_job(self.pv.color_by, job, &self.doc.layers);
         let travel = self.pv.show_travel && job.moves.len() <= 200_000;
         let o = self.doc.piece_origin();
         let local = |p: lc_core::Pt| lc_core::Pt::new(p.x - o.x, p.y - o.y);
         // Nothing is drawn beside a face: the part of a line that reaches past it is cut off at its edge.
         let face = solid.face(shown);
         let line_w = line_w.max(1.3);
-        let stroke = |m: &gcode::Move, n_ops: usize| -> Option<Stroke> {
+        let stroke = |m: &gcode::Move, colours: &[Color32]| -> Option<Stroke> {
             if self.pv.burn_look && m.laser && !self.pv.hidden.contains(&m.op) {
                 let p = self.doc.layers.get(m.layer).map_or(50.0, |l| l.power);
                 return Some(Stroke::new(line_w, bv::burn_colour(crate::setup_glue::WOOD, p)));
             }
-            self.move_stroke(m, n_ops, line_w, travel)
+            self.move_stroke(m, colours, line_w, travel)
         };
         let mut shapes = base_ui::lines::Lines::new(painter.clip_rect());
         if let Some((_, jobs)) = &self.pv.face_jobs {
             for (j, fj) in jobs.iter().enumerate().filter(|(j, _)| *j != shown && self.doc.two.is_some()) {
+                let theirs = self.pv.colours.of_job(self.pv.color_by, fj, &self.doc.layers);
                 for m in fj.moves.iter().filter(|m| m.laser) {
-                    if let Some(st) = stroke(m, fj.ops.len()) {
+                    if let Some(st) = stroke(m, &theirs) {
                         let f = solid.face(j);
                         if let Some((a, b)) = clip_to(local(m.a), local(m.b), f.w, f.h) {
                             bv::face_line(&mut shapes, &pj, &frame, &solid, j, a, b, st);
@@ -631,7 +607,7 @@ impl App {
         let t_now = self.pv.progress as f64 * total;
         let cur = self.pv.cum.partition_point(|c| *c <= t_now).min(job.moves.len());
         for m in job.moves.iter().take(cur) {
-            if let Some(st) = stroke(m, n_ops) {
+            if let Some(st) = stroke(m, &colours) {
                 if let Some((a, b)) = clip_to(local(m.a), local(m.b), face.w, face.h) {
                     bv::face_line(&mut shapes, &pj, &frame, &solid, shown, a, b, st);
                 }
@@ -642,7 +618,7 @@ impl App {
             let before = if cur == 0 { 0.0 } else { self.pv.cum[cur - 1] };
             let f = if m.dur > 1e-12 { ((t_now - before) / m.dur).clamp(0.0, 1.0) } else { 1.0 };
             let p = lc_core::Pt::new(m.a.x + (m.b.x - m.a.x) * f, m.a.y + (m.b.y - m.a.y) * f);
-            if let Some(st) = stroke(m, n_ops) {
+            if let Some(st) = stroke(m, &colours) {
                 if let Some((a, b)) = clip_to(local(m.a), local(p), face.w, face.h) {
                     bv::face_line(&mut shapes, &pj, &frame, &solid, shown, a, b, st);
                 }
@@ -692,7 +668,7 @@ impl App {
         let pj = Projection::new(rect, Cylinder { r, x0, x1, y_mid }, self.pv.orbit);
         let detail = base_ui::view3d::quality_detail(self.ed.grid_prefs.render_quality);
         cv::paint_body(painter, &pj, [0xd8, 0xb0, 0x7c], detail);
-        let n_ops = job.ops.len();
+        let colours = self.pv.colours.of_job(self.pv.color_by, job, &self.doc.layers);
         let skip_travel = job.moves.len() > 200_000;
         let travel = self.pv.show_travel && !skip_travel;
         let t_now = self.pv.progress as f64 * total;
@@ -701,7 +677,7 @@ impl App {
         // A little thicker than on the flat picture: the lines lie on a shaded surface.
         let line_w = line_w.max(1.6);
         for m in job.moves.iter().take(cur) {
-            if let (Some(st), Some((a, b))) = (self.move_stroke(m, n_ops, line_w, travel), clip_to(m.a, m.b, bw, bh)) {
+            if let (Some(st), Some((a, b))) = (self.move_stroke(m, &colours, line_w, travel), clip_to(m.a, m.b, bw, bh)) {
                 cv::wound_line(&mut shapes, &pj, a, b, st, detail);
             }
         }
@@ -710,7 +686,7 @@ impl App {
             let before = if cur == 0 { 0.0 } else { self.pv.cum[cur - 1] };
             let f = if m.dur > 1e-12 { ((t_now - before) / m.dur).clamp(0.0, 1.0) } else { 1.0 };
             let p = lc_core::Pt::new(m.a.x + (m.b.x - m.a.x) * f, m.a.y + (m.b.y - m.a.y) * f);
-            if let (Some(st), Some((a, b))) = (self.move_stroke(m, n_ops, line_w, travel), clip_to(m.a, p, bw, bh)) {
+            if let (Some(st), Some((a, b))) = (self.move_stroke(m, &colours, line_w, travel), clip_to(m.a, p, bw, bh)) {
                 cv::wound_line(&mut shapes, &pj, a, b, st, detail);
             }
             head = Some(p);

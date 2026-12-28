@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.6 (not released yet)
+
+* **The colours of the preview can be changed**: click the colour in the list *Operations* of the preview and choose another one, for the operation or, with *Colour by → Layer*, for the whole layer. The arrow beside it brings the automatic colour back. Only the picture changes, not the layer, the project or the G-code, and the choice is remembered.
+
 ## v1.5.5
 
 * **Snap to grid takes the secondary grid too** (baseCreator v4.0.1): when it is switched on, objects, nodes and drawn points jump to the nearest line of either grid, not only of the main one. It works at every zoom, also where the secondary grid is not drawn (200 % and less).
