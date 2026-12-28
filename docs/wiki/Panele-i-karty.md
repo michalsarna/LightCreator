@@ -74,6 +74,7 @@ Jeden rysunek jest **aktywny**: na nim działają narzędzia, menu i klawisze. R
 
 * Lewa kolumna ma ustawienia wtyczki (ubranie, rozmiar XXS–XXXL, kieszeń z przodu, zamek, przód i tył albo jedna strona, rękawy, kaptur, wymiary), **Kolor produktu** i **Kolor obiektów** (domyślnie czarny na jasnym produkcie, biały na ciemnym).
 * **Przeciągnij** obiekt rysunku tam, gdzie ma być, także na inną część (przód, tył, rękaw, kaptur); róg zmienia jego rozmiar. Kliknięcie obiektu pokazuje w lewej kolumnie jego część, położenie, skalę, rozmiar, obrót i kolor: **Prawdziwy rozmiar** daje mu rozmiar z rysunku, **Środek** stawia go na środku części, może też mieć własny kolor. Kółko myszy przybliża, przeciągnięcie tła przesuwa obraz, dwuklik dopasowuje go. Przyciski w lewym dolnym rogu obrazu przybliżają, oddalają i pokazują cały produkt.
+* **Odbicie lustrzane** (włączone w nowym podglądzie) pokazuje obiekty odbite w poziomie, tak jak na ubraniu wychodzi rysunek wycięty w odbiciu pod prasę termotransferową. Obiekty na jednej części odbijają się razem, więc napis z osobnych liter pozostaje czytelny. Wyłącz je, jeśli rysunek nie jest wycinany w odbiciu. W projekcie, w którym podgląd ułożono, zanim pojawiła się ta opcja, jest wyłączone.
 * **Pokaż pola nadruku** rysuje typowe pola nadruku; obiekt, który wystaje poza swoją część, jest oznaczony.
 * Położenie obiektów zapisuje się z projektem (każde przesunięcie to jeden krok cofania). Karta należy do rysunku, dla którego ją otwarto.
 
