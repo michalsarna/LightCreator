@@ -2,10 +2,11 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.5.6 (not released yet)
+## v1.5.6
 
 * **The colours of the preview can be changed**: click the colour in the list *Operations* of the preview and choose another one, for the operation or, with *Colour by → Layer*, for the whole layer. The arrow beside it brings the automatic colour back. Only the picture changes, not the layer, the project or the G-code, and the choice is remembered.
-* **Mirror image in the product preview** (baseCreator v4.0.2; the plugin *T-shirts and hoodies*): the objects are shown turned over left to right, as a drawing cut mirrored for a heat press comes out on the garment. It is on in a new preview and can be switched off in the left column. In a project whose preview was arranged before, it is off, so the arrangement stays as it was.
+* **Mirror image in the product preview** (baseCreator v4.0.2; the plugin of T-shirts and hoodies): the objects are shown turned over left to right, as a drawing cut mirrored for a heat press comes out on the garment. It is on in a new preview and can be switched off in the left column. In a project whose preview was arranged before, it is off, so the arrangement stays as it was.
+* **Bags, mugs and bottles in the product preview**: version 1.1.0 of the plugin, now called *T-shirts, bags, mugs and bottles* (**Settings → Plugins…** offers the update), has tote, drawstring and paper bags, four mugs, and thermal, sports, wine and beer bottles, in true size; mugs and bottles also with the surface round them unrolled. The sizes of small products are written with the millimetres (baseCreator v4.0.3).
 
 ## v1.5.5
 
