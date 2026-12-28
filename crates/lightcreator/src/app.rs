@@ -16,7 +16,7 @@ pub use base_ui::editor::View;
 pub use base_ui::editor::Tool;
 
 /// Human-facing release label (branch name matches it).
-pub const APP_VERSION: &str = "v1.5.5";
+pub const APP_VERSION: &str = "v1.5.6";
 
 /// Tabs of the right-hand panel.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
@@ -497,7 +497,7 @@ impl App {
             stream_overlay: false,
             read_cfg: None,
             show_preview: false,
-            pv: Default::default(),
+            pv: crate::preview_ui::PreviewState { colours: saved("preview_colours").and_then(|j| serde_json::from_str(&j).ok()).unwrap_or_default(), ..Default::default() },
             pv_hold: Default::default(),
             overlay_reload: false,
             clean_at_start: false,
@@ -2280,6 +2280,9 @@ impl App {
         }
         if let Ok(j) = serde_json::to_string(&self.ed.grid_prefs) {
             v.push(("grid_prefs", j));
+        }
+        if let Ok(j) = serde_json::to_string(&self.pv.colours) {
+            v.push(("preview_colours", j));
         }
         v.push(("grid_main_on", if self.ed.show_grid { "1" } else { "0" }.into()));
         v.push(("snap_objects", if self.ed.snap_objects { "1" } else { "0" }.into()));
