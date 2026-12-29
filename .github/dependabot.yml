@@ -8,6 +8,10 @@ updates:
     groups:
       rust-dependencies:
         patterns: ["*"]
+    # baseCreator is pinned by hand to its tags (see VERSIONS.md); an update of it by Dependabot fails and takes the others with it.
+    ignore:
+      - dependency-name: "base-core"
+      - dependency-name: "base-ui"
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
