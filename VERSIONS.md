@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.8
+
+* baseCreator v4.0.5, the same as in the other programs: nothing changes in LightCreator itself (the list of layers of the other programs is easier to read).
+
 ## v1.5.7
 
 * **The connection over USB is not lost any more when a line takes a moment to go out** (Windows; baseCreator v4.0.4): a line had only 5 ms to be handed to the port, and when the driver needed longer the program took it for a lost connection, connected again and the job was gone. Now a line has up to 3 seconds. When a connection really is lost, the console says why.
