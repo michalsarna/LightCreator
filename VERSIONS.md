@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.7
+
+* **The connection over USB is not lost any more when a line takes a moment to go out** (Windows; baseCreator v4.0.4): a line had only 5 ms to be handed to the port, and when the driver needed longer the program took it for a lost connection, connected again and the job was gone. Now a line has up to 3 seconds. When a connection really is lost, the console says why.
+
 ## v1.5.6
 
 * **The colours of the preview can be changed**: click the colour in the list *Operations* of the preview and choose another one, for the operation or, with *Colour by → Layer*, for the whole layer. The arrow beside it brings the automatic colour back. Only the picture changes, not the layer, the project or the G-code, and the choice is remembered.
