@@ -2,9 +2,9 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
-## v1.5.8 (not released yet)
+## v1.5.8
 
-* baseCreator v4.0.5: nothing changes in LightCreator (the list of layers of the other programs is easier to read).
+* baseCreator v4.0.5, the same as in the other programs: nothing changes in LightCreator itself (the list of layers of the other programs is easier to read).
 
 ## v1.5.7
 
