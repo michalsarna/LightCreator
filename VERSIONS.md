@@ -2,6 +2,10 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.5.9
+
+* **Objects beside the work area are seen on a dark background** (baseCreator v4.0.6): a black line on a nearly black space around the work area was hardly seen. There, a colour that does not stand out is drawn lighter; on the work area the objects keep the colours of their layers, and an object across the edge has each part in the colour for its background. The colours of the layers do not change.
+
 ## v1.5.8
 
 * baseCreator v4.0.5, the same as in the other programs: nothing changes in LightCreator itself (the list of layers of the other programs is easier to read).
