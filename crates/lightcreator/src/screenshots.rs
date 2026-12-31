@@ -1930,3 +1930,42 @@ fn the_warning_of_a_frame_has_cancel_across_its_bottom() {
     h.run_steps(3);
     assert!(app(&mut h).check_dlg.is_none());
 }
+
+/// The clock and the mark of the head are those of the other programs: the times beside the progress bar while a job runs, and the
+/// last working time after it.
+#[test]
+fn a_running_job_has_the_shared_clock_and_the_mark_of_the_head() {
+    use egui_kittest::kittest::Queryable;
+    let mut h: Shot = Harness::builder().with_accessibility_check(false).with_size([1280.0, 800.0]).build_ui_state(
+        |ui, state: &mut Option<App>| {
+            let a = state.get_or_insert_with(|| App::build(ui.ctx(), None, false));
+            a.draw(ui);
+        },
+        None,
+    );
+    h.run_steps(2);
+    {
+        let a = app(&mut h);
+        a.profiles = vec![Device::default()];
+        a.cfg = None;
+        assert!(a.enter_editor(0));
+        a.connected = true;
+        a.doc.device.live_position = true;
+        a.machine = ("Run".into(), 120.0, 85.0);
+        a.pos.laser_on = Some(true);
+        a.send_job_lines((1..=200).map(|i| format!("G1 X{i} Y{} F600", i % 2)).collect(), true);
+        a.progress = (84, 200);
+        a.job_clock_tick();
+    }
+    h.run_steps(3);
+    assert!(h.query_by_label_contains("Elapsed 0:00:0").is_some());
+    assert!(app(&mut h).clock.left().unwrap() > 1.0);
+    if let Some(dir) = std::env::var_os("LIVE_SHOTS") {
+        h.render().unwrap().save(std::path::Path::new(&dir).join("live-lc.png")).unwrap();
+    }
+    let a = app(&mut h);
+    a.progress = (200, 200);
+    a.machine.0 = "Idle".into();
+    a.job_clock_tick();
+    assert!(a.clock.elapsed().is_none() && a.job_last_secs > 0.0, "the job is over, its working time stays");
+}

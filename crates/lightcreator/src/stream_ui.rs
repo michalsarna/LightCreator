@@ -242,8 +242,9 @@ impl App {
             r.quick(ui);
         }
         // The working time of the job, over the estimate: 00:04:12 / 00:13:00.
-        let elapsed = self.job_started.map_or(self.job_last_secs, |t| t.elapsed().as_secs_f64());
-        ui.label(RichText::new(format!("{} {} / {}", tr("Working time"), crate::app::fmt_clock(elapsed), crate::app::fmt_clock(self.job_est))).monospace().strong());
+        let elapsed = self.clock.elapsed().unwrap_or(self.job_last_secs);
+        let whole = self.clock.total().unwrap_or(self.job_est);
+        ui.label(RichText::new(format!("{} {} / {}", tr("Working time"), crate::app::fmt_clock(elapsed), crate::app::fmt_clock(whole))).monospace().strong());
         if self.job_started.is_some() {
             ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
         }

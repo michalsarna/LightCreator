@@ -20,6 +20,8 @@ pub struct Where {
     pub mpos: Option<[f64; 3]>,
     wco: Option<[f64; 3]>,
     pub pins: String,
+    /// Is the laser on, when the controller says its power?
+    pub laser_on: Option<bool>,
 }
 
 impl Where {
@@ -31,6 +33,7 @@ impl Where {
         self.mpos = lc_core::grbl_status::machine_position(r, self.wco).or(self.mpos);
         self.wpos = lc_core::grbl_status::work_position(r, self.wco).or(self.wpos);
         self.pins = r.pins.clone().unwrap_or_default();
+        self.laser_on = r.feed_spindle.map(|(_, s)| s > 0.0 && r.state == "Run");
     }
 
     pub fn forget(&mut self) {

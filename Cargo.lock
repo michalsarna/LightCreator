@@ -204,8 +204,8 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "base-core"
-version = "4.0.6"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.6#cb4fe9d6622de940a4152bc6adea974b233fe0ce"
+version = "4.0.8"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.8#366b87aa1d023d614dd238d210109360fd509f37"
 dependencies = [
  "argon2",
  "base64",
@@ -231,11 +231,12 @@ dependencies = [
 
 [[package]]
 name = "base-ui"
-version = "4.0.6"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.6#cb4fe9d6622de940a4152bc6adea974b233fe0ce"
+version = "4.0.8"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.8#366b87aa1d023d614dd238d210109360fd509f37"
 dependencies = [
  "arboard",
  "base-core",
+ "eframe",
  "egui",
  "egui_extras",
  "egui_glow",
@@ -255,6 +256,7 @@ dependencies = [
  "serde_json",
  "serialport",
  "ureq",
+ "wgpu",
  "windows-sys 0.101.0",
  "zeroize",
 ]
@@ -2265,7 +2267,7 @@ checksum = "830d08ce1d1d941e6b30645f1a0eb5643013d835ce3779a5fc208261dbe10f55"
 
 [[package]]
 name = "lc-core"
-version = "1.5.9"
+version = "1.6.0"
 dependencies = [
  "base-core",
  "base64",
@@ -2322,7 +2324,7 @@ dependencies = [
 
 [[package]]
 name = "lightcreator"
-version = "1.5.9"
+version = "1.6.0"
 dependencies = [
  "base-ui",
  "eframe",
