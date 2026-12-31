@@ -36,6 +36,8 @@ Cask Homebrew i manifest Scoop same podążają za każdym wydaniem. Aplikacja n
 
 **Połączenie z laserem.** Jeśli w zakładce Device nie widać portu, zainstaluj sterownik układu USB-serial kontrolera (CH340 lub CP210x). Porty to `COM3`, `COM4`… Windows 7 nie jest obsługiwany.
 
+**Komputer bez OpenGL 2** (maszyna wirtualna, zdalny pulpit, tylko podstawowy sterownik ekranu): okno jest rysowane przez DirectX 12, który jest częścią Windowsa; nic nie trzeba ustawiać. Gdy nie działa ani jedno, ani drugie, program mówi o tym w komunikacie; zwykle pomaga nowszy sterownik karty graficznej. Jeśli okno się otwiera, ale jest źle narysowane, ustaw w środowisku `CREATOR_WINDOW=directx`, żeby od razu używać DirectX 12.
+
 ## macOS
 
 **Obraz dysku (zalecany).** Otwórz `.dmg` pasujący do Maca (*menu Apple → Ten Mac* pokaże, czy to Apple silicon, czy Intel) i przeciągnij *LightCreator* do *Programów*.

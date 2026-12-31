@@ -16,7 +16,7 @@ pub use base_ui::editor::View;
 pub use base_ui::editor::Tool;
 
 /// Human-facing release label (branch name matches it).
-pub const APP_VERSION: &str = "v1.5.9";
+pub const APP_VERSION: &str = "v1.6.0";
 
 /// Tabs of the right-hand panel.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
@@ -332,6 +332,8 @@ pub struct App {
     /// The estimated time of the job that was sent last, and how long the last finished one really ran (seconds).
     pub job_est: f64,
     pub job_last_secs: f64,
+    /// The clock of the running job, shared with the other programs: how long it has run and how long it still takes.
+    pub clock: base_ui::job_clock::JobClock,
     /// The counters (by index) that have been announced as due in this session.
     pub maintenance_notified: std::collections::HashSet<usize>,
     /// The laser position that is shown on the work area (live position) and when it was taken.
@@ -542,6 +544,7 @@ impl App {
             selection_only: false,
             job_est: 0.0,
             job_last_secs: 0.0,
+            clock: Default::default(),
             maintenance_notified: Default::default(),
             live_shown: None,
             pointer_align: false,
@@ -1070,6 +1073,9 @@ impl App {
         }
         let setup = self.trip_setup();
         let trip_lines = if setup.park.enabled { lines.clone() } else { vec![] };
+        let dev = &self.doc.device;
+        let pace = lc_core::job_time::Pace { rapid: dev.speeds.travel_speed, motion: lc_core::motion::Motion::flat(dev.speeds.acceleration.max(0.0)), dwell: dev.gcode.flavour.dwell };
+        self.clock.start(lc_core::job_time::LineTimes::of(&lines, &pace));
         self.job_errors.start(&lines, false);
         self.link.send(Cmd::Job(lines));
         let link = &self.link;
@@ -1321,11 +1327,13 @@ impl App {
             self.job_started = Some(std::time::Instant::now());
         }
         let Some(t0) = self.job_started else { return };
+        self.clock.follow(base_ui::job_clock::JobNow::of(true, false, &self.machine.0, self.progress.0));
         let finished = self.progress.1 > 0 && self.progress.0 >= self.progress.1 && self.machine.0.starts_with("Idle");
         let stopped = self.progress.1 == 0 || !self.connected;
         if finished || stopped {
             self.job_started = None;
             self.job_last_secs = t0.elapsed().as_secs_f64();
+            self.clock.follow(base_ui::job_clock::JobNow::None);
             self.maintenance_add(t0.elapsed().as_secs_f64());
             if finished {
                 self.doc.device.stats.job_done(t0.elapsed().as_secs());
@@ -1875,9 +1883,7 @@ impl App {
                 ui.label(RichText::new(trf("Device: {}", &[&self.machine.0])).color(color));
                 let (r, _) = ui.allocate_exact_size(egui::vec2(10.0, 10.0), egui::Sense::hover());
                 ui.painter().circle_filled(r.center(), 4.0, color);
-                if self.progress.1 > 0 && self.progress.0 < self.progress.1 {
-                    ui.add(egui::ProgressBar::new(self.progress.0 as f32 / self.progress.1 as f32).desired_width(120.0).show_percentage());
-                }
+                base_ui::job_clock::show(ui, self.progress, &self.clock);
             });
         });
     }

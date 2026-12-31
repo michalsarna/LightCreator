@@ -2,6 +2,12 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.6.0
+
+* **The times of a running job in the status bar** (the same clock as in MillCreator and PenCreator; baseCreator v4.0.7): beside the progress bar there is how long the job has run and about how long it still takes. The time left counts the waits and the speeding up of the machine, follows the pace it really keeps (a changed speed override too), and stands still during a pause.
+* **Live laser Position** has the mark of the other programs: a red dot with the laser on, a blue ring with it off, orange when the controller does not tell.
+* **The program starts on Windows without OpenGL 2** (baseCreator v4.0.8): on a virtual machine, a remote desktop or a computer with only the basic display driver it used to end at once without a word. The window is then drawn with DirectX 12, which comes with Windows. When neither works, a message says so.
+
 ## v1.5.9
 
 * **Objects beside the work area are seen on a dark background** (baseCreator v4.0.6): a black line on a nearly black space around the work area was hardly seen. There, a colour that does not stand out is drawn lighter; on the work area the objects keep the colours of their layers, and an object across the edge has each part in the colour for its background. The colours of the layers do not change.

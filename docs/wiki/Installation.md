@@ -36,6 +36,8 @@ The Homebrew cask and the Scoop manifest follow every release by themselves. The
 
 **Laser connection.** If no port appears in the Device tab, install the driver of your controller's USB-serial chip (CH340 or CP210x). Ports show up as `COM3`, `COM4`… Windows 7 is not supported.
 
+**No OpenGL 2 on the computer** (a virtual machine, a remote desktop, only the basic display driver): the window is drawn with DirectX 12, which comes with Windows; there is nothing to set. When neither works the program says so in a message; a newer driver of the graphics card usually helps. If the window opens but is drawn wrong, set `CREATOR_WINDOW=directx` in the environment to use DirectX 12 from the start.
+
 ## macOS
 
 **Disk image (recommended).** Open the `.dmg` for your Mac (*Apple menu → About This Mac* tells you whether it is Apple silicon or Intel) and drag *LightCreator* to *Applications*.

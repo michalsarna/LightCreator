@@ -31,7 +31,7 @@ jobs:
           }
 
       # End-to-end streaming tests against the real GRBL 1.1h firmware compiled for the PC (grbl-sim).
-      - uses: michalsarna/baseCreator/.github/actions/grbl-sim@v4.0.6
+      - uses: michalsarna/baseCreator/.github/actions/grbl-sim@v4.0.8
       - name: GRBL simulator tests
         run: |
           set -o pipefail
@@ -40,6 +40,24 @@ jobs:
             awk '/^---- .* stdout ----$/ { t=$2 } p { print "::error title=grbl-sim::" t ": " $0; p=0 } /panicked at/ { p=1 }' grbl-sim-tests.log
             exit 1
           }
+
+  # Windows: the program is built as for a release and its window opens on a machine without OpenGL 2.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: cargo build --release --locked -p lightcreator
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static -C link-arg=/DELAYLOAD:mf.dll -C link-arg=/DELAYLOAD:mfplat.dll -C link-arg=/DELAYLOAD:mfreadwrite.dll -C link-arg=delayimp.lib
+      - uses: michalsarna/baseCreator/.github/actions/windows-start@v4.0.8
+        with:
+          exe: target/release/lightcreator.exe
+          name: LightCreator
 
   # FreeBSD: the program builds and the unit tests pass (in a FreeBSD virtual machine; no GRBL simulator there).
   freebsd:

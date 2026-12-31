@@ -15,7 +15,7 @@ impl App {
         }
         let Some(shared) = shared else { return };
         let dev = &self.doc.device;
-        let elapsed = self.job_started.map_or(self.job_last_secs, |t| t.elapsed().as_secs_f64());
+        let elapsed = self.clock.elapsed().unwrap_or(self.job_last_secs);
         let status = json!({
             "app": "LightCreator",
             "version": crate::app::APP_VERSION,
@@ -33,7 +33,7 @@ impl App {
                 "done": self.progress.0,
                 "total": self.progress.1,
                 "elapsed_s": elapsed,
-                "estimate_s": self.job_est,
+                "estimate_s": self.clock.total().unwrap_or(self.job_est),
             },
             "project": {
                 "name": self.path.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().to_string()).unwrap_or_default(),

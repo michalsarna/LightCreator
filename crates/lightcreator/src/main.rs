@@ -138,7 +138,7 @@ fn main() -> eframe::Result {
         Ok(event_loop.run_app_on_demand(&mut app)?)
     }
     #[cfg(not(target_os = "macos"))]
-    eframe::run_native("LightCreator", opts, creator)
+    base_ui::window_start::run("LightCreator", opts, creator)
 }
 
 #[cfg(test)]
