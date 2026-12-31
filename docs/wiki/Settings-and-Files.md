@@ -53,3 +53,7 @@ A project can be protected with passwords: in **Project setup…** of LightCreat
 The file stays a JSON text with the key `protected_cre`; the project in it is encrypted with **XChaCha20-Poly1305** under a random 256-bit key, which is stored once for every password, wrapped with a key made from the password by **Argon2id** (64 MiB, 3 passes, a salt of its own). Every save uses a new nonce; a changed file does not open. Passwords need at least 8 characters, and the open password must differ from the owner's.
 
 What the open password forbids is enforced by the programs, as with the owner password of a PDF: whoever has it can, in principle, decrypt the project with other tools. Keep the owner password for yourself.
+
+## One copy at a time
+
+The program runs once: started again, also by opening a project from the file browser, it opens the project in the window that is already there and brings it to the front. BaseCreator, LightCreator, MillCreator and PenCreator still run side by side. A copy with a data folder of its own (the environment variable `BASECREATOR_DIR`) counts as another program.

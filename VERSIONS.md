@@ -2,6 +2,12 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.6.1
+
+* **One copy of the program at a time** (baseCreator v4.1.0): started again while it runs, also by opening a project from the file browser, the program opens the project in the window that is already there and brings it to the front. Two copies used to write over each other's settings and recovery files. The other programs still run side by side with it.
+* **Refresh** of the preview (shown when the project has changed since) is a big green button at the top right, over the navigation cube. The picture stays where it is when the button comes and goes.
+* Newer libraries: i_overlay, flate2, ureq.
+
 ## v1.6.0
 
 * **The times of a running job in the status bar** (the same clock as in MillCreator and PenCreator; baseCreator v4.0.7): beside the progress bar there is how long the job has run and about how long it still takes. The time left counts the waits and the speeding up of the machine, follows the pace it really keeps (a changed speed override too), and stands still during a pause.
