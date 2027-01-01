@@ -2542,6 +2542,34 @@ fn single_shapes_that_are_in_no_group_are_elements_of_their_own_in_the_order_of_
     assert_eq!(burnt_order(&one), vec![0, 1, 2], "nearest first, not the order they were drawn in");
 }
 
+/// The case of the person: everything grouped once more to be moved in one piece. It is still burnt part by part, the frame last.
+#[test]
+fn one_by_one_burns_the_parts_of_a_group_of_groups_one_at_a_time_the_frame_round_them_last() {
+    let mut d = Document::default();
+    d.layers[0].mode = LayerMode::Line;
+    d.layers[0].passes = 3;
+    let frame = d.add(0, Kind::Rect { w: 100.0, h: 100.0 }, Xf::translate(0.0, 0.0));
+    let window = d.add(0, Kind::Rect { w: 20.0, h: 20.0 }, Xf::translate(70.0, 70.0));
+    let tabs: Vec<u64> = (0..2).map(|i| d.add(0, Kind::Rect { w: 5.0, h: 5.0 }, Xf::translate(10.0 + 10.0 * i as f64, 10.0))).collect();
+    for sel in [vec![tabs[0], tabs[1]], vec![frame, window, tabs[0], tabs[1]]] {
+        let units = d.scene.units(&sel, &|_| false);
+        d.scene.group_units(&units).unwrap();
+    }
+    let one = |d: &Document| gcode::generate_with(d, None, &gcode::JobOptions { one_by_one: true, ..Default::default() });
+    let g = one(&d).gcode;
+    let starts = |g: &str| -> Vec<String> { g.lines().filter(|l| l.starts_with("; element") && l.contains("start")).map(String::from).collect() };
+    // The head starts at the front left corner, so the window is nearer to it than the tabs at the back.
+    assert_eq!(starts(&g), ["; element 1 of 3 start: 1 object(s)", "; element 2 of 3 start: 2 object(s)", "; element 3 of 3 start: 1 object(s)"], "{g}");
+    assert_eq!(g.matches("; pass 3/3").count(), 3, "every element has all its passes");
+    // The frame is the last that is burnt, all three times round.
+    let job = one(&d);
+    let last: Vec<_> = job.moves.iter().filter(|m| m.laser).rev().take(12).collect();
+    assert!(last.iter().all(|m| (m.a.dist(m.b) - 100.0).abs() < 1e-6), "{last:?}");
+    // A kerf and a fill take the window for a hole of the frame: they stay together, the tabs too.
+    d.layers[0].mode = LayerMode::Fill;
+    assert_eq!(starts(&one(&d).gcode).len(), 1);
+}
+
 #[test]
 fn a_job_of_the_selection_burns_only_those_shapes_in_either_order() {
     let (d, [far, near, mid]) = three_rects();

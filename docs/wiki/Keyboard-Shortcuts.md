@@ -96,9 +96,12 @@ With **Keyboard** switched on in the **Control** tab (off by default) the keys m
 | Middle or right button drag | Pan (on the work area and beside it; a right click that does not move opens the menu) |
 | Pinch (touchpad) | Zoom |
 | Click; **Shift**+click or **Ctrl**+click | Select; add to / remove from the selection |
+| Dragging the line of a shape (or a picture, or a letter) | Moves it |
+| Dragging from anywhere else, also inside a shape | Draws the selection rectangle |
 | Drag a frame left → right | Select what is wholly inside |
 | Drag a frame right → left | Select everything the frame touches |
 | **Shift** while drawing | Square, circle or equal sides |
+| **Shift** with **Line (L)** or **Polyline / pen (P)** | The line is level or upright, whichever way the pointer has gone further |
 | Drag a corner handle | Resize keeping the proportions; with **Shift** freely |
 | **Shift** while turning | Steps of 15° |
 | **Shift** with a zoom tool | The other way: the zoom-in tool zooms out, the zoom-out tool zooms in |

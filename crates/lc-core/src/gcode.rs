@@ -609,9 +609,9 @@ pub fn generate(doc: &Document) -> Job {
 /// What the program asks of a job beyond the document and the device (an option of the Control tab, never saved).
 #[derive(Clone, Debug, Default)]
 pub struct JobOptions {
-    /// Burn the elements one after the other: the layers keep their order, and on each layer its elements (a group, or a single
-    /// object that is in none) are burned one at a time, all the passes of one before the next, in the order that keeps the head's
-    /// travel short. Off: a layer after a layer, each pass over all of the layer.
+    /// Burn the elements one after the other: the layers keep their order, and on each layer its elements (the smallest groups, and
+    /// the objects that are in none, see `base_core::elements`) are burned one at a time, all the passes of one before the next,
+    /// what lies inside another first and else the nearest. Off: a layer after a layer, each pass over all of the layer.
     pub one_by_one: bool,
     /// A two-sided job: which side this is, written at the head of the G-code (ASCII).
     pub side_note: Option<String>,
@@ -649,43 +649,6 @@ pub fn placed_at(doc: &Document, head: Pt) -> Document {
 /// started from the head's position goes back there).
 pub fn generate_from(doc: &Document, back: Option<Pt>) -> Job {
     generate_with(doc, back, &JobOptions::default())
-}
-
-/// The elements of the job in the order they are burnt one by one: groups (even over several layers) and single shapes, each
-/// next one the nearest to where the head was left (it starts at `from`). Each element is its shapes in the order of the drawing.
-/// Also gives the middle of the last element, where the next layer starts looking for the nearest one.
-fn elements_by_distance<'a>(shapes: &[&'a Shape], tol: f64, from: Pt) -> (Vec<Vec<&'a Shape>>, Pt) {
-    let mut elements: Vec<(Option<u64>, Vec<&Shape>)> = vec![];
-    for &s in shapes {
-        match s.group.and_then(|g| elements.iter().position(|(k, _)| *k == Some(g))) {
-            Some(i) => elements[i].1.push(s),
-            None => elements.push((s.group, vec![s])),
-        }
-    }
-    let center = |e: &[&Shape]| -> Pt {
-        let pts: Vec<Pt> = e.iter().flat_map(|s| s.polys_tol(tol)).flat_map(|p| p.pts).collect();
-        if pts.is_empty() {
-            return Pt::new(0.0, 0.0);
-        }
-        let (mut lo, mut hi) = (pts[0], pts[0]);
-        for p in &pts {
-            lo = Pt::new(lo.x.min(p.x), lo.y.min(p.y));
-            hi = Pt::new(hi.x.max(p.x), hi.y.max(p.y));
-        }
-        Pt::new((lo.x + hi.x) / 2.0, (lo.y + hi.y) / 2.0)
-    };
-    let mut left: Vec<(Pt, Vec<&Shape>)> = elements.into_iter().map(|(_, e)| (center(&e), e)).collect();
-    let (mut at, mut out) = (from, vec![]);
-    while !left.is_empty() {
-        let next = (0..left.len()).min_by(|&a, &b| {
-            let d = |i: usize| (left[i].0.x - at.x).powi(2) + (left[i].0.y - at.y).powi(2);
-            d(a).total_cmp(&d(b))
-        });
-        let (c, e) = left.remove(next.unwrap_or(0));
-        at = c;
-        out.push(e);
-    }
-    (out, at)
 }
 
 /// The job as `generate_from` makes it, with what the program asks of it (`JobOptions`).
@@ -801,10 +764,16 @@ pub fn generate_with(doc: &Document, back: Option<Pt>, opts: &JobOptions) -> Job
     if opts.one_by_one {
         // The layers in their order; on each, its elements one at a time, the nearest to where the head is first. A group with
         // shapes on several layers is an element on each of them.
+        // A fill, a kerf, tabs and leads take a shape inside another for its hole: those two are burnt together.
+        let areas = |s: &Shape| {
+            let l = &doc.layers[s.layer];
+            let lines_only = l.mode == LayerMode::Image || (l.mode == LayerMode::Line && !l.has_cut_options());
+            (!lines_only && !s.is_image()).then_some(s.layer)
+        };
         let mut at = dev.home_point();
         for &li in &burning {
             let on_layer: Vec<&Shape> = shapes.iter().copied().filter(|s| s.layer == li).collect();
-            let (elements, end) = elements_by_distance(&on_layer, tol, at);
+            let (elements, end) = base_core::elements::by_distance(scene, &on_layer, at, &areas);
             at = end;
             for element in elements {
                 items.push((li, element, Some(elements_total)));
