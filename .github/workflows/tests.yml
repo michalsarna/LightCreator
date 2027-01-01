@@ -31,7 +31,7 @@ jobs:
           }
 
       # End-to-end streaming tests against the real GRBL 1.1h firmware compiled for the PC (grbl-sim).
-      - uses: michalsarna/baseCreator/.github/actions/grbl-sim@v4.1.0
+      - uses: michalsarna/baseCreator/.github/actions/grbl-sim@v4.1.3
       - name: GRBL simulator tests
         run: |
           set -o pipefail
@@ -54,7 +54,7 @@ jobs:
       - run: cargo build --release --locked -p lightcreator
         env:
           RUSTFLAGS: -C target-feature=+crt-static -C link-arg=/DELAYLOAD:mf.dll -C link-arg=/DELAYLOAD:mfplat.dll -C link-arg=/DELAYLOAD:mfreadwrite.dll -C link-arg=delayimp.lib
-      - uses: michalsarna/baseCreator/.github/actions/windows-start@v4.1.0
+      - uses: michalsarna/baseCreator/.github/actions/windows-start@v4.1.3
         with:
           exe: target/release/lightcreator.exe
           name: LightCreator

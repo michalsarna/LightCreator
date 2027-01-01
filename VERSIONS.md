@@ -2,6 +2,12 @@
 
 Each release gets the next version number and a branch with the same name. Newest first.
 
+## v1.6.2 (not released yet)
+
+* **Shift draws a level or an upright line** with **Line (L)** and, for each part, with **Polyline / pen (P)** (baseCreator v4.1.1): level when the pointer has gone further to the left or the right, upright when it has gone further up or down. Without Shift nothing changes.
+* **A shape is taken hold of by its line** (baseCreator v4.1.2): inside it the pointer is the ordinary one and a drag draws the selection rectangle, so what lies in a big frame can be selected without moving the frame. Pictures and letters are still dragged from anywhere on them, and a click inside a shape selects it as before. A selection rectangle drawn to the left takes what it touches, no longer the frame it is drawn in.
+* **One element at a time** makes a drawing that was grouped as a whole part by part (baseCreator v4.1.3): a group inside a group is an element of its own, and so is a shape that lies in the big group only. Before, the outermost group was one element, so the option changed nothing in such a drawing. What lies inside another part is made before it, the frame round the parts last, and shapes that make a hole in one another stay together.
+
 ## v1.6.1
 
 * **One copy of the program at a time** (baseCreator v4.1.0): started again while it runs, also by opening a project from the file browser, the program opens the project in the window that is already there and brings it to the front. Two copies used to write over each other's settings and recovery files. The other programs still run side by side with it.

@@ -96,9 +96,12 @@ Gdy w zakładce **Sterowanie** (Control) jest włączona **Klawiatura** (Keyboar
 | Przeciąganie środkowym lub prawym przyciskiem | Przesuwanie widoku (na obszarze roboczym i obok niego; prawy klik bez ruchu otwiera menu) |
 | Szczypanie (touchpad) | Zbliżenie |
 | Klik; **Shift**+klik lub **Ctrl**+klik | Zaznacz; dodaj do zaznaczenia lub odejmij od niego |
+| Przeciąganie linii kształtu (albo obrazu lub litery) | Przesuwa obiekt |
+| Przeciąganie z każdego innego miejsca, także z wnętrza kształtu | Rysuje prostokąt zaznaczania |
 | Ramka przeciągnięta z lewej do prawej | Zaznacza to, co jest w całości w środku |
 | Ramka przeciągnięta z prawej do lewej | Zaznacza wszystko, czego dotyka |
 | **Shift** przy rysowaniu | Kwadrat, koło lub równe boki |
+| **Shift** z **Linią (L)** lub **Linią łamaną / piórem (P)** | Linia jest pozioma albo pionowa, zależnie od tego, w którą stronę kursor odszedł dalej |
 | Przeciąganie uchwytu narożnego | Zmiana rozmiaru z zachowaniem proporcji; z **Shift** dowolnie |
 | **Shift** przy obracaniu | Kroki co 15° |
 | **Shift** z narzędziem zbliżania | Odwrotnie: narzędzie powiększania oddala, narzędzie pomniejszania przybliża |

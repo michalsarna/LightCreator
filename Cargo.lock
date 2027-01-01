@@ -232,8 +232,8 @@ dependencies = [
 
 [[package]]
 name = "base-core"
-version = "4.1.0"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v4.1.0#fcbc478e5c0193aa3ea651805aae65cd60b7234a"
+version = "4.1.3"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v4.1.3#84b645226f103d60e61b185d4da160363bd58935"
 dependencies = [
  "argon2",
  "base64",
@@ -259,8 +259,8 @@ dependencies = [
 
 [[package]]
 name = "base-ui"
-version = "4.1.0"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v4.1.0#fcbc478e5c0193aa3ea651805aae65cd60b7234a"
+version = "4.1.3"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v4.1.3#84b645226f103d60e61b185d4da160363bd58935"
 dependencies = [
  "arboard",
  "base-core",
